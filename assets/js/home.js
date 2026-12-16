@@ -50,7 +50,8 @@
       const dw = iw * sc, dh = ih * sc;
       const f0 = portrait ? 0.5 : land ? 0.82 : 0.36;
       const fx = f0 + (0.5 - f0) * smooth(progress);
-      const dx = (cw - dw) * fx, dy = (ch - dh) / 2;
+      const fy = land ? 0.95 - 0.45 * smooth(progress) : 0.5; // keep the glowing base in frame at the start
+      const dx = (cw - dw) * fx, dy = (ch - dh) * fy;
       ctx.drawImage(img, dx, dy, dw, dh);
       drawn = k;
       if (poster && k > 0) poster.style.opacity = 0;
