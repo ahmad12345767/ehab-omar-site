@@ -45,7 +45,9 @@
   }
   const url = (r, tab = 'exam') => `exam.html?s=${r.sub.key}&g=${r.gi}&i=${r.ii}${tab !== 'exam' ? '&tab=' + tab : ''}`;
   const subject = k => EO.subjects.find(s => s.key === k);
-  window.EOCat = { PDF, DETAIL, parseGroup, parseForm, level, all, url, subject };
+  /* Arabic counted nouns: 1 امتحان واحد · 2 امتحانان · 3–10 امتحانات · 11+ امتحاناً */
+  const count = (n, [one, two, few, many]) => n === 1 ? one : n === 2 ? two : n % 100 >= 3 && n % 100 <= 10 ? `${n} ${few}` : `${n} ${many}`;
+  window.EOCat = { PDF, DETAIL, parseGroup, parseForm, level, all, url, subject, count };
 })();
 
 /* Exam cards + the "what do you need?" switch, shared by the archive and the hub. */

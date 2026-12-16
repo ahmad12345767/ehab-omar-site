@@ -21,9 +21,9 @@
   const sessionText = row.g.year ? `${row.g.session} ${row.g.year}` : row.g.title;
   const formText = row.form.text ? row.label : `نموذج ${row.form.num}${row.form.old ? ` (${row.form.old})` : ''}`;
   d.title = `${sub.short} · ${formText} · ${sessionText} — معهد إيهاب عمر`;
-  $('[data-title]').innerHTML = `${sub.short} · ${row.form.text ? row.label : 'نموذج'}${row.form.text ? '' : `<span class="num">${row.form.num}</span>`}`;
+  $('[data-title]').innerHTML = `<span class="vw-title__sub">${sub.short} · </span>${row.form.text ? row.label : 'نموذج'}${row.form.text ? '' : `<span class="num">${row.form.num}</span>`}`;
   const chev = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>';
-  $('[data-crumbs]').innerHTML = `<a href="exams.html">المجمّع</a>${chev}<a href="archive.html?s=${sub.key}">${sub.short}</a>${chev}<span>${sessionText}</span>${chev}<span>${row.lvl || formText}</span>`;
+  $('[data-crumbs]').innerHTML = `<a class="crumb--far" href="exams.html">المجمّع</a><i class="crumb--far">${chev}</i><a href="archive.html?s=${sub.key}">${sub.short}</a>${chev}<span>${sessionText}</span>${chev}<span>${row.lvl || formText}</span>`;
   $('[data-close]').href = `archive.html?s=${sub.key}`;
 
   /* ------------------------------------------------------------------ tabs */
@@ -167,12 +167,12 @@
   /* ----------------------------------------------------------------- timer */
   const tBtn = $('[data-timer]'), tOut = $('[data-timer-t]');
   let running = false, acc = 0, start = 0, raf = 0;
-  const fmt = ms => { const s = Math.floor(ms / 1000); return `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`; };
+  const fmt = ms => { const s = Math.floor(ms / 1000), h = Math.floor(s / 3600); return `${h ? h + ':' : ''}${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`; };
   const loop = () => { tOut.textContent = fmt(acc + performance.now() - start); raf = requestAnimationFrame(loop); };
   tBtn.addEventListener('click', () => {
     running = !running;
     tBtn.classList.toggle('is-on', running);
-    if (running) { start = performance.now(); loop(); toast('بدأ وضع الامتحان. بالتوفيق!'); }
+    if (running) { tBtn.classList.add('has-time'); start = performance.now(); loop(); toast('بدأ وضع الامتحان. بالتوفيق!'); }
     else { acc += performance.now() - start; cancelAnimationFrame(raf); toast(`توقّف المؤقّت عند ${fmt(acc)}`); }
   });
 

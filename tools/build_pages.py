@@ -75,7 +75,7 @@ MODE = """<div class="mode" data-mode>
   </div>
 </div>"""
 
-RIBBON = '<div class="ribbon">جديد: كورس فيزياء أونلاين للصف العاشر. <a href="courses.html">اعرف المزيد ‹</a></div>'
+RIBBON = '<div class="ribbon">جديد: كورس فيزياء أونلاين للصف العاشر. <a href="courses.html">اعرف المزيد<i class="chev-l"></i></a></div>'
 
 def footer():
     return f'''<footer class="footer">

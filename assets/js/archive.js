@@ -21,7 +21,7 @@
   $('[data-a-meta]').innerHTML = meta.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
 
   /* filters */
-  const fq = $('[data-f-q]'), fa = $('[data-f-a]'), fb = $('[data-f-b]'), forms = $('[data-f-forms]');
+  const fq = $('[data-f-q]'), fa = $('[data-f-a]'), fb = $('[data-f-b]'), fc = $('[data-f-c]'), reset = $('[data-f-reset]');
   const uniq = a => [...new Set(a)];
   const opt = (v, l) => `<option value="${v}">${l}</option>`;
   let aVals, bVals;
@@ -39,19 +39,17 @@
     fa.setAttribute('aria-label', 'المجموعة'); fb.setAttribute('aria-label', 'المستوى');
   }
   if (bVals.length < 2) $('[data-f-b-wrap]').style.display = 'none';
-  if (chipVals.length < 2) $('[data-f-forms-row]').style.display = 'none';
-  const chipLabel = v => { const f = C.parseForm(v); return f.text ? v : `${f.diploma ? 'دبلوم ' : ''}<span dir="ltr">${f.num}</span>${f.old ? `<small dir="ltr">${f.old}</small>` : ''}`; };
-  forms.innerHTML = `<button class="chip is-on" type="button" data-chip="">الكل</button>` + chipVals.map(v => `<button class="chip" type="button" data-chip="${v}">${chipLabel(v)}</button>`).join('');
-
+  if (chipVals.length < 2) $('[data-f-c-wrap]').style.display = 'none';
+  const formLabel = v => { const f = C.parseForm(v); return f.text ? v : `${f.diploma ? 'دبلوم ' : ''}${f.num}${f.old ? ` (${f.old})` : ''}`; };
+  fc.innerHTML = opt('', isYear ? 'كل النماذج' : 'كل الامتحانات') + chipVals.map(v => opt(v, formLabel(v))).join('');
   const state = { q: P.get('q') || '', a: P.get('a') || '', b: P.get('b') || '', f: P.get('f') || '' };
-  fq.value = state.q; fa.value = state.a; fb.value = state.b;
-  const setChip = () => forms.querySelectorAll('.chip').forEach(c => c.classList.toggle('is-on', c.dataset.chip === state.f));
-  setChip();
-  fq.addEventListener('input', () => { state.q = fq.value.trim(); page = 1; draw(); });
-  fa.addEventListener('change', () => { state.a = fa.value; page = 1; draw(); });
-  fb.addEventListener('change', () => { state.b = fb.value; page = 1; draw(); });
-  forms.addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; state.f = c.dataset.chip; setChip(); page = 1; draw(); });
-  $('[data-f-reset]').addEventListener('click', () => { Object.assign(state, { q: '', a: '', b: '', f: '' }); fq.value = fa.value = fb.value = ''; setChip(); page = 1; draw(); });
+  fq.value = state.q; fa.value = state.a; fb.value = state.b; fc.value = state.f;
+  const onFilter = () => { page = 1; draw(); };
+  fq.addEventListener('input', () => { state.q = fq.value.trim(); onFilter(); });
+  fa.addEventListener('change', () => { state.a = fa.value; onFilter(); });
+  fb.addEventListener('change', () => { state.b = fb.value; onFilter(); });
+  fc.addEventListener('change', () => { state.f = fc.value; onFilter(); });
+  reset.addEventListener('click', () => { Object.assign(state, { q: '', a: '', b: '', f: '' }); fq.value = fa.value = fb.value = fc.value = ''; onFilter(); });
 
   /* results */
   const cat = $('[data-cat]'), more = $('[data-more]');
@@ -80,15 +78,16 @@
     hits.forEach(r => { const last = groups[groups.length - 1]; if (last && last.gi === r.gi) last.items.push(r); else groups.push({ gi: r.gi, g: r.g, items: [r] }); });
     const shown = groups.slice(0, page * PER);
     $('[data-f-count]').innerHTML = `<b>${hits.length}</b> من ${rows.length}`;
+    reset.hidden = !(state.q || state.a || state.b || state.f);
     more.hidden = shown.length >= groups.length;
-    if (!hits.length) { cat.innerHTML = `<div class="results__empty">لا توجد نتائج لهذا البحث.<button class="btn btn--dark" type="button" onclick="document.querySelector('[data-f-reset]').click()">مسح الفلاتر</button></div>`; return; }
+    if (!hits.length) { cat.innerHTML = `<div class="results__empty">لا توجد نتائج لهذا البحث.<button class="btn btn--dark" type="button" onclick="document.querySelector('[data-f-reset]').click()">مسح الفلاتر</button></div>`; reset.hidden = false; return; }
     cat.innerHTML = shown.map(gr => `
       <section class="rgroup">
         <header class="rgroup__h">
           ${isYear
             ? `<span class="rgroup__year">${gr.g.year}</span><span class="rgroup__name">${gr.g.session}</span>`
             : `<span class="rgroup__year">${gr.g.set}</span><span class="rgroup__name">مجموعة · ${gr.g.track}</span>`}
-          <span class="rgroup__count">${gr.items.length} ${gr.items.length > 2 ? 'امتحانات' : gr.items.length === 2 ? 'امتحانان' : 'امتحان'}</span>
+          <span class="rgroup__count">${C.count(gr.items.length, ['امتحان واحد', 'امتحانان', 'امتحانات', 'امتحاناً'])}</span>
         </header>
         <div class="ecards">${gr.items.map(r => C.card(r, mode)).join('')}</div>
       </section>`).join('');
@@ -97,6 +96,20 @@
     u.searchParams.set('m', mode);
     history.replaceState(null, '', u);
     W.ScrollTrigger && W.ScrollTrigger.refresh();
+    W.EOMarkStuck && W.EOMarkStuck();
   }
+  /* a year header slims down once it pins, so the exams keep the room */
+  let raf = 0;
+  const markStuck = () => {
+    raf = 0;
+    cat.querySelectorAll('.rgroup__h').forEach(h => {
+      const top = parseFloat(getComputedStyle(h).top) || 0;
+      h.classList.toggle('is-stuck', h.parentElement.getBoundingClientRect().top < top - 2);
+    });
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(markStuck); }, { passive: true });
+  W.EOMarkStuck = markStuck;
+
   draw();
+  markStuck();
 })();

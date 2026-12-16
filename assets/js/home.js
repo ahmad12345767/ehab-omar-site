@@ -128,7 +128,7 @@
         ringCopy.style.transform = `translateZ(${(-420 * (1 - eo(c))).toFixed(1)}px)`;
         ringCopy.style.opacity = eo(seg(c, 0, .4)).toFixed(3);
         ringLines.forEach((ln, i) => {
-          const t = ss(seg(c, .08 + i * .16, .5 + i * .16));
+          const t = ss(seg(c, .08 + i * .12, .5 + i * .12));
           ln.style.transform = `translateY(${(100 * (1 - t)).toFixed(1)}%)`;
           ln.style.filter = `blur(${(5 * (1 - t)).toFixed(2)}px)`;
         });

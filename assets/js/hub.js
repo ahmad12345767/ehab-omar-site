@@ -16,7 +16,7 @@
     href = `archive.html?s=${hits[0] ? hits[0].sub.key : 'bagrut'}&q=${encodeURIComponent(v)}`;
     out.hidden = false;
     out.innerHTML = hits.length
-      ? `<div class="hub-results__head"><span>${hits.length} نتيجة</span><a href="${href}">عرض الكل ‹</a></div>` +
+      ? `<div class="hub-results__head"><span>${EOCat.count(hits.length, ['نتيجة واحدة', 'نتيجتان', 'نتائج', 'نتيجة'])}</span><a href="${href}">عرض الكل<i class="chev-l"></i></a></div>` +
         hits.slice(0, 7).map(r => `<a class="hub-hit" href="${C.url(r, r.flag && r.flag.qs.length ? 'sol' : 'exam')}">
           <span class="hub-hit__f">${r.form.text ? '' : r.form.num}</span>
           <span class="hub-hit__t"><b>${r.form.text ? r.label : r.sub.short}</b><small>${r.g.title}${r.lvl ? ' · ' + r.lvl : ''}</small></span>
