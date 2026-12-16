@@ -186,26 +186,30 @@ cyl("neck", P + Vector((0, 0, 0.55)), P + Vector((0, 0, 0.8)), 0.12, mat=CHROME)
 cyl("handle", P + Vector((0, 0, 0.8)), P + Vector((0, 0, 1.95)), 0.2, 0.18, mat=BLACK, bevel=0.02)
 cyl("cap", P + Vector((0, 0, 1.95)), P + Vector((0, 0, 2.06)), 0.18, 0.13, mat=CHROME, bevel=0.01)
 
-# legs end a little above the tips, where the needle collet and the lead clamp sit
-nA = Vector((0.0, 0, 0.62))
-pA = Vector((R, 0, 0.62))
-bar("leg_needle", P + Vector((-0.16, 0, -0.08)), nA, 0.4, 0.2, 0.2, 0.13)
-bar("leg_pencil", P + Vector((0.16, 0, -0.08)), pA, 0.4, 0.2, 0.2, 0.13)
+# each leg is one straight line from the hinge to its tip: bar, holder and point are coaxial,
+# so nothing pokes out of the holder and both points sit dead centre
+Tn = P + Vector((-0.16, 0, -0.08)); tipN = Vector((0, 0, 0))
+Tp = P + Vector((0.16, 0, -0.08)); tipP = Vector((R, 0, 0))
+alongN = lambda t: Tn.lerp(tipN, t)
+alongP = lambda t: Tp.lerp(tipP, t)
+bar("leg_needle", Tn, alongN(0.86), 0.4, 0.2, 0.2, 0.13)
+bar("leg_pencil", Tp, alongP(0.84), 0.4, 0.2, 0.2, 0.13)
 
-# needle: collet + fine steel point
-cyl("collet", nA + Vector((0, 0, 0.08)), Vector((0, 0, 0.3)), 0.13, 0.08, mat=CHROME, bevel=0.01)
-cyl("needle", Vector((0, 0, 0.3)), Vector((0, 0, 0.0)), 0.03, 0.002, mat=STEEL, verts=24)
+# needle: chrome collet + fine steel point
+cyl("collet", alongN(0.82), alongN(0.93), 0.135, 0.075, mat=CHROME, bevel=0.01)
+cyl("needle", alongN(0.93), tipN, 0.03, 0.002, mat=STEEL, verts=24)
 
-# pencil: clamp ring + graphite lead with a sharpened tip
-cyl("clamp", pA + Vector((0, 0, 0.1)), Vector((R, 0, 0.34)), 0.16, 0.12, mat=CHROME, bevel=0.015)
-cyl("clamp_screw", Vector((R, -0.14, 0.52)), Vector((R, -0.34, 0.52)), 0.07, mat=STEEL)
-cyl("lead", Vector((R, 0, 0.34)), Vector((R, 0, 0.1)), 0.055, mat=GRAPHITE, verts=24)
-cyl("lead_tip", Vector((R, 0, 0.1)), Vector((R, 0, 0.0)), 0.055, 0.005, mat=GRAPHITE, verts=24)
+# pencil: chrome clamp with its screw + graphite lead with a sharpened point
+cyl("clamp", alongP(0.79), alongP(0.92), 0.165, 0.12, mat=CHROME, bevel=0.015)
+cs = alongP(0.855)
+cyl("clamp_screw", cs + Vector((0, -0.12, 0)), cs + Vector((0, -0.3, 0)), 0.065, mat=STEEL)
+cyl("lead", alongP(0.92), alongP(0.972), 0.055, mat=GRAPHITE, verts=24)
+cyl("lead_tip", alongP(0.972), tipP, 0.055, 0.005, mat=GRAPHITE, verts=24)
 
 # bow: threaded rod between the legs with the ember thumb-wheel in the middle (the one splash of brand colour)
 zb = 1.55
-xa = nA.x + (P.x - 0.16 - nA.x) * (zb - nA.z) / (P.z - 0.08 - nA.z)
-xb = pA.x + (P.x + 0.16 - pA.x) * (zb - pA.z) / (P.z - 0.08 - pA.z)
+xa = Tn.x + (tipN.x - Tn.x) * (1 - zb / Tn.z)
+xb = Tp.x + (tipP.x - Tp.x) * (1 - zb / Tp.z)
 cyl("rod", Vector((xa, 0, zb)), Vector((xb, 0, zb)), 0.055, mat=STEEL, verts=24)
 cyl("wheel", Vector((P.x - 0.1, 0, zb)), Vector((P.x + 0.1, 0, zb)), 0.42, mat=EMBER, bevel=0.018)
 cyl("wheel_hub", Vector((P.x - 0.14, 0, zb)), Vector((P.x + 0.14, 0, zb)), 0.14, mat=CHROME)

@@ -11,26 +11,21 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (H && canvas) start();
 
-/* a photo studio for the chrome to mirror: dark walls, a big overhead softbox and two strip lights */
+/* a photo studio for the chrome to mirror: dark walls, a big overhead softbox and strip lights
+   (the high-contrast look: chrome turns bright white facing the softbox and glossy black when it tilts away) */
 function studio() {
   const env = new THREE.Scene();
-  env.add(new THREE.Mesh(new THREE.BoxGeometry(24, 24, 24), new THREE.MeshBasicMaterial({ color: 0x8a8d94, side: THREE.BackSide })));
-  // a soft gradient softbox above (bright in the middle, falling off to the edges), so flat chrome shows a band, not a flat white
-  const c = document.createElement('canvas'); c.width = 8; c.height = 256;
-  const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
-  gr.addColorStop(0, '#000'); gr.addColorStop(.35, '#fff'); gr.addColorStop(.6, '#fff'); gr.addColorStop(1, '#000');
-  g.fillStyle = gr; g.fillRect(0, 0, 8, 256);
-  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
-  const box = new THREE.Mesh(new THREE.PlaneGeometry(7, 16), new THREE.MeshBasicMaterial({ map: tex, color: new THREE.Color(2.6, 2.6, 2.6), side: THREE.DoubleSide }));
-  box.position.set(-7.5, 11.6, -1); box.lookAt(-7.5, 0, -1); box.rotation.z = .35; env.add(box);
+  env.add(new THREE.Mesh(new THREE.BoxGeometry(24, 24, 24), new THREE.MeshBasicMaterial({ color: 0x1c1d20, side: THREE.BackSide })));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), new THREE.MeshBasicMaterial({ color: 0xf2f2f5 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = -11.9; env.add(floor);
   const panel = (w, h, pos, I) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(I, I, I), side: THREE.DoubleSide }));
     m.position.set(...pos); m.lookAt(0, 0, 0); env.add(m);
   };
-  panel(2.2, 14, [-11.6, 3, -4], 2.2);    // key strip, left
-  panel(1.6, 14, [11.6, 4, 5], 1.4);      // fill strip, right
-  panel(14, 1.6, [0, 3, -11.6], 1.0);     // back strip
-  panel(5, 5, [6, 11.6, -6], .9);        // small top-right card for a second highlight
+  panel(9, 9, [0, 11.5, 0], 5.5);        // overhead softbox, behind the camera
+  panel(3, 12, [-11.5, 4, -3], 4);       // key strip, left
+  panel(2.4, 12, [11.5, 3, 4], 2.4);     // fill strip, right
+  panel(12, 2, [0, 2, -11.5], 1.6);      // low back light
   return env;
 }
 
@@ -42,7 +37,7 @@ function start() {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.0;
+  renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.VSMShadowMap;
   renderer.setClearColor(0x000000, 0);
@@ -68,14 +63,14 @@ function start() {
   key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048);
   Object.assign(key.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 60 });
-  key.shadow.radius = 22;
-  key.shadow.blurSamples = 32;
+  key.shadow.radius = 14;
+  key.shadow.blurSamples = 24;
   key.shadow.bias = -0.0004;
   scene.add(key, key.target);
   const rim = new THREE.DirectionalLight(0xdde6ff, .55);
   rim.position.set(9, 6, 8);
   scene.add(rim);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), new THREE.ShadowMaterial({ opacity: .13 }));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), new THREE.ShadowMaterial({ opacity: .2 }));
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;
   scene.add(ground);
@@ -87,9 +82,7 @@ function start() {
       o.castShadow = true;
       o.receiveShadow = true;
       const m = o.material;
-      m.envMapIntensity = 1;
-      if (m.anisotropy) m.anisotropy = 0;          // brushed effect needs tangents the model doesn't carry
-      if (m.name === 'Satin') { m.roughness = .26; m.color.set(0xb9bec8); }
+      m.envMapIntensity = m.metalness > .5 ? 1.35 : 1;
     });
     rig.add(g.scene);
     ready = true;
