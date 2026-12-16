@@ -2,3 +2,6 @@
 _source/
 .DS_Store
 __pycache__/
+
+# formula sheet build
+tools/sheets/node_modules/

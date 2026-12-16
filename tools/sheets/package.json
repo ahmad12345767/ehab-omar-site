@@ -1,0 +1,7 @@
+{
+  "name": "ehab-formula-sheets",
+  "private": true,
+  "type": "module",
+  "description": "Typesets the official formula sheets into assets/data/sheets.js. Run: npm install && node build.mjs",
+  "devDependencies": { "katex": "0.16.22" }
+}

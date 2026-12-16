@@ -12,6 +12,7 @@
   const hasSol = flag ? flag.qs.length > 0 : !!row.det;
   const avail = { exam: !!row.exam, sol: hasSol, final: !!row.fin };
   let tab = P.get('tab') || 'exam';
+  W.EOView = { sub, row, flag, current: { tab, q: null } };       // read by formulas.js
   if (!avail[tab]) tab = ['exam', 'sol', 'final'].find(t => avail[t]) || 'exam';
   let qi = Math.max(0, Math.min(+(P.get('q') || 0), flag ? flag.qs.length - 1 : 0));
   const seenKey = `eo-seen-${sub.key}-${row.gi}-${row.ii}`;
@@ -145,6 +146,8 @@
     u.searchParams.set('tab', tab);
     tab === 'sol' && flag ? u.searchParams.set('q', qi) : u.searchParams.delete('q');
     history.replaceState(null, '', u);
+    W.EOView.current = { tab, q: tab === 'sol' && flag && flag.qs.length ? flag.qs[qi].t : null };
+    d.dispatchEvent(new CustomEvent('eo:view', { detail: W.EOView.current }));
   }
   function title(h, meta) { return `<div class="vw-sec"><h2>${h}</h2><span>${meta}</span></div>`; }
   function pages(n) { return n > 2 ? `${n} صفحات` : n === 2 ? 'صفحتان' : 'صفحة واحدة'; }

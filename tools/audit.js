@@ -40,7 +40,7 @@ function audit(d, w, page, width) {
     const name = (el.className && el.className.baseVal === undefined ? '.' + String(el.className).split(' ')[0] : '') || el.tagName.toLowerCase();
     const label = `${name} "${el.textContent.trim().replace(/\s+/g, ' ').slice(0, 28)}"`;
     if (fs >= 18 && lh / fs < 1.22 && r.height > lh * 1.6 && /[؀-ۿ]/.test(el.textContent)) out.push(`tight lines ${(lh / fs).toFixed(2)} at ${Math.round(fs)}px: ${label}`);
-    if ((r.right > vw + 2 || r.left < -2) && !el.closest('.rail, .ecards, .vw-qchips, .ring, .tile__glyph, .ftr__word'))
+    if ((r.right > vw + 2 || r.left < -2) && !el.closest('.rail, .ecards, .vw-qchips, .fs__topics, .ztab__wrap, .ring, .tile__glyph, .ftr__word'))
       out.push(`sticks out of the screen (${Math.round(r.left)}..${Math.round(r.right)}): ${label}`);
     if (['hidden', 'clip'].includes(cs.overflowY) && el.scrollHeight > el.clientHeight + 3 && cs.textOverflow !== 'ellipsis' && !el.closest('.ring__line'))
       out.push(`text clipped vertically: ${label}`);

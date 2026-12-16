@@ -9,7 +9,7 @@ A redesign concept for [ehabomar.co.il](https://ehabomar.co.il): the exam archiv
 | `index.html` | Home: the compass hero (it draws a circle, the page dives inside it, the archive opens as a ring), the four archives, the viewer, 2026 exams, courses, numbers, voices, FAQ |
 | `exams.html` | The archive hub, with search across all 445 exams |
 | `archive.html?s=bagrut` | One archive (`bagrut`, `grade10`, `grade9`, `arabic`), filterable by year, session and form |
-| `exam.html?s=bagrut&g=0&i=0` | The exam viewer: exam paper, worked solution per question, final answers |
+| `exam.html?s=bagrut&g=0&i=0` | The exam viewer: exam paper, worked solution per question, final answers, and the official formula sheet beside the exam (maths only) |
 | `courses.html`, `about.html`, `materials.html`, `contact.html` | The rest of the current site, redesigned |
 
 Four sample exams open fully inside the viewer (Bagrut 571 summer B 2026, grade 10 set 1, grade 9 set 1, Arabic 20381 summer A 2026). Every other exam in the archive opens its original PDF from ehabomar.co.il.
@@ -22,6 +22,7 @@ Pages are written in `src/` and assembled with shared header and footer:
 python3 tools/build_pages.py
 ```
 
+- `tools/audit.js` checks every page in the browser for tight lines, overlapping or clipped text, sideways overflow and broken links (see the comment at its top).
 - `tools/build_data.py` builds `assets/data/exams.js` (the archive listing) from `_source/exams-raw.json`.
 - `tools/compass_scene.py` is the Blender scene for the hero's drafting compass. The home page renders it live with WebGL (three.js, `assets/js/hero3d.js`): the model is exported to `assets/compass/compass.glb`, and its motion (fly in, stand up, one turn around the needle, lift away) is computed from the scroll position and eased every frame. The pencil line, the ink and the ring follow the same eased value, so they stay in sync. Re-export the model after changing it:
 
@@ -30,6 +31,18 @@ python3 tools/build_pages.py
 ```
 
 The same script can still render still frames in Cycles (`--frames 1-120`), for posters or social images.
+
+### Formula sheet (ورقة القوانين)
+
+In the exam viewer, maths exams get the Ministry's official formula sheet (4 or 5 units, chosen from the exam's level) beside the exam: a docked panel on desktop and tablet, a bottom sheet on phones. It opens at the section for the question on screen and follows the student from question to question. F shows and hides it.
+
+- `tools/sheets/src.mjs` holds every formula of both sheets, in the same wording and order as the printed pages (ehabomar.co.il/site/material/id/3 and id/4). `tools/sheets/z.json` is the normal-distribution table, read from the PDF's text.
+- `assets/js/formulas.js` is the panel; the question-title → section rules are at its top.
+- After changing a formula, typeset the sheets again (KaTeX, once, at build time):
+
+```bash
+cd tools/sheets && npm install && node build.mjs
+```
 
 Preview locally:
 
