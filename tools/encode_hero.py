@@ -6,9 +6,12 @@ from PIL import Image
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 JOBS = [('render', (('lg', 1600, 72), ('md', 960, 70))), ('render_p', (('sm', 720, 70),))]
+ODD_ONLY = {'render_p'}  # phones play every other frame
 
 for folder, outs in JOBS:
     src = sorted(glob.glob(f'{ROOT}/_source/{folder}/f*.png'))
+    if folder in ODD_ONLY:
+        src = [p for p in src if int(os.path.basename(p)[1:4]) % 2 == 1]
     tot = {d: 0 for d, _, _ in outs}
     for d, _, _ in outs:
         os.makedirs(f'{ROOT}/assets/hero/{d}', exist_ok=True)

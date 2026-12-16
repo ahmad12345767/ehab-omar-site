@@ -57,9 +57,11 @@
     }
 
     // load order: coarse frames first so scrubbing works early, then fill in
+    // (phones load every other frame: 72 is plenty on a small screen)
     const order = [], seen = new Set();
-    [48, 24, 12, 6, 3, 1].forEach(step => { for (let i = 0; i < FRAMES; i += step) if (!seen.has(i)) { seen.add(i); order.push(i); } });
-    if (!seen.has(FRAMES - 1)) order.splice(1, 0, FRAMES - 1);
+    (portrait ? [48, 24, 12, 6, 2] : [48, 24, 12, 6, 3, 1]).forEach(step => { for (let i = 0; i < FRAMES; i += step) if (!seen.has(i)) { seen.add(i); order.push(i); } });
+    const last = portrait ? FRAMES - 2 : FRAMES - 1;
+    if (!seen.has(last)) order.splice(1, 0, last);
     const loadLabel = hero.querySelector('[data-load]'), loader = hero.querySelector('.hero__loader');
     let q = 0;
     const next = () => {
@@ -79,8 +81,8 @@
       };
       im.onload = () => {
         loadedCount++;
-        if (loadLabel) loadLabel.textContent = String(Math.round(loadedCount / FRAMES * 100)).padStart(3, '0');
-        if (loadedCount >= FRAMES && loader) loader.classList.add('is-done');
+        if (loadLabel) loadLabel.textContent = String(Math.min(100, Math.round(loadedCount / order.length * 100))).padStart(3, '0');
+        if (loadedCount >= order.length && loader) loader.classList.add('is-done');
         if (Math.abs(i - want) < 6 || drawn < 0) { drawn = -1; draw(); }
         next();
       };

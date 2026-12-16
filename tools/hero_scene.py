@@ -396,6 +396,9 @@ if SAVE:
 os.makedirs(OUT, exist_ok=True)
 frames = []
 for part in FRAMES.split(","):
+    part = part.strip()
+    if not part:
+        continue
     if "-" in part:
         a, b = part.split("-")
         frames += list(range(int(a), int(b) + 1))
