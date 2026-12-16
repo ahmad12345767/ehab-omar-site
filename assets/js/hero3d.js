@@ -136,7 +136,7 @@ function start() {
     camera.aspect = L.vw / L.vh;
     camera.fov = 2 * Math.atan((3 * L.vh / 2) / (L.r * 18)) / D;   // radius 3 at the page == L.r pixels
     camera.updateProjectionMatrix();
-    H.dropWorld = L.portrait ? (0.34 * L.vh) * (3 / L.r) : 0;
+    H.dropWorld = L.portrait ? (0.12 * L.vh) * (3 / L.r) : 0;
   }
   resize();
   addEventListener('resize', resize);
