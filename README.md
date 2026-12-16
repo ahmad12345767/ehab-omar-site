@@ -23,12 +23,13 @@ python3 tools/build_pages.py
 ```
 
 - `tools/build_data.py` builds `assets/data/exams.js` (the archive listing) from `_source/exams-raw.json`.
-- `tools/compass_scene.py` is the Blender scene for the hero: a chrome drafting compass that flies in, stands up, spins once around its needle and draws the circle, rendered with a transparent background (only the compass and its soft shadow). It also writes `assets/compass/track.json`, the pencil angle for every frame, so the circle drawn on the page follows the pencil exactly. Encode the frames with `tools/encode_compass.py`:
+- `tools/compass_scene.py` is the Blender scene for the hero's drafting compass. The home page renders it live with WebGL (three.js, `assets/js/hero3d.js`): the model is exported to `assets/compass/compass.glb`, and its motion (fly in, stand up, one turn around the needle, lift away) is computed from the scroll position and eased every frame. The pencil line, the ink and the ring follow the same eased value, so they stay in sync. Re-export the model after changing it:
 
 ```bash
-/Applications/Blender.app/Contents/MacOS/Blender -b -P tools/compass_scene.py -- --out _source/compass --frames 1-120 --samples 48
-python3 tools/encode_compass.py
+/Applications/Blender.app/Contents/MacOS/Blender -b -P tools/compass_scene.py -- --frames "" --glb assets/compass/compass.glb
 ```
+
+The same script can still render still frames in Cycles (`--frames 1-120`), for posters or social images.
 
 Preview locally:
 
@@ -38,4 +39,4 @@ python3 -m http.server 8790
 
 then open http://localhost:8790.
 
-Libraries (from jsDelivr): GSAP + ScrollTrigger, Lenis. Type: the system font (SF Arabic / SF Pro on Apple devices), IBM Plex Sans Arabic elsewhere, STIX Two Text for the maths on the hero.
+Libraries (from jsDelivr): GSAP + ScrollTrigger, Lenis, three.js (home page only). Type: the system font (SF Arabic / SF Pro on Apple devices), IBM Plex Sans Arabic elsewhere, STIX Two Text for the maths on the hero.

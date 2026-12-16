@@ -28,16 +28,11 @@
   d.querySelectorAll('.hub-hints button').forEach(b => b.addEventListener('click', () => { q.value = b.textContent; search(); q.focus(); }));
   d.addEventListener('click', e => { if (!e.target.closest('.hub-search')) out.hidden = true; });
 
-  /* latest */
+  /* latest: summer 2026, as cards that open whatever the switch says */
   const latest = $('[data-latest]');
   const rows = C.all('bagrut').filter(r => r.g.year === 2026 && /صيف/.test(r.g.session));
-  latest.innerHTML = rows.map(r => `<div class="erow">
-      <div class="erow__form"><b>${r.form.num}</b></div>
-      <span class="erow__lvl">${r.g.session} ${r.g.year} · ${r.lvl}</span>
-      ${r.flag ? '<span class="badge">يفتح كاملاً في العارض</span>' : '<span class="badge badge--soft">حلّ مفصّل</span>'}
-      <div class="erow__acts">
-        <a href="${C.url(r, 'exam')}">النموذج</a>
-        <a class="${r.flag ? 'is-main' : ''}" href="${C.url(r, 'sol')}">الحل المفصّل</a>
-        <a href="${C.url(r, 'final')}">الإجابات</a>
-      </div></div>`).join('');
+  let mode = C.getMode();
+  const draw = () => { latest.innerHTML = rows.map(r => C.card(r, mode)).join(''); };
+  C.modeSwitch(d.querySelector('[data-mode]'), mode, m => { mode = m; draw(); });
+  draw();
 })();

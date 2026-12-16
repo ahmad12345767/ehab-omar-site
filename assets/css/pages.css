@@ -244,7 +244,6 @@ a.tile--subject:hover { transform: scale(1.012); box-shadow: 0 24px 60px rgba(0,
 .rgroup__h { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .rgroup__h h3 { font-size: 24px; font-weight: 700; display: flex; gap: 12px; align-items: baseline; }
 .rgroup__h h3 .num { color: var(--accent); }
-.rgroup__h span { font-size: 14px; color: var(--text-2); }
 .erow { display: grid; grid-template-columns: 180px 1fr auto auto; gap: 20px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line-2); }
 .erow__form { display: flex; align-items: baseline; gap: 8px; }
 .erow__form b { font-size: 30px; font-weight: 700; line-height: 1; direction: ltr; }
@@ -469,3 +468,73 @@ body.app { background: var(--bg-2); overflow: hidden; height: 100vh; height: 100
   .hero__math .m--2 .lbl { font-size: 38px; }
 }
 @media (max-width: 734px) { .vw-sec { flex-direction: column; gap: 2px; } .vw-sec h2 { font-size: 24px; } }
+.hero__compass { opacity: 0; transition: opacity .8s var(--ease-out); }
+.hero__compass.is-ready { opacity: 1; }
+
+.tile--soft .steps li { border-top-color: rgba(0, 0, 0, .12); color: var(--text); }
+.tile--soft .steps li::before { background: var(--accent); color: #fff; }
+
+/* ================================================================ ARCHIVE v2: "what do you need?" + cards */
+.filters__row--top { justify-content: space-between; }
+.mode { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.mode__label { font-size: 17px; font-weight: 700; }
+.mode__seg { position: relative; display: inline-flex; padding: 4px; border-radius: 14px; background: #e8e8ed; }
+.mode__seg button { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 10px; font-size: 15px; font-weight: 600; color: var(--text-2); transition: color .25s; white-space: nowrap; }
+.mode__seg button svg { width: 18px; height: 18px; }
+.mode__seg button:hover { color: var(--text); }
+.mode__seg button.is-on { color: var(--text); }
+.mode__seg button.is-on svg { color: var(--accent); }
+.mode__pill { position: absolute; top: 4px; bottom: 4px; border-radius: 10px; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .14), 0 0 0 .5px rgba(0, 0, 0, .04); transition: left .4s var(--ease-out), width .4s var(--ease-out); }
+
+.rgroup { margin-top: 12px; }
+.rgroup__h { position: sticky; top: var(--stick, 190px); z-index: 10; display: flex; align-items: baseline; gap: 16px; padding: 18px 0 14px; margin-bottom: 18px; background: rgba(251, 251, 253, .9); backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px); border-bottom: 1px solid var(--line); }
+.rgroup__year { font-size: clamp(44px, 5vw, 68px); font-weight: 800; line-height: .95; color: var(--accent); direction: ltr; font-feature-settings: "tnum" 1; letter-spacing: -.02em; }
+.rgroup__name { font-size: clamp(22px, 2.2vw, 30px); font-weight: 700; }
+.rgroup__count { margin-inline-start: auto; font-size: 15px; font-weight: 500; color: var(--text-2); }
+.ecards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; padding-bottom: 32px; }
+.ecard { position: relative; display: flex; flex-direction: column; min-height: 230px; padding: 22px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .05); transition: transform .4s var(--ease-out), box-shadow .4s var(--ease-out); }
+a.ecard[href]:hover { transform: translateY(-4px); box-shadow: 0 18px 44px rgba(0, 0, 0, .1), 0 0 0 1.5px var(--accent); }
+.ecard__top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--text-2); min-height: 26px; }
+.ecard__num { margin-top: auto; padding-top: 16px; font-size: 64px; font-weight: 800; line-height: 1; letter-spacing: -.02em; direction: ltr; text-align: right; }
+.ecard__num--txt { font-size: 26px; line-height: 1.2; direction: rtl; letter-spacing: 0; }
+.ecard__old { font-size: 13px; color: var(--text-3); margin-top: 4px; }
+.ecard__files { display: flex; gap: 6px; margin-top: 16px; flex-wrap: wrap; }
+.ecard__files i { font-style: normal; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 980px; background: #f0f0f3; color: #aeaeb2; text-decoration: line-through; }
+.ecard__files i.is-yes { color: var(--text-2); text-decoration: none; }
+.ecard__files i.is-yes.is-cur { background: var(--accent-soft); color: var(--accent-ink); }
+.ecard__go { display: flex; align-items: center; gap: 4px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line-2); font-size: 15px; font-weight: 600; color: var(--accent-ink); }
+.ecard__go::after { content: "‹"; font-size: 1.3em; line-height: 1; transition: transform .3s var(--ease-out); }
+a.ecard[href]:hover .ecard__go::after { transform: translateX(-4px); }
+.ecard.is-flag { background: var(--dark-2); color: #f5f5f7; box-shadow: none; }
+.ecard.is-flag .ecard__top, .ecard.is-flag .ecard__old { color: #a1a1a6; }
+.ecard.is-flag .ecard__files i { background: #2c2c2e; color: #636366; }
+.ecard.is-flag .ecard__files i.is-yes { color: #d2d2d7; }
+.ecard.is-flag .ecard__files i.is-yes.is-cur { background: rgba(245, 99, 0, .22); color: #ff8a3d; }
+.ecard.is-flag .ecard__go { color: #ff8a3d; border-color: #2c2c2e; }
+.ecard.is-flag .badge { background: rgba(245, 99, 0, .2); color: #ff8a3d; }
+.ecard.is-off { opacity: .55; cursor: not-allowed; }
+.ecard.is-off .ecard__go { color: var(--text-3); }
+.ecard.is-off .ecard__go::after { content: none; }
+@media (max-width: 734px) {
+  .mode { width: 100%; }
+  .mode__label { display: none; }
+  .mode__seg { width: 100%; }
+  .mode__seg button { flex: 1; justify-content: center; padding: 0 6px; font-size: 13.5px; gap: 5px; }
+  .mode__seg button svg { display: none; }
+  .filters__row--top .filters__count { display: none; }
+  .rgroup__h { top: 52px; }
+  .ecards { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .ecard { min-height: 200px; padding: 16px; }
+  .ecard__num { font-size: 46px; }
+  .ecard__num--txt { font-size: 19px; }
+  .ecard__files i { font-size: 11px; padding: 2px 7px; }
+}
+@media (max-width: 734px) {
+  .rgroup__h { gap: 10px; padding: 12px 0 10px; }
+  .rgroup__year { font-size: 40px; }
+  .rgroup__name { font-size: 18px; }
+  .rgroup__count { display: none; }
+  .ecard__go { font-size: 13px; white-space: nowrap; }
+  .ecard__top { font-size: 12px; }
+  .ecard__top .badge { display: none; }
+}

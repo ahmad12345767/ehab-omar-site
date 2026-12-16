@@ -65,17 +65,15 @@
     if (state.q) { const hay = [r.g.title, r.label, r.form.num, r.form.old, r.lvl].join(' '); return state.q.split(/\s+/).every(t => hay.includes(t)); }
     return true;
   };
-  const rowHTML = r => {
-    const sol = r.flag ? r.flag.qs.length : r.det;
-    const badge = r.flag ? '<span class="badge">يفتح كاملاً في العارض</span>' : sol ? '<span class="badge badge--soft">حلّ مفصّل</span>' : '<span class="badge badge--soft">إجابات نهائية</span>';
-    const form = r.form.text ? `<div class="erow__form erow__form--txt"><b>${r.label}</b></div>` : `<div class="erow__form"><b>${r.form.num}</b>${r.form.old ? `<small>(${r.form.old})</small>` : ''}</div>`;
-    return `<div class="erow">${form}<span class="erow__lvl">${r.lvl || ''}</span>${badge}
-      <div class="erow__acts">
-        <a class="${r.exam ? '' : 'is-off'}" href="${C.url(r, 'exam')}">النموذج</a>
-        <a class="${r.flag && r.flag.qs.length ? 'is-main' : ''}${sol ? '' : ' is-off'}" href="${C.url(r, 'sol')}">الحل المفصّل</a>
-        <a class="${r.fin ? '' : 'is-off'}" href="${C.url(r, 'final')}">الإجابات</a>
-      </div></div>`;
-  };
+  /* what do you need? (exam / worked solution / final answers): chosen once, every card opens that */
+  let mode = C.getMode();
+  C.modeSwitch(d.querySelector('[data-mode]'), mode, m => { mode = m; draw(); });
+
+  /* the year headers stick under the filter bar: keep the offset in step with its height */
+  const filters = d.querySelector('.filters');
+  const syncStick = () => d.documentElement.style.setProperty('--stick', (filters.getBoundingClientRect().height + (innerWidth > 734 ? 52 : 52)) + 'px');
+  new ResizeObserver(syncStick).observe(filters); syncStick();
+
   function draw() {
     const hits = rows.filter(match);
     const groups = [];
@@ -85,12 +83,18 @@
     more.hidden = shown.length >= groups.length;
     if (!hits.length) { cat.innerHTML = `<div class="results__empty">لا توجد نتائج لهذا البحث.<button class="btn btn--dark" type="button" onclick="document.querySelector('[data-f-reset]').click()">مسح الفلاتر</button></div>`; return; }
     cat.innerHTML = shown.map(gr => `
-      <div class="rgroup">
-        <div class="rgroup__h"><h3>${isYear ? `<span class="num">${gr.g.year}</span>${gr.g.session}` : `${gr.g.track}<span class="num">${gr.g.set}</span>`}</h3><span>${gr.items.length} ${gr.items.length > 2 ? 'امتحانات' : gr.items.length === 2 ? 'امتحانان' : 'امتحان'}</span></div>
-        ${gr.items.map(rowHTML).join('')}
-      </div>`).join('');
+      <section class="rgroup">
+        <header class="rgroup__h">
+          ${isYear
+            ? `<span class="rgroup__year">${gr.g.year}</span><span class="rgroup__name">${gr.g.session}</span>`
+            : `<span class="rgroup__year">${gr.g.set}</span><span class="rgroup__name">مجموعة · ${gr.g.track}</span>`}
+          <span class="rgroup__count">${gr.items.length} ${gr.items.length > 2 ? 'امتحانات' : gr.items.length === 2 ? 'امتحانان' : 'امتحان'}</span>
+        </header>
+        <div class="ecards">${gr.items.map(r => C.card(r, mode)).join('')}</div>
+      </section>`).join('');
     const u = new URL(location.href);
     ['q', 'a', 'b', 'f'].forEach(k => state[k] ? u.searchParams.set(k, state[k]) : u.searchParams.delete(k));
+    u.searchParams.set('m', mode);
     history.replaceState(null, '', u);
     W.ScrollTrigger && W.ScrollTrigger.refresh();
   }

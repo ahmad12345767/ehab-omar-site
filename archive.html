@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=261216235015">
-<link rel="stylesheet" href="assets/css/pages.css?v=261216235015">
+<link rel="stylesheet" href="assets/css/site.css?v=261217001344">
+<link rel="stylesheet" href="assets/css/pages.css?v=261217001344">
 </head>
 <body>
 <header class="gnav">
@@ -47,6 +47,18 @@
 
   <div class="filters">
     <div class="container container--wide filters__in">
+      <div class="filters__row filters__row--top">
+        <div class="mode" data-mode>
+  <span class="mode__label">ماذا تحتاج؟</span>
+  <div class="mode__seg" role="radiogroup" aria-label="ماذا تحتاج؟">
+    <span class="mode__pill" aria-hidden="true"></span>
+    <button type="button" role="radio" data-m="exam"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="4.5" y="2.5" width="11" height="15" rx="2"/><path d="M7.5 7h5M7.5 10h5M7.5 13h3"/></svg>النموذج</button>
+    <button type="button" role="radio" data-m="sol"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7.5"/><path d="M6.8 10.3 9 12.5l4.2-4.6"/></svg>الحل المفصّل</button>
+    <button type="button" role="radio" data-m="final"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5h8.5M8 10h8.5M8 14.5h8.5"/><path d="M3.5 5.5 4.5 6.5 6 4.5M3.5 10l1 1 1.5-2M3.5 14.5l1 1 1.5-2"/></svg>الإجابات النهائية</button>
+  </div>
+</div>
+        <span class="filters__count" data-f-count></span>
+      </div>
       <div class="filters__row">
         <label class="search">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="m17 17-3.6-3.6"/></svg>
@@ -55,8 +67,7 @@
         </label>
         <span class="select"><select data-f-a aria-label="السنة"></select></span>
         <span class="select" data-f-b-wrap><select data-f-b aria-label="الموعد"></select></span>
-        <span class="filters__count" data-f-count></span>
-        <button class="filters__reset" type="button" data-f-reset>مسح</button>
+        <button class="filters__reset" type="button" data-f-reset>مسح الفلاتر</button>
       </div>
       <div class="filters__row" data-f-forms-row><div class="chips" data-f-forms></div></div>
     </div>
@@ -105,9 +116,9 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="assets/js/site.js?v=261216235015" defer></script>
-<script src="assets/data/exams.js?v=261216235015" defer></script>
-<script src="assets/js/catalog.js?v=261216235015" defer></script>
-<script src="assets/js/archive.js?v=261216235015" defer></script>
+<script src="assets/js/site.js?v=261217001344" defer></script>
+<script src="assets/data/exams.js?v=261217001344" defer></script>
+<script src="assets/js/catalog.js?v=261217001344" defer></script>
+<script src="assets/js/archive.js?v=261217001344" defer></script>
 </body>
 </html>

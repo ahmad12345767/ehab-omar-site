@@ -6,7 +6,6 @@
   const seg = (p, a, b) => clamp((p - a) / (b - a));
   const ss = t => t * t * (3 - 2 * t);
   const eo = t => 1 - Math.pow(1 - t, 3);
-  const pad3 = n => String(n).padStart(3, '0');
 
   /* =================================================================== HERO */
   const hero = d.querySelector('#hero');
@@ -19,7 +18,6 @@
     const ring = $('[data-ring]');
     const arcs = [...hero.querySelectorAll('[data-arc]')], dots = [...hero.querySelectorAll('[data-dot]')], labs = [...hero.querySelectorAll('[data-lab]')];
     const ringCopy = $('[data-ring-copy]'), ringLines = [...hero.querySelectorAll('.ring__line > span')], ringGo = $('[data-ring-go]');
-    const canvas = $('[data-compass]'), ctx = canvas.getContext('2d');
 
     /* the maths drawings: every stroke draws itself, one figure after another */
     let k = 0;
@@ -31,41 +29,22 @@
       });
     });
 
-    /* compass frames */
-    const N = 120, imgs = new Array(N);
-    let track = { cx: .5, cy: .5, rx: .16898, ry: .30041, draw: [58, 104], theta: [] };
-    fetch('assets/compass/track.json').then(r => r.json()).then(j => { track = j; layout(); render(); }).catch(() => {});
-    const ready = i => imgs[i] && imgs[i].complete && imgs[i].naturalWidth > 0;
-    const nearest = i => { for (let r = 0; r < N; r++) { if (ready(i - r)) return i - r; if (ready(i + r)) return i + r; } return -1; };
-    const order = [], seen = new Set();
-    [30, 15, 8, 4, 2, 1].forEach(st => { for (let i = 0; i < N; i += st) if (!seen.has(i)) { seen.add(i); order.push(i); } });
-    let q = 0;
-    const next = () => {
-      if (q >= order.length) return;
-      const i = order[q++], im = new Image();
-      im.decoding = 'async';
-      im.onload = im.onerror = () => { if (Math.abs(i - frame) < 4) { drawn = -1; requestRender(); } next(); };
-      im.src = `assets/compass/f${pad3(i + 1)}.webp`;
-      imgs[i] = im;
-    };
-    for (let c = 0; c < 6; c++) next();
-
-    /* geometry */
-    let vw = 0, vh = 0, s = 1, fx = 0, fy = 0, fw = 0, fh = 0, cx = 0, cy = 0, r = 0, dpr = 1, portrait = false;
+    /* geometry: the circle sits in the middle of the stage */
+    let vw = 0, vh = 0, cx = 0, cy = 0, r = 0, portrait = false;
     function layout() {
       vw = stage.clientWidth; vh = stage.clientHeight;
       portrait = vh / vw > 1.15;
-      s = Math.min(vh / 900, (0.84 * vw) / (2 * track.ry * 900));
-      fw = 1600 * s; fh = 900 * s; fx = (vw - fw) / 2; fy = (vh - fh) / 2;
-      cx = fx + track.cx * fw; cy = fy + track.cy * fh; r = track.ry * fh;
-      dpr = Math.min(W.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr);
+      r = Math.min(0.30 * vh, 0.42 * vw);
+      cx = vw / 2; cy = vh / 2;
       lineSvg.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
       paper.style.transformOrigin = `${cx}px ${cy}px`;
       bigOut.style.transformOrigin = bigIn.style.transformOrigin = `${cx}px ${cy}px`;
       placeLabels();
-      drawn = -1;
     }
+
+    /* the pencil's angle at any point of the scroll: the same path the 3D compass follows (hero3d.js) */
+    const eio = t => { t = clamp(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+    const thetaAt = p => { const f = 1 + 119 * seg(p, 0, .5); return f > 104 ? 360 : 360 * eio((f - 58) / 46); };
 
     /* ring labels sit just outside the ring: top, right, bottom, left (phones turn the side labels upright) */
     const MIDS = [-90, 0, 90, 180], RR = 372, GAP = 22, HALF = 45 - GAP / 2;
@@ -88,34 +67,12 @@
     }
 
     /* drawing */
-    let progress = 0, frame = 0, drawn = -1, lastOy = 0, raf = 0;
-    const requestRender = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); }); };
+    let progress = 0, raf = 0;
+    const requestRender = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(progress); }); };
     const vis = (el, o) => { el.style.opacity = o.toFixed(3); el.style.visibility = o > .001 ? 'visible' : 'hidden'; };
 
-    function drawCompass(i, oy) {
-      if (i >= N - 1) { if (drawn !== -2) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); drawn = -2; } return; }
-      const k2 = nearest(i);
-      if (k2 < 0 || (k2 === drawn && oy === lastOy)) return;
-      drawn = k2; lastOy = oy;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, vw, vh);
-      ctx.drawImage(imgs[k2], fx, fy + oy, fw, fh);
-      if (portrait) {
-        // on phones the frame ends inside the screen: feather its top and bottom so the soft shadow never shows an edge
-        const y0 = fy + oy, f = .14, g = ctx.createLinearGradient(0, y0, 0, y0 + fh);
-        g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(f, '#000'); g.addColorStop(1 - f, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.globalCompositeOperation = 'destination-in'; ctx.fillStyle = g; ctx.fillRect(0, y0, vw, fh);
-        ctx.globalCompositeOperation = 'source-over';
-      }
-    }
-
-    function render() {
-      const p = progress;
-      navDark && navDark();
-      /* 1 · compass: the first half of the scroll plays the 120 frames */
-      frame = Math.round(seg(p, 0, .5) * (N - 1));
-      const oy = portrait ? Math.round((1 - ss(seg(frame, 0, 40))) * 0.34 * vh) : 0;
-      drawCompass(frame, oy);
+    function render(p) {
+      navDark();
 
       /* 2 · words around it */
       vis(copy, 1 - seg(p, .015, .07));
@@ -126,9 +83,8 @@
       vis(says[0], s1); says[0].style.translate = `0 ${(24 * (1 - seg(p, .085, .11))).toFixed(1)}px`;
       vis(says[1], s2); says[1].style.translate = `0 ${(24 * (1 - seg(p, .235, .26))).toFixed(1)}px`;
 
-      /* 3 · the pencil line follows the compass exactly (angle exported from Blender) */
-      const th = track.theta.length ? track.theta[Math.min(frame, track.theta.length - 1)] : 0;
-      const drawT = clamp(th / 360);
+      /* 3 · the pencil line follows the compass exactly */
+      const drawT = clamp(thetaAt(p) / 360);
 
       /* 4 · ink fills the circle, then the camera dives through it */
       const fill = ss(seg(p, .47, .545));
@@ -188,14 +144,18 @@
     };
     addEventListener('scroll', navDark, { passive: true });
 
+    /* the 3D compass (hero3d.js) runs its own eased loop and drives these layers from it;
+       until it starts (or without WebGL) the layers follow the scroll directly */
+    const HERO = W.EOHero = { target: 0, engine: false, renderDOM: render, layout: () => ({ vw, vh, r, cx, cy, portrait }) };
+    const update = v => { progress = v; HERO.target = v; if (!HERO.engine) requestRender(); };
     layout();
-    addEventListener('resize', () => { layout(); render(); });
+    addEventListener('resize', () => { layout(); if (!HERO.engine) render(progress); });
     if (G && ST) {
-      ST.create({ trigger: hero, start: 'top top', end: 'bottom bottom', onUpdate: self => { progress = self.progress; requestRender(); } });
+      ST.create({ trigger: hero, start: 'top top', end: 'bottom bottom', onUpdate: self => update(self.progress) });
     } else {
-      addEventListener('scroll', () => { const b = hero.getBoundingClientRect(); progress = clamp(-b.top / (b.height - innerHeight)); requestRender(); }, { passive: true });
+      addEventListener('scroll', () => { const b = hero.getBoundingClientRect(); update(clamp(-b.top / (b.height - innerHeight))); }, { passive: true });
     }
-    render();
+    render(0);
   }
 
   /* =================================================================== 2026 CARDS */

@@ -47,3 +47,43 @@
   const subject = k => EO.subjects.find(s => s.key === k);
   window.EOCat = { PDF, DETAIL, parseGroup, parseForm, level, all, url, subject };
 })();
+
+/* Exam cards + the "what do you need?" switch, shared by the archive and the hub. */
+(() => {
+  const C = window.EOCat;
+  if (!C) return;
+  const MODES = { exam: 'النموذج', sol: 'الحل المفصّل', final: 'الإجابات النهائية' };
+  const OPEN = { exam: 'افتح النموذج', sol: 'افتح الحل المفصّل', final: 'افتح الإجابات' };
+  C.MODES = MODES;
+  C.avail = r => ({ exam: !!r.exam, sol: r.flag ? r.flag.qs.length > 0 : !!r.det, final: !!r.fin });
+  C.getMode = () => {
+    const m = new URLSearchParams(location.search).get('m') || localStorage.getItem('eo-mode') || 'sol';
+    return MODES[m] ? m : 'sol';
+  };
+  C.card = (r, mode) => {
+    const a = C.avail(r), ok = a[mode];
+    const files = Object.keys(MODES).map(k => `<i class="${a[k] ? 'is-yes' : ''}${k === mode ? ' is-cur' : ''}">${k === 'exam' ? 'النموذج' : k === 'sol' ? 'الحل' : 'الإجابات'}</i>`).join('');
+    const num = r.form.text ? `<b class="ecard__num ecard__num--txt">${r.label}</b>` : `<b class="ecard__num">${r.form.num}</b>`;
+    return `<a class="ecard${r.flag ? ' is-flag' : ''}${ok ? '' : ' is-off'}" ${ok ? `href="${C.url(r, mode)}"` : 'aria-disabled="true"'}>
+      <span class="ecard__top"><span>${r.lvl || ''}</span>${r.flag ? '<span class="badge">كامل في العارض</span>' : ''}</span>
+      ${num}${r.form.old ? `<span class="ecard__old">سابقاً ${r.form.old}</span>` : ''}
+      <span class="ecard__files">${files}</span>
+      <span class="ecard__go">${ok ? OPEN[mode] : 'غير متوفّر لهذا الامتحان'}</span>
+    </a>`;
+  };
+  /* the segmented switch: a sliding pill, remembers the choice */
+  C.modeSwitch = (root, mode, onChange) => {
+    const pill = root.querySelector('.mode__pill'), btns = [...root.querySelectorAll('[data-m]')];
+    const place = () => {
+      const b = btns.find(x => x.dataset.m === mode);
+      btns.forEach(x => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-checked', String(x === b)); });
+      pill.style.left = b.offsetLeft + 'px'; pill.style.width = b.offsetWidth + 'px';
+    };
+    btns.forEach(b => b.addEventListener('click', () => {
+      mode = b.dataset.m; localStorage.setItem('eo-mode', mode); place(); onChange(mode);
+    }));
+    addEventListener('resize', place);
+    document.fonts && document.fonts.ready.then(place);
+    place();
+  };
+})();

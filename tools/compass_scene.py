@@ -24,6 +24,7 @@ FRAMES = arg("--frames", "1-120")
 PCT = int(arg("--pct", "100"))
 SAMPLES = int(arg("--samples", "64"))
 SAVE = arg("--save", "")
+GLB = arg("--glb", "")
 N = 120
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -299,6 +300,26 @@ print("TRACK", {k: v for k, v in info.items() if k != "theta"}, flush=True)
 
 if SAVE:
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, SAVE))
+
+if GLB:
+    # the model alone, at rest (needle tip at the origin, Z up), for the live WebGL hero
+    root.animation_data_clear()
+    root.location = (0, 0, 0)
+    root.rotation_euler = (0, 0, 0)
+    # flat caps stay flat, round sides stay smooth (real-time reflections show every bent normal)
+    for ob in root.children:
+        if ob.type == "MESH":
+            for m in [m for m in ob.modifiers if m.type == "WEIGHTED_NORMAL"]:
+                ob.modifiers.remove(m)
+            ob.data.set_sharp_from_angle(angle=math.radians(35))
+    bpy.ops.object.select_all(action="DESELECT")
+    for ob in [root] + list(root.children):
+        ob.select_set(True)
+    bpy.context.view_layer.objects.active = root
+    bpy.ops.export_scene.gltf(filepath=os.path.join(ROOT, GLB), export_format="GLB", use_selection=True,
+                              export_yup=False, export_apply=True, export_animations=False, export_cameras=False,
+                              export_lights=False)
+    print("GLB", os.path.getsize(os.path.join(ROOT, GLB)), flush=True)
 
 os.makedirs(OUT, exist_ok=True)
 frames = []

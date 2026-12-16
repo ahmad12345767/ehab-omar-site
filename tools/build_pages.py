@@ -65,6 +65,16 @@ def nav(active):
 </header>
 <nav class="mnav" aria-label="القائمة">{links}<a class="btn" href="courses.html#trial">ابدأ التجربة المجانية</a></nav>'''
 
+MODE = """<div class="mode" data-mode>
+  <span class="mode__label">ماذا تحتاج؟</span>
+  <div class="mode__seg" role="radiogroup" aria-label="ماذا تحتاج؟">
+    <span class="mode__pill" aria-hidden="true"></span>
+    <button type="button" role="radio" data-m="exam"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="4.5" y="2.5" width="11" height="15" rx="2"/><path d="M7.5 7h5M7.5 10h5M7.5 13h3"/></svg>النموذج</button>
+    <button type="button" role="radio" data-m="sol"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7.5"/><path d="M6.8 10.3 9 12.5l4.2-4.6"/></svg>الحل المفصّل</button>
+    <button type="button" role="radio" data-m="final"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5h8.5M8 10h8.5M8 14.5h8.5"/><path d="M3.5 5.5 4.5 6.5 6 4.5M3.5 10l1 1 1.5-2M3.5 14.5l1 1 1.5-2"/></svg>الإجابات النهائية</button>
+  </div>
+</div>"""
+
 RIBBON = '<div class="ribbon">جديد: كورس فيزياء أونلاين للصف العاشر. <a href="courses.html">اعرف المزيد ‹</a></div>'
 
 def footer():
@@ -118,7 +128,7 @@ def scripts(names):
 def render(text):
     text = re.sub(r'\{\{head:([^|}]*)\|([^}]*)\}\}', lambda m: head(m.group(1), m.group(2)), text)
     text = re.sub(r'\{\{nav:([a-z]*)\}\}', lambda m: nav(m.group(1)), text)
-    text = text.replace('{{ribbon}}', RIBBON).replace('{{footer}}', footer())
+    text = text.replace('{{mode}}', MODE).replace('{{ribbon}}', RIBBON).replace('{{footer}}', footer())
     text = re.sub(r'\{\{scripts:([^}]*)\}\}', lambda m: scripts(m.group(1).split(',')), text)
     text = re.sub(r'(src="assets/(?:js|data)/[^"?]+\.js)"', lambda m: m.group(1) + '?v=' + V + '"', text)
     text = text.replace('{{chev}}', CHEV).replace('{{chev-r}}', CHEV_R).replace('{{mark}}', MARK)
