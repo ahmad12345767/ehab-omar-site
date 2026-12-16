@@ -1,0 +1,4 @@
+# working files: downloaded PDFs, full-size renders, the .blend
+_source/
+.DS_Store
+__pycache__/
