@@ -1,55 +1,47 @@
 <!doctype html>
-<html lang="ar" dir="rtl" class="no-js">
+<html lang="ar" dir="rtl">
 <head>
 {{head:تواصل — معهد إيهاب عمر|اتصل بنا أو زورنا في باقة الغربية، المدخل الجنوبي.}}
 </head>
 <body>
-{{header:contact}}
+{{nav:contact}}
 <main>
-  <section class="phead" data-theme="dark">
-    <div class="phead__bg"><img src="assets/hero/md/f135.webp" alt="" data-parallax="6"></div>
-    <div class="wrap">
-      <nav class="crumbs" aria-label="مسار التنقّل"><a href="index.html">الرئيسية</a>{{arrow}}<span>تواصل</span></nav>
-      <h1 data-split data-split-now>نحن على بُعد<br><em>مكالمة.</em></h1>
-      <p class="lede" data-reveal data-reveal-now data-delay=".4">سؤال عن كورس، تسجيل لدورة وجاهية، أو استفسار عن امتحان؟ اتصل بنا، راسلنا، أو زورنا في المعهد.</p>
+  <section class="phero">
+    <div class="container">
+      <p class="eyebrow">تواصل</p>
+      <h1 class="headline">نحن على بُعد مكالمة.</h1>
+      <p class="lede">سؤال عن كورس، تسجيل لدورة وجاهية، أو استفسار عن امتحان؟ اتصل بنا، راسلنا، أو زورنا في المعهد.</p>
     </div>
   </section>
 
-  <section class="sec grid-paper" data-theme="paper">
-    <div class="wrap contact-grid">
-      <div class="cbox" data-reveal>
-        <span class="label">اتصل بنا</span>
-        <h3>الهاتف والبريد</h3>
-        <div class="clines">
-          <a href="tel:0507403037"><span class="big">050-740-3037</span><small>المعهد</small></a>
-          <a href="tel:0537038597"><span class="big">053-703-8597</span><small>استفسارات</small></a>
-          <a href="tel:0503366380"><span class="big">050-336-6380</span><small>هاتف إضافي</small></a>
-          <a href="mailto:contact@ehabomar.co.il"><span class="big" style="font-size:clamp(18px,1.7vw,24px)">contact@ehabomar.co.il</span><small>البريد</small></a>
+  <section class="section section--gray" style="padding-top:clamp(56px,6vw,88px)">
+    <div class="container contact-grid">
+      <div class="tile" data-reveal>
+        <span class="tile__eyebrow">اتصل بنا</span>
+        <h2 class="tile__title">الهاتف والبريد</h2>
+        <div class="clines" style="margin-top:24px">
+          <a href="tel:0507403037"><b>050-740-3037</b><small>المعهد</small></a>
+          <a href="tel:0537038597"><b>053-703-8597</b><small>استفسارات</small></a>
+          <a href="tel:0503366380"><b>050-336-6380</b><small>هاتف إضافي</small></a>
+          <a href="mailto:contact@ehabomar.co.il"><b style="font-size:19px">contact@ehabomar.co.il</b><small>البريد</small></a>
           <div><span>باقة الغربية، المدخل الجنوبي، 3010000</span><small>العنوان</small></div>
-          <div><span class="mono">@Ehab.omer20</span><small>مواقع التواصل</small></div>
+          <div><span dir="ltr">@Ehab.omer20</span><small>مواقع التواصل</small></div>
         </div>
       </div>
 
-      <form class="cbox cbox--ink" data-theme="dark" data-reveal data-delay=".08" data-mailto>
-        <span class="label">راسلنا</span>
-        <h3>اترك رسالة</h3>
+      <form class="tile tile--dark" data-reveal data-delay=".08" data-mailto>
+        <span class="tile__eyebrow">راسلنا</span>
+        <h2 class="tile__title">اترك رسالة</h2>
         <div class="form-row">
           <div class="field"><label for="cn">الاسم الكامل</label><input id="cn" name="name" required autocomplete="name"></div>
           <div class="field"><label for="cp">رقم الهاتف</label><input id="cp" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right"></div>
         </div>
-        <div class="field"><label for="ct">الموضوع</label>
-          <select id="ct" name="topic"><option>كورسات أونلاين</option><option>دورات وجاهية في باقة الغربية</option><option>مجمّع الامتحانات</option><option>موضوع آخر</option></select>
-        </div>
-        <div class="field"><label for="cm">رسالة</label><textarea id="cm" name="message" required></textarea></div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
-          <button class="btn" type="submit">أرسل{{chip}}</button>
-          <span class="form-note">تُفتح الرسالة في تطبيق البريد لديك، موجّهة إلى المعهد.</span>
-        </div>
+        <div class="field"><label for="ct">الموضوع</label><select id="ct" name="topic"><option>كورسات أونلاين</option><option>دورات وجاهية في باقة الغربية</option><option>مجمّع الامتحانات</option><option>موضوع آخر</option></select></div>
+        <div class="field"><label for="cm">الرسالة</label><textarea id="cm" name="message" required></textarea></div>
+        <div class="links" style="margin-top:22px"><button class="btn" type="submit">أرسل</button><span class="form-note">تُفتح الرسالة في تطبيق البريد لديك، موجّهة إلى المعهد.</span></div>
       </form>
 
-      <div class="map" data-reveal style="grid-column:1/-1">
-        <iframe title="خريطة: باقة الغربية" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Baqa%20al-Gharbiyye&z=14&output=embed"></iframe>
-      </div>
+      <div class="map" data-reveal><iframe title="خريطة: باقة الغربية" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Baqa%20al-Gharbiyye&z=14&output=embed"></iframe></div>
     </div>
   </section>
 </main>

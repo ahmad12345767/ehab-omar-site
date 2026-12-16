@@ -1,93 +1,83 @@
 <!doctype html>
-<html lang="ar" dir="rtl" class="no-js">
+<html lang="ar" dir="rtl">
 <head>
-{{head:المجمّع — كل الامتحانات في أرشيف واحد — معهد إيهاب عمر|445 امتحاناً في أربعة مجمّعات: بجروت الرياضيات، رياضيات العاشر والتاسع، وبجروت اللغة العربية.}}
+{{head:المجمّع — معهد إيهاب عمر|445 امتحاناً في أربعة مجمّعات: بجروت الرياضيات، رياضيات العاشر والتاسع، وبجروت اللغة العربية.}}
 </head>
 <body>
-{{header:exams}}
+{{nav:exams}}
 <main>
-  <section class="phead" data-theme="dark">
-    <div class="phead__bg"><img src="assets/hero/md/f144.webp" alt="" data-parallax="6"></div>
-    <div class="wrap">
-      <nav class="crumbs" aria-label="مسار التنقّل"><a href="index.html">الرئيسية</a>{{arrow}}<span>المجمّع</span></nav>
-      <h1 data-split data-split-now>كلّ امتحانات المعهد،<br><em>في أرشيفٍ واحد.</em></h1>
-      <p class="lede" data-reveal data-reveal-now data-delay=".4">445 امتحاناً في أربعة مجمّعات، مرتّبة حسب السنة والموعد والنموذج. ابحث مباشرة، أو ابدأ من المجمّع.</p>
-      <div class="hub-search" data-reveal data-reveal-now data-delay=".55">
-        <label class="sr-only" for="hubq">ابحث في المجمّع</label>
+  <section class="phero">
+    <div class="container">
+      <p class="eyebrow">المجمّع</p>
+      <h1 class="headline">كلّ امتحانات المعهد،<br>في أرشيف واحد.</h1>
+      <p class="lede">445 امتحاناً في أربعة مجمّعات، مرتّبة حسب السنة والموعد والنموذج. ابحث مباشرة، أو ابدأ من المجمّع.</p>
+      <div class="hub-search">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="m17 17-3.6-3.6"/></svg>
+        <label hidden for="hubq">ابحث في المجمّع</label>
         <input id="hubq" type="search" placeholder="ابحث: 2024 571، صيف موعد أ، فصلي…" autocomplete="off" data-hub-q>
-        <a class="btn" href="archive.html?s=bagrut" data-hub-go>بحث{{chip}}</a>
-        <div class="hub-search__hints"><span>جرّب:</span><button type="button">2026 571</button><button type="button">804</button><button type="button">شتاء 2025</button><button type="button">فصلي</button></div>
         <div class="hub-results" data-hub-results hidden></div>
       </div>
+      <div class="hub-hints"><span>جرّب:</span><button type="button">2026 571</button><button type="button">804</button><button type="button">شتاء 2025</button><button type="button">فصلي</button></div>
     </div>
   </section>
 
-  <section class="sec grid-paper" data-theme="paper">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-head__title">
-          <span class="label">المجمّعات <span class="mono">04</span></span>
-          <h2 class="h1" data-split>اختر من أين تبدأ.</h2>
-        </div>
-        <p class="lede" data-reveal>كل امتحان مع النموذج الأصلي والحل المفصّل والإجابات النهائية، مجاناً وباللغة العربية.</p>
-      </div>
-      <div class="subjects">
-        <a class="subj subj--ink" href="archive.html?s=bagrut" data-reveal>
-          <div class="subj__top"><span class="subj__i">01 · BAGRUT</span><span class="circle-arrow">{{arrow}}</span></div>
-          <h3>بجروت الرياضيات</h3>
-          <p>نماذج 471 · 472 · 571 · 572 والنماذج القديمة 804 – 807، منذ شتاء 2010.</p>
-          <div class="subj__stats"><div><span class="num" data-count="283">283</span><span>امتحاناً</span></div><div><span class="num" data-count="56">56</span><span>موعداً</span></div><div><span class="num">2010–26</span><span>السنوات</span></div></div>
-          <div class="subj__fan"><img src="assets/exams/bagrut-571-exam/p03.webp" alt="" loading="lazy"><img src="assets/exams/bagrut-571-q2/p01.webp" alt="" loading="lazy"><img src="assets/exams/bagrut-571-q8/p01.webp" alt="" loading="lazy"></div>
+  <section class="section section--gray" style="padding-top:clamp(56px,6vw,88px)">
+    <div class="container">
+      <div class="tiles">
+        <a class="tile tile--dark tile--subject" href="archive.html?s=bagrut" data-reveal>
+          <span class="tile__eyebrow">بجروت</span>
+          <h3 class="tile__title">رياضيات البجروت</h3>
+          <p class="tile__text">نماذج 471 و472 و571 و572، والنماذج القديمة 804 حتى 807، منذ شتاء 2010.</p>
+          <div class="links"><span class="more">تصفّح الامتحانات</span></div>
+          <svg class="tile__graph" viewBox="0 0 400 200" aria-hidden="true"><path class="g-ax" d="M10 150H390M60 10V190"/><path class="g-fn" d="M70 170C120 40 170 20 210 90S300 180 380 30"/><circle class="g-pt" cx="210" cy="90" r="5"/></svg>
+          <div class="tile__stat"><b data-count="283">283</b><span>امتحاناً في 56 موعداً</span></div>
         </a>
-        <a class="subj" href="archive.html?s=grade10" data-reveal data-delay=".08">
-          <div class="subj__top"><span class="subj__i">02 · GRADE 10</span><span class="circle-arrow">{{arrow}}</span></div>
-          <h3>رياضيات الصف العاشر</h3>
-          <p>امتحانات شهرية وفصلية بمستوى 4 و5 وحدات، في 20 مجموعة.</p>
-          <div class="subj__stats"><div><span class="num" data-count="80">80</span><span>امتحاناً</span></div><div><span class="num" data-count="20">20</span><span>مجموعة</span></div></div>
-          <div class="subj__fan"><img src="assets/exams/g10-exam/p01.webp" alt="" loading="lazy"><img src="assets/exams/g10-q3/p01.webp" alt="" loading="lazy"><img src="assets/exams/g10-q6/p01.webp" alt="" loading="lazy"></div>
+        <a class="tile tile--subject" href="archive.html?s=grade10" data-reveal data-delay=".08">
+          <span class="tile__eyebrow">الصف العاشر</span>
+          <h3 class="tile__title">رياضيات العاشر</h3>
+          <p class="tile__text">امتحانات شهرية وفصلية بمستوى 4 و5 وحدات، في 20 مجموعة.</p>
+          <div class="links"><span class="more">تصفّح الامتحانات</span></div>
+          <svg class="tile__graph" viewBox="0 0 400 200" aria-hidden="true"><path class="g-ax" d="M10 120H390M200 10V190"/><path class="g-fn" d="M80 20Q200 260 320 20"/><path class="g-acc" d="M10 180L390 60"/><circle class="g-pt" cx="138" cy="130" r="5"/><circle class="g-pt" cx="290" cy="83" r="5"/></svg>
+          <div class="tile__stat"><b data-count="80">80</b><span>امتحاناً في 20 مجموعة</span></div>
         </a>
-        <a class="subj" href="archive.html?s=grade9" data-reveal>
-          <div class="subj__top"><span class="subj__i">03 · GRADE 09</span><span class="circle-arrow">{{arrow}}</span></div>
-          <h3>رياضيات الصف التاسع</h3>
-          <p>امتحانات الفصول الثلاثة، لتأسيس قويّ قبل المرحلة الثانوية.</p>
-          <div class="subj__stats"><div><span class="num" data-count="60">60</span><span>امتحاناً</span></div><div><span class="num" data-count="15">15</span><span>مجموعة</span></div></div>
-          <div class="subj__fan"><img src="assets/exams/g9-exam/p01.webp" alt="" loading="lazy"><img src="assets/exams/g9-q2/p01.webp" alt="" loading="lazy"><img src="assets/exams/g9-q4/p01.webp" alt="" loading="lazy"></div>
+        <a class="tile tile--subject" href="archive.html?s=grade9" data-reveal>
+          <span class="tile__eyebrow">الصف التاسع</span>
+          <h3 class="tile__title">رياضيات التاسع</h3>
+          <p class="tile__text">امتحانات الفصول الثلاثة، لتأسيس قويّ قبل المرحلة الثانوية.</p>
+          <div class="links"><span class="more">تصفّح الامتحانات</span></div>
+          <svg class="tile__graph" viewBox="0 0 400 200" aria-hidden="true"><path class="g-fn" d="M80 180L320 180L200 20Z"/><path class="g-ax" d="M200 20V180M140 100L320 180"/><path class="g-acc" d="M200 160h20v20"/><circle class="g-pt" cx="200" cy="20" r="5"/></svg>
+          <div class="tile__stat"><b data-count="60">60</b><span>امتحاناً في 15 مجموعة</span></div>
         </a>
-        <a class="subj subj--ember" href="archive.html?s=arabic" data-reveal data-delay=".08">
-          <div class="subj__top"><span class="subj__i">04 · ARABIC</span><span class="circle-arrow">{{arrow}}</span></div>
-          <h3>بجروت اللغة العربية</h3>
-          <p>امتحانات النحو، نموذج 20381، مع الإجابات النهائية.</p>
-          <div class="subj__stats"><div><span class="num" data-count="22">22</span><span>امتحاناً</span></div><div><span class="num">2017–26</span><span>السنوات</span></div></div>
-          <div class="subj__fan"><img src="assets/exams/arabic-20381-exam/p02.webp" alt="" loading="lazy"><img src="assets/exams/arabic-20381-exam/p05.webp" alt="" loading="lazy"><img src="assets/exams/arabic-20381-final/p01.webp" alt="" loading="lazy"></div>
+        <a class="tile tile--accent tile--subject" href="archive.html?s=arabic" data-reveal data-delay=".08">
+          <span class="tile__eyebrow">لغة الضاد</span>
+          <h3 class="tile__title">بجروت اللغة العربية</h3>
+          <p class="tile__text">امتحانات النحو، نموذج 20381، مع الإجابات النهائية، منذ 2017.</p>
+          <div class="links"><span class="more">تصفّح الامتحانات</span></div>
+          <span class="tile__glyph" aria-hidden="true">ض</span>
+          <div class="tile__stat"><b data-count="22">22</b><span>امتحاناً</span></div>
         </a>
       </div>
     </div>
   </section>
 
-  <section class="sec" data-theme="paper" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-head__title">
-          <span class="label">أُضيفت مؤخراً <span class="mono">SUMMER 2026</span></span>
-          <h2 class="h2" data-split>امتحانات صيف 2026.</h2>
-        </div>
-        <a class="link-arrow" href="archive.html?s=bagrut&a=2026" style="justify-self:end">كل امتحانات 2026 {{arrow}}</a>
+  <section class="section section--white">
+    <div class="container">
+      <div class="head">
+        <p class="eyebrow" data-reveal>أُضيفت مؤخراً</p>
+        <h2 class="title" data-reveal>امتحانات صيف 2026.</h2>
+        <div class="links" data-reveal><a class="more" href="archive.html?s=bagrut&amp;a=2026">كل امتحانات 2026</a></div>
       </div>
-      <div class="cat" data-latest></div>
+      <div class="rgroup" data-latest></div>
     </div>
   </section>
 
-  <section class="sec" data-theme="dark">
-    <div class="wrap">
-      <div class="sec-head" style="margin-bottom:0">
-        <div class="sec-head__title">
-          <span class="label">مواد مساعدة</span>
-          <h2 class="h1" data-split>لائحة القوانين،<br>على بُعد نقرة.</h2>
-        </div>
-        <div style="display:grid;gap:24px;justify-items:start">
-          <p class="lede" data-reveal>لوائح القوانين للأربع والخمس وحدات، قوانين الاشتقاق والتكامل، المتطابقات المثلثية ونظريات الدائرة. اطبعها وضعها بجانب الامتحان.</p>
-          <a class="btn" href="materials.html" data-reveal>تصفّح المواد المساعدة{{chip}}</a>
-        </div>
+  <section class="section section--gray">
+    <div class="container">
+      <div class="tile tile--dark center" data-reveal style="align-items:center;padding-block:clamp(56px,7vw,96px)">
+        <span class="tile__eyebrow">مواد مساعدة</span>
+        <h2 class="title" style="margin-top:8px">لائحة القوانين، على بُعد نقرة.</h2>
+        <p class="tile__text" style="margin-inline:auto">لوائح القوانين للأربع والخمس وحدات، قوانين الاشتقاق والتكامل، المتطابقات المثلثية ونظريات الدائرة.</p>
+        <div class="links" style="justify-content:center"><a class="btn" href="materials.html">تصفّح المواد المساعدة</a></div>
       </div>
     </div>
   </section>

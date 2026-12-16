@@ -1,8 +1,7 @@
 /* Exam viewer: exam paper, per-question worked solutions, final answers. */
 (() => {
   const d = document, W = window, G = W.gsap, C = W.EOCat;
-  d.documentElement.classList.remove('no-js');
-  const $ = s => d.querySelector(s);
+    const $ = s => d.querySelector(s);
   const pad = n => String(n).padStart(2, '0');
   const P = new URLSearchParams(location.search);
   const sKey = P.get('s') || 'bagrut';
@@ -22,7 +21,7 @@
   const sessionText = row.g.year ? `${row.g.session} ${row.g.year}` : row.g.title;
   const formText = row.form.text ? row.label : `نموذج ${row.form.num}${row.form.old ? ` (${row.form.old})` : ''}`;
   d.title = `${sub.short} · ${formText} · ${sessionText} — معهد إيهاب عمر`;
-  $('[data-title]').innerHTML = `${sub.short} · ${row.form.text ? row.label : 'نموذج'}${row.form.text ? '' : `<span class="mono">${row.form.num}</span>`}`;
+  $('[data-title]').innerHTML = `${sub.short} · ${row.form.text ? row.label : 'نموذج'}${row.form.text ? '' : `<span class="num">${row.form.num}</span>`}`;
   const chev = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>';
   $('[data-crumbs]').innerHTML = `<a href="exams.html">المجمّع</a>${chev}<a href="archive.html?s=${sub.key}">${sub.short}</a>${chev}<span>${sessionText}</span>${chev}<span>${row.lvl || formText}</span>`;
   $('[data-close]').href = `archive.html?s=${sub.key}`;
@@ -98,32 +97,32 @@
     let html = '', part = null, pdf = null;
     if (tab === 'exam') {
       pdf = row.exam && C.PDF(row.exam);
-      if (flag) { part = flag.exam; html = title('النموذج الأصلي', `${pad(part.n)} PAGES`) + sheets(part, 'النموذج'); }
-      else html = title('النموذج الأصلي', 'PDF') + `<iframe class="vw-frame" src="${pdf}#view=FitH" title="النموذج الأصلي"></iframe>`;
+      if (flag) { part = flag.exam; html = title('النموذج الأصلي', pages(part.n)) + sheets(part, 'النموذج'); }
+      else html = title('النموذج الأصلي', 'الملف الأصلي') + `<iframe class="vw-frame" src="${pdf}#view=FitH" title="النموذج الأصلي"></iframe>`;
     } else if (tab === 'final') {
       pdf = row.fin && C.PDF(row.fin);
-      if (flag) { part = flag.final; html = title('الإجابات النهائية', `${pad(part.n)} PAGES`) + sheets(part, 'الإجابات النهائية'); }
-      else html = title('الإجابات النهائية', 'PDF') + `<iframe class="vw-frame" src="${pdf}#view=FitH" title="الإجابات النهائية"></iframe>`;
+      if (flag) { part = flag.final; html = title('الإجابات النهائية', pages(part.n)) + sheets(part, 'الإجابات النهائية'); }
+      else html = title('الإجابات النهائية', 'الملف الأصلي') + `<iframe class="vw-frame" src="${pdf}#view=FitH" title="الإجابات النهائية"></iframe>`;
     } else if (flag && flag.qs.length) {
       const q = flag.qs[qi];
       part = q; pdf = q.pdf && C.PDF(q.pdf);
       seen.add(qi); localStorage.setItem(seenKey, JSON.stringify([...seen]));
       const prev = flag.qs[qi - 1], next = flag.qs[qi + 1];
-      html = title(`<span class="mono">Q${pad(qi + 1)}</span>${q.t}`, `QUESTION ${pad(qi + 1)} / ${pad(flag.qs.length)}`) + sheets(q, `حل السؤال ${qi + 1}`) + `
+      html = title(`<span class="k">${qi + 1}.</span>${q.t}`, `السؤال ${qi + 1} من ${flag.qs.length}`) + sheets(q, `حل السؤال ${qi + 1}`) + `
         <div class="vw-next">
           <button type="button" data-go="${qi - 1}" ${prev ? '' : 'hidden'}><small>السؤال السابق</small><b>${prev ? `${qi} · ${prev.t}` : ''}</b></button>
           ${next ? `<button type="button" class="is-end" data-go="${qi + 1}"><small>السؤال التالي</small><b>${qi + 2} · ${next.t}</b></button>`
                  : (avail.final ? `<button type="button" class="is-end" data-tabgo="final"><small>أنهيت الأسئلة</small><b>قارن بالإجابات النهائية</b></button>` : '<span></span>')}
         </div>`;
     } else {
-      html = title('الحل المفصّل', 'ORIGINAL SITE') + `
+      html = title('الحل المفصّل', '') + `
         <div class="vw-note">
-          <span class="label">الحلول المفصّلة</span>
+          <span class="eyebrow" style="margin:0">الحلول المفصّلة</span>
           <h3>الحل المفصّل لهذا الامتحان متوفّر سؤالاً سؤالاً.</h3>
           <p>في نسخة العرض هذه تظهر الحلول المفصّلة داخل العارض لأربعة امتحانات نموذجية، منها نموذج 571 صيف 2026 موعد ب. حلول هذا الامتحان تُفتح من الموقع الحالي للمعهد.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <a class="btn btn--sm" href="${C.DETAIL(row.det)}" target="_blank" rel="noopener">افتح الحل المفصّل<span class="btn__chip">${chev}${chev}</span></a>
-            <a class="btn btn--sm btn--ghost" href="exam.html?s=bagrut&g=0&i=0&tab=sol">شاهد مثالاً كاملاً<span class="btn__chip">${chev}${chev}</span></a>
+            <a class="btn" href="${C.DETAIL(row.det)}" target="_blank" rel="noopener">افتح الحل المفصّل</a>
+            <a class="more" href="exam.html?s=bagrut&g=0&i=0&tab=sol">شاهد مثالاً كاملاً</a>
           </div>
         </div>`;
     }
@@ -147,7 +146,8 @@
     tab === 'sol' && flag ? u.searchParams.set('q', qi) : u.searchParams.delete('q');
     history.replaceState(null, '', u);
   }
-  function title(h, meta) { return `<div class="vw-sec-title"><h2>${h}</h2><span>${meta}</span></div>`; }
+  function title(h, meta) { return `<div class="vw-sec"><h2>${h}</h2><span>${meta}</span></div>`; }
+  function pages(n) { return n > 2 ? `${n} صفحات` : n === 2 ? 'صفحتان' : 'صفحة واحدة'; }
   function setTab(t, force) {
     if (!avail[t] || (t === tab && !force)) { if (t === tab && force) render(); return; }
     tab = t; movePill(); render();

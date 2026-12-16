@@ -6,7 +6,7 @@ A redesign concept for [ehabomar.co.il](https://ehabomar.co.il): the exam archiv
 
 | Page | What it is |
 | --- | --- |
-| `index.html` | Home: the scroll-driven 3D hero, the four archives, 2026 exams, the solution showcase, method, courses, voices, FAQ |
+| `index.html` | Home: the compass hero (it draws a circle, the page dives inside it, the archive opens as a ring), the four archives, the viewer, 2026 exams, courses, numbers, voices, FAQ |
 | `exams.html` | The archive hub, with search across all 445 exams |
 | `archive.html?s=bagrut` | One archive (`bagrut`, `grade10`, `grade9`, `arabic`), filterable by year, session and form |
 | `exam.html?s=bagrut&g=0&i=0` | The exam viewer: exam paper, worked solution per question, final answers |
@@ -23,12 +23,11 @@ python3 tools/build_pages.py
 ```
 
 - `tools/build_data.py` builds `assets/data/exams.js` (the archive listing) from `_source/exams-raw.json`.
-- `tools/hero_scene.py` is the Blender scene for the hero: a golden-angle vortex of real exam pages around a glowing core. Render it with Blender 5, then encode the frames with `tools/encode_hero.py`:
+- `tools/compass_scene.py` is the Blender scene for the hero: a chrome drafting compass that flies in, stands up, spins once around its needle and draws the circle, rendered with a transparent background (only the compass and its soft shadow). It also writes `assets/compass/track.json`, the pencil angle for every frame, so the circle drawn on the page follows the pencil exactly. Encode the frames with `tools/encode_compass.py`:
 
 ```bash
-/Applications/Blender.app/Contents/MacOS/Blender -b -P tools/hero_scene.py -- --out _source/render --frames 1-144
-/Applications/Blender.app/Contents/MacOS/Blender -b -P tools/hero_scene.py -- --out _source/render_p --frames 1-144 --portrait --samples 32
-python3 tools/encode_hero.py
+/Applications/Blender.app/Contents/MacOS/Blender -b -P tools/compass_scene.py -- --out _source/compass --frames 1-120 --samples 48
+python3 tools/encode_compass.py
 ```
 
 Preview locally:
@@ -39,4 +38,4 @@ python3 -m http.server 8790
 
 then open http://localhost:8790.
 
-Libraries (from jsDelivr): GSAP + ScrollTrigger, Lenis. Fonts (Google Fonts): Alexandria, IBM Plex Sans Arabic, JetBrains Mono, Amiri.
+Libraries (from jsDelivr): GSAP + ScrollTrigger, Lenis. Type: the system font (SF Arabic / SF Pro on Apple devices), IBM Plex Sans Arabic elsewhere, STIX Two Text for the maths on the hero.
