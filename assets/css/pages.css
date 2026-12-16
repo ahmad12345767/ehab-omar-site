@@ -48,7 +48,7 @@
 @keyframes rise { to { opacity: 1; transform: none; } }
 
 .hero__say::before { content: ""; position: absolute; z-index: -1; inset: -30% -18%; background: radial-gradient(closest-side, rgba(251,251,253,.95) 55%, rgba(251,251,253,0) 100%); }
-.hero__say { position: absolute; z-index: 3; top: 50%; left: max(var(--pad), calc((100vw - 1440px) / 2 + var(--pad))); width: min(480px, 30vw); transform: translateY(-50%); text-align: center; font-size: clamp(30px, 3.4vw, 52px); line-height: 1.15; font-weight: 700; opacity: 0; visibility: hidden; }
+.hero__say { position: absolute; z-index: 3; top: 50%; left: max(var(--pad), calc((100vw - 1440px) / 2 + var(--pad))); width: min(400px, 25vw); transform: translateY(-50%); text-align: center; font-size: clamp(28px, 3vw, 48px); line-height: 1.15; font-weight: 700; opacity: 0; visibility: hidden; }
 .hero__say[data-say="2"] { left: auto; right: max(var(--pad), calc((100vw - 1440px) / 2 + var(--pad))); }
 
 .hero__big { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; font-size: clamp(76px, 15vw, 240px); font-weight: 700; line-height: 1; white-space: nowrap; color: var(--text); opacity: 0; visibility: hidden; pointer-events: none; }
@@ -468,3 +468,4 @@ body.app { background: var(--bg-2); overflow: hidden; height: 100vh; height: 100
   .hero__math .m--2 { transform: translate(578px, 300px) scale(.62); }
   .hero__math .m--2 .lbl { font-size: 38px; }
 }
+@media (max-width: 734px) { .vw-sec { flex-direction: column; gap: 2px; } .vw-sec h2 { font-size: 24px; } }

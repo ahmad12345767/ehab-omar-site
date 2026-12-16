@@ -100,10 +100,18 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, vw, vh);
       ctx.drawImage(imgs[k2], fx, fy + oy, fw, fh);
+      if (portrait) {
+        // on phones the frame ends inside the screen: feather its top and bottom so the soft shadow never shows an edge
+        const y0 = fy + oy, f = .14, g = ctx.createLinearGradient(0, y0, 0, y0 + fh);
+        g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(f, '#000'); g.addColorStop(1 - f, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.globalCompositeOperation = 'destination-in'; ctx.fillStyle = g; ctx.fillRect(0, y0, vw, fh);
+        ctx.globalCompositeOperation = 'source-over';
+      }
     }
 
     function render() {
       const p = progress;
+      navDark && navDark();
       /* 1 · compass: the first half of the scroll plays the 120 frames */
       frame = Math.round(seg(p, 0, .5) * (N - 1));
       const oy = portrait ? Math.round((1 - ss(seg(frame, 0, 40))) * 0.34 * vh) : 0;
@@ -172,6 +180,13 @@
         ringGo.style.opacity = g.toFixed(3); ringGo.style.transform = `translateY(${(16 * (1 - g)).toFixed(1)}px)`;
       }
     }
+
+    /* the nav turns dark while we are inside the circle */
+    const navDark = () => {
+      const b = stage.getBoundingClientRect();
+      d.documentElement.classList.toggle('nav-dark', progress > .6 && b.bottom > 40 && b.top < 10);
+    };
+    addEventListener('scroll', navDark, { passive: true });
 
     layout();
     addEventListener('resize', () => { layout(); render(); });

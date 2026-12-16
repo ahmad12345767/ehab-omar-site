@@ -211,3 +211,11 @@ ul, ol { list-style: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* nav over dark stages */
+.gnav { transition: background .35s var(--ease), border-color .35s var(--ease); }
+.nav-dark .gnav { background: rgba(22, 22, 23, .78); border-bottom-color: rgba(255, 255, 255, .08); }
+.nav-dark .gnav .logo, .nav-dark .gnav__links a[aria-current] { color: #f5f5f7; }
+.nav-dark .gnav__links a, .nav-dark .gnav__login { color: rgba(245, 245, 247, .78); }
+.nav-dark .gnav__links a:hover { color: #fff; }
+.nav-dark .gnav__burger span, .nav-dark .gnav__burger span::before { background: #f5f5f7; }
