@@ -17,7 +17,7 @@
     const big = innerWidth * dpr > 1500;
     // phones get their own 9:16 render of the vortex; wide screens the 16:9 one
     const portrait = innerHeight / innerWidth > 1.15;
-    const dir = portrait ? 'assets/hero/sm/' : big ? 'assets/hero/lg/' : 'assets/hero/md/';
+    let dir = portrait ? 'assets/hero/sm/' : big ? 'assets/hero/lg/' : 'assets/hero/md/';
     if (portrait && poster) poster.src = dir + 'f001.webp';
     const imgs = new Array(FRAMES);
     let want = 0, drawn = -1, loadedCount = 0, progress = 0;
@@ -67,7 +67,17 @@
       const i = order[q++];
       const im = new Image();
       im.decoding = 'async';
-      im.onload = im.onerror = () => {
+      im.onerror = () => {
+        // phone frames missing? fall back to the wide sequence rather than a blank hero
+        if (portrait && dir.endsWith('sm/') && i === 0) {
+          dir = 'assets/hero/md/'; if (poster) poster.src = dir + 'f001.webp';
+          q = 0; loadedCount = 0; imgs.fill(undefined);
+          for (let c = 0; c < 6; c++) next();
+          return;
+        }
+        im.onload();
+      };
+      im.onload = () => {
         loadedCount++;
         if (loadLabel) loadLabel.textContent = String(Math.round(loadedCount / FRAMES * 100)).padStart(3, '0');
         if (loadedCount >= FRAMES && loader) loader.classList.add('is-done');
