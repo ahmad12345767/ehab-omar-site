@@ -44,6 +44,14 @@ In the exam viewer, maths exams get the Ministry's official formula sheet (4 or 
 cd tools/sheets && npm install && node build.mjs
 ```
 
+### Day and night
+
+Every page has a dark theme. The sun / moon button sits in the header and in the exam viewer's toolbar (key D there); the new theme opens as a circle from the button. The choice is kept on the device (`localStorage` `eo-theme`); with none saved, the site follows the device's own setting.
+
+- Colours are tokens in `assets/css/site.css` (`:root`); their night values and the few fixed-colour fixes are the NIGHT block at the end of `assets/css/pages.css`. Use the tokens (`--fill`, `--pill`, `--white`, `--hair`, `--on-text`…) rather than fixed colours, so new parts turn with the theme.
+- At night the exam pages themselves turn dark (inverted, colours kept), and so does the map.
+- `THEME_BOOT` in `tools/build_pages.py` sets the theme in `<head>` before the first paint, so there is no white flash; `assets/js/theme.js` wires the buttons.
+
 Preview locally:
 
 ```bash

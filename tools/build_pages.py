@@ -1,7 +1,7 @@
 """
 Assembles the static pages: src/<page>.html -> <page>.html at the site root.
 Placeholders:  {{head:Title|Description}}  {{nav:<key>}}  {{ribbon}}  {{footer}}  {{scripts:a,b}}
-               {{chev}}  {{chev-r}}  {{mark}}
+               {{chev}}  {{chev-r}}  {{mark}}  {{theme-tool}} (the day/night button for the exam viewer's toolbar)
 Run: python3 tools/build_pages.py
 """
 import os, re, glob, time
@@ -14,6 +14,14 @@ CHEV = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width=
 CHEV_R = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>'
 
 # the institute's mark, redrawn: an open ring, three rising bars and the arrow breaking out
+# day / night switch: a moon by day (tap for night), a sun by night
+THEME_ICON = '''<svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ti__moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></g><g class="ti__sun"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.6v1.9M12 19.5v1.9M21.4 12h-1.9M4.5 12H2.6M18.65 5.35l-1.35 1.35M6.7 17.3l-1.35 1.35M18.65 18.65 17.3 17.3M6.7 6.7 5.35 5.35"/></g></svg>'''
+THEME_BTN = f'<button class="theme-btn" type="button" data-theme-btn aria-pressed="false" aria-label="الوضع الليلي" title="الوضع الليلي">{THEME_ICON}</button>'
+THEME_TOOL = f'<button class="tool tool--theme" type="button" data-theme-btn aria-pressed="false" aria-label="الوضع الليلي" title="الوضع الليلي (D)">{THEME_ICON}</button>'
+
+# set before the first paint, so a night visit never flashes white: the saved choice, else the device's own setting
+THEME_BOOT = """<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('eo-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);if(t==='dark')document.querySelector('meta[name=theme-color]').setAttribute('content','#000000')})()</script>"""
+
 MARK = '''<svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
   <path d="M33.2 13.4A15 15 0 1 0 34.6 24" stroke="#f56300" stroke-width="3.6" stroke-linecap="round"/>
   <rect x="11.2" y="21.5" width="3.4" height="7.5" rx="1.2" fill="currentColor"/>
@@ -39,6 +47,7 @@ def head(title, desc):
 <meta name="description" content="{desc}">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#fbfbfd">
+{THEME_BOOT}
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -59,6 +68,7 @@ def nav(active):
     {logo()}
     <nav class="gnav__links" aria-label="القائمة الرئيسية">{links}</nav>
     <div class="gnav__end">
+      {THEME_BTN}
       <a class="gnav__login" href="https://ehabomar.co.il/learn/default/index" target="_blank" rel="noopener">دخول الطلاب</a>
       <a class="btn btn--sm" href="courses.html#trial">ابدأ مجاناً</a>
       <button class="gnav__burger" type="button" aria-label="القائمة" data-menu><span></span></button>
@@ -122,7 +132,7 @@ LIBS = {
 
 def scripts(names):
     names = [n.strip() for n in names if n.strip()]
-    out = [LIBS['gsap'], LIBS['lenis'], '<script src="assets/js/site.js" defer></script>']
+    out = [LIBS['gsap'], LIBS['lenis'], '<script src="assets/js/site.js" defer></script>', '<script src="assets/js/theme.js" defer></script>']
     for n in names:
         out.append(LIBS.get(n) or f'<script src="assets/js/{n}.js" defer></script>')
     return '\n'.join(out)
@@ -133,6 +143,7 @@ def render(text):
     text = text.replace('{{mode}}', MODE).replace('{{ribbon}}', RIBBON).replace('{{footer}}', footer())
     text = re.sub(r'\{\{scripts:([^}]*)\}\}', lambda m: scripts(m.group(1).split(',')), text)
     text = re.sub(r'(src="assets/(?:js|data)/[^"?]+\.js)"', lambda m: m.group(1) + '?v=' + V + '"', text)
+    text = text.replace('{{theme-tool}}', THEME_TOOL)
     text = text.replace('{{chev}}', CHEV).replace('{{chev-r}}', CHEV_R).replace('{{mark}}', MARK)
     return text
 

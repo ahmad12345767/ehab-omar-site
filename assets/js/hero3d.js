@@ -74,6 +74,10 @@ function start() {
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;
   scene.add(ground);
+  /* at night the board is dark: a deeper shadow keeps the compass standing on it */
+  const shade = () => { ground.material.opacity = document.documentElement.dataset.theme === 'dark' ? .55 : .2; };
+  shade();
+  document.addEventListener('eo:theme', shade);
 
   let ready = false;
   new GLTFLoader().load('assets/compass/compass.glb', g => {

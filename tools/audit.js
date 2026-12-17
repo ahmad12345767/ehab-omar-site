@@ -17,12 +17,12 @@ const visible = (el, w) => {
   }
   const r = el.getBoundingClientRect();
   if (r.width <= 2 || r.height <= 2) return false;
-  // text cut away by a folded parent (an FAQ answer at height 0) is not on screen
+  // text cut away by a folded parent (an FAQ answer at height 0, the closed formula panel at width 0) is not on screen
   for (let e = el.parentElement; e && e !== el.ownerDocument.body; e = e.parentElement) {
     const cs = w.getComputedStyle(e);
     if (cs.overflow !== 'visible') {
       const p = e.getBoundingClientRect();
-      if (Math.min(r.bottom, p.bottom) - Math.max(r.top, p.top) < 2) return false;
+      if (Math.min(r.bottom, p.bottom) - Math.max(r.top, p.top) < 2 || Math.min(r.right, p.right) - Math.max(r.left, p.left) < 2) return false;
     }
   }
   return true;

@@ -106,11 +106,12 @@
     body.querySelectorAll('.fs-sec').forEach(s => s.classList.toggle('is-now', s.dataset.sec === now));
     topics.querySelectorAll('[data-go]').forEach(b => b.classList.toggle('is-now', b.dataset.go === now));
   }
-  function jump(id, flash) {
+  // instant: the sheet was just filled, so it opens already at the topic instead of gliding down from the top
+  function jump(id, flash, instant) {
     const s = body.querySelector(`[data-sec="${id}"]`);
     if (!s) return;
     lastJump = id;
-    body.scrollTo({ top: s.offsetTop - 8, behavior: panel.classList.contains('is-open') ? 'smooth' : 'auto' });
+    body.scrollTo({ top: s.offsetTop - 8, behavior: panel.classList.contains('is-open') && !instant ? 'smooth' : 'auto' });
     if (flash) { s.classList.remove('is-flash'); void s.offsetWidth; s.classList.add('is-flash'); }
   }
   // the chip of the section being read lights up
@@ -193,9 +194,10 @@
     if (!open) return;
     if (!store.seen) { store.seen = true; btn.classList.remove('is-new'); save(); }
     load().then(() => {
-      if (!body.querySelector('.fs-sec')) fill();
+      const fresh = !body.querySelector('.fs-sec');
+      if (fresh) fill();
       mark();
-      if (now) { if (now !== lastJump) jump(now, true); }
+      if (now) { if (now !== lastJump) jump(now, true, fresh); }
       else if (store.top && !lastJump) body.scrollTop = store.top;
     }).catch(() => { body.innerHTML = '<p class="fs__err">تعذّر تحميل ورقة القوانين. تحقّق من الاتصال وحاول مرّة أخرى.</p>'; ready = null; });
   }
@@ -207,7 +209,7 @@
     if (!auto) { store.unit = unit; save(); }
     lastJump = null;
     fill();
-    now ? jump(now) : body.scrollTo({ top: 0 });
+    now ? jump(now, false, true) : body.scrollTo({ top: 0 });
   }));
   addEventListener('keydown', e => {
     if (e.target.closest('input,textarea,select') || e.metaKey || e.ctrlKey || e.altKey) return;
