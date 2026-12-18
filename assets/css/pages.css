@@ -369,7 +369,7 @@ a.tile--subject:hover { transform: scale(1.012); box-shadow: 0 24px 60px rgba(0,
 
 /* ================================================================ VIEWER (light app) */
 body.app { background: var(--bg-2); overflow: hidden; height: 100vh; height: 100dvh; }
-.vw { display: grid; grid-template-rows: auto auto 1fr; height: 100vh; height: 100dvh; }
+.vw { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; height: 100vh; height: 100dvh; }
 .vw-bar { display: grid; grid-template-columns: auto 1fr auto auto; gap: 20px; align-items: center; padding: 10px 18px; background: rgba(var(--bg-rgb), .92); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--line); }
 .vw-title { min-width: 0; }
 .vw-title .crumbs { justify-content: flex-start; margin: 0; font-size: 12px; flex-wrap: nowrap; overflow: hidden; white-space: nowrap; }
@@ -963,3 +963,25 @@ a.qcard[href]:hover .qcard__go::after { transform: translateX(-4px); }
 .section--white .tfam { background: var(--fill); box-shadow: none; }
 .section--white .tlink { background: var(--white); }
 .section--white .tlink:hover { background: var(--accent); }
+
+/* viewer on phones and tablets: the tabs and the question chips fold away under a small arrow, so the paper gets the room */
+.vw-top { position: relative; z-index: 20; min-width: 0; }
+.vw-fold { display: none; }
+@media (max-width: 1068px) {
+  .vw-fold { position: absolute; left: 50%; bottom: -15px; z-index: 2; display: grid; place-items: center; width: 52px; height: 24px; margin-left: -26px; border-radius: 0 0 14px 14px;
+    background: var(--bg); color: var(--text-2); box-shadow: 0 3px 8px rgba(0, 0, 0, .10); border: 1px solid var(--line); border-top: 0; clip-path: inset(0 -12px -12px -12px); }
+  .vw-fold svg { width: 15px; height: 15px; transition: transform .3s var(--ease-out); }
+  .vw-fold:active { color: var(--text); }
+  .vw.is-folded .vw-bar .seg, .vw.is-folded .vw-qchips { display: none; }
+  .vw.is-folded .vw-fold { bottom: -23px; background: rgba(var(--bg-rgb), .96); color: var(--accent); }
+  .vw.is-folded .vw-fold svg { transform: rotate(180deg); }
+  .vw.is-folded .vw-bar { border-bottom-color: var(--line); }
+}
+
+/* a file that can't be drawn here, on a touch screen: one card that opens it in the browser's reader */
+.vw-openpdf { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding: 40px 24px 36px; border-radius: 22px; background: var(--white); box-shadow: 0 0 0 1px var(--hair), 0 2px 12px rgba(0, 0, 0, .05); }
+.vw-openpdf__ic { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; background: var(--accent-soft, rgba(245, 99, 0, .12)); color: var(--accent); }
+.vw-openpdf__ic svg { width: 32px; height: 32px; }
+.vw-openpdf h3 { font-size: 22px; font-weight: 700; }
+.vw-openpdf p { max-width: 34ch; font-size: 15px; line-height: 1.6; color: var(--text-2); }
+.vw-openpdf .btn { margin-top: 6px; min-width: 200px; }

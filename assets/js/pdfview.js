@@ -64,7 +64,7 @@
     const ctx = c.getContext('2d', { alpha: false });
     ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
     await page.render({ canvasContext: ctx, viewport: vp }).promise;
-    const blob = await new Promise(ok => c.toBlob(ok, 'image/jpeg', prio ? .8 : .9));
+    const blob = await new Promise(ok => c.toBlob(ok, 'image/jpeg', prio ? .8 : .93));
     c.width = c.height = 0;                       // let the canvas go: phones allow only so much canvas memory
     const key = keyOf(src, k, prio), old = pics.get(key), url = URL.createObjectURL(blob);
     pics.set(key, { w: Math.round(vp.width), url });

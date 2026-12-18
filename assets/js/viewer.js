@@ -178,9 +178,15 @@
 
   /* ----------------------------------------------------- PDFs as pages */
   let near = null;                    // draws the pages within a screen of the one being read
-  const pageW = () => Math.min(2400, Math.round(docin.clientWidth * Math.min(W.devicePixelRatio || 1, 2)));
-  function drawSheet(src, img) {
-    const k = +img.closest('[data-sheet]').dataset.sheet, w = pageW();
+  // drawn at the screen's full sharpness (phones are 3×), and sharper still while you pinch in on a page;
+  // a phone allows a picture of about 16 million pixels, so the biggest stay under 12 million
+  const pinch = () => (W.visualViewport ? Math.max(1, W.visualViewport.scale) : 1);
+  const pageW = (ratio = 1.414, zoomed = false) => Math.round(Math.min(
+    docin.clientWidth * Math.min(W.devicePixelRatio || 1, 3) * (zoomed ? Math.min(pinch(), 4) : 1),
+    zoomed ? Math.sqrt(12e6 / ratio) : 2600));
+  const ratioOf = img => { const f = img.closest('.sheet'); return f ? f.offsetHeight / Math.max(1, f.offsetWidth) : 1.414; };
+  function drawSheet(src, img, zoomed = false) {
+    const k = +img.closest('[data-sheet]').dataset.sheet, w = pageW(ratioOf(img), zoomed);
     if (+img.dataset.w >= w * .92) return;
     PV.draw(src, k, w, 0, () => img.isConnected && img.closest('.sheet').classList.contains('is-near')).then(url => {
       if (!url || !img.isConnected) return;
@@ -231,6 +237,20 @@
     }, 450);
   }
   addEventListener('resize', sharpen);
+  // pinching in on a phone: once the fingers stop, the pages under them are drawn again at that size
+  let pinchT = 0;
+  W.visualViewport && W.visualViewport.addEventListener('resize', () => {
+    clearTimeout(pinchT);
+    pinchT = setTimeout(() => {
+      const src = docin.dataset.src;
+      if (!src || pinch() <= 1.05) return;
+      const vv = W.visualViewport;
+      docin.querySelectorAll('.sheet[data-sheet]').forEach(s => {
+        const r = s.getBoundingClientRect();
+        if (r.bottom > vv.offsetTop && r.top < vv.offsetTop + vv.height) drawSheet(src, s.querySelector('img'), true);
+      });
+    }, 300);
+  });
   // …and keep your place while they do: the spot on the page at the top of the screen stays there
   let anchor = null;
   function noteAnchor() {
@@ -370,7 +390,16 @@
     paintList(); announce();
   }
   // a PDF inside the page; phones often show only its first page there, so it can also open on its own
+  // a phone or tablet shows only the first page of a PDF inside a page, and a pinch there leaves the site: so on
+  // touch screens a file that can't be drawn here opens in the browser's own reader, full size and sharp
+  const TOUCH = matchMedia('(pointer: coarse)').matches;
   function frame(src, label) {
+    if (TOUCH) return `<div class="vw-openpdf">
+        <span class="vw-openpdf__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+        <h3>${label}</h3>
+        <p>يفتح الملف كاملاً في قارئ المتصفّح، بدقّته الأصلية: مرّر بين الصفحات وكبّر بإصبعين كما تشاء، ثم ارجع إلى هنا.</p>
+        <a class="btn" href="${src}" target="_blank" rel="noopener">افتح الملف</a>
+      </div>`;
     return `<iframe class="vw-frame" src="${src}#view=FitH" title="${label}"></iframe>
       <a class="vw-open" href="${src}" target="_blank" rel="noopener">لا يظهر الملف كاملاً؟ افتحه وحده ${chev}</a>`;
   }
@@ -385,6 +414,22 @@
       if (t === 'exam') goTo = tab === 'sol' && QS.length ? qi : xq;
     }
     tab = t; movePill(); render();
+  }
+
+  /* ----------------------------------------------- fold the header away */
+  // phones and tablets: the small arrow under the question chips hides them and the tabs, and brings them back
+  const fold = $('[data-fold]'), vw = d.querySelector('.vw');
+  const setFold = on => {
+    vw.classList.toggle('is-folded', on);
+    fold.setAttribute('aria-expanded', String(!on));
+    fold.setAttribute('aria-label', on ? 'إظهار الأسئلة والتبويبات' : 'إخفاء الأسئلة والتبويبات');
+    fold.title = fold.getAttribute('aria-label');
+    try { localStorage.setItem('eo-fold', on ? '1' : ''); } catch (e) {}
+    if (!on) requestAnimationFrame(() => { movePill(); paintList(); });
+  };
+  if (fold) {
+    fold.addEventListener('click', () => setFold(!vw.classList.contains('is-folded')));
+    try { if (localStorage.getItem('eo-fold') === '1') setFold(true); } catch (e) {}
   }
 
   /* ------------------------------------------------------------------ zoom */

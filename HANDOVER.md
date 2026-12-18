@@ -174,6 +174,8 @@ Every other exam looks and works the same way: the viewer reads its PDF with pdf
 
 pdf.js may only read files from the page's own site, so this works on ehabomar.co.il (option A above) and on a computer running `python3 tools/serve.py` (section 6). On the GitHub preview it reads copies of the exam papers kept in `files/` (made by `python3 tools/fetch_papers.py`; they need not be installed on the institute's site). The per-question solution PDFs are not copied there, since together they are about 1.9 GB, over GitHub Pages' 1 GB limit, so on the preview they open in the browser's PDF box, with a link to open the file on its own.
 
+**Sharpness and phones.** Pages are drawn at the screen's full sharpness (3× on iPhones), and when someone pinches in on a phone, the page under their fingers is drawn again at that size (up to about 12 million pixels, the most a phone allows for one picture). On phones and tablets, a small arrow under the question chips folds the tabs and the chips away, so the paper gets the room; it remembers the choice. A file that can't be drawn (not on the same site) opens on touch screens with one button, in the browser's own reader, instead of a PDF box: phones show only a PDF's first page inside a page.
+
 ### Two question lists: the exam paper and the solutions
 
 The question list on the right changes with the tab:
