@@ -156,7 +156,7 @@ Their pages are in `assets/exams/<name>/p01.webp, p02.webp…`. Their sizes are 
 
 Every other exam looks and works the same way: the viewer reads its PDF with pdf.js and draws each page into the page (`assets/js/pdfview.js`). So there is no PDF box inside the page with its own scroll bar: the whole page scrolls, «+» and «−» make the pages bigger, and the small pages on the side jump to each page. Pages are drawn as they come into view, sharper again after zooming, and kept, so going back to a page is instant. At night they turn dark like the sample pages.
 
-pdf.js may only read files from the page's own site, so this works on ehabomar.co.il (option A above) and on a computer running `python3 tools/serve.py` (section 6). Anywhere else, such as the GitHub preview, the viewer falls back to the browser's PDF box, with a link to open the file on its own.
+pdf.js may only read files from the page's own site, so this works on ehabomar.co.il (option A above) and on a computer running `python3 tools/serve.py` (section 6). On the GitHub preview it reads copies of the exam papers kept in `files/` (made by `python3 tools/fetch_papers.py`; they need not be installed on the institute's site). The per-question solution PDFs are not copied there, since together they are about 1.9 GB, over GitHub Pages' 1 GB limit, so on the preview they open in the browser's PDF box, with a link to open the file on its own.
 
 ### Two question lists: the exam paper and the solutions
 

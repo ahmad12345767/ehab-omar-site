@@ -4,10 +4,12 @@
   if (!EO) return;
   const PDF = h => `https://ehabomar.co.il/uploads/uploads/${h}.pdf`;
   // where the viewer reads a PDF to draw its pages (assets/js/pdfview.js). A page may only read files from its
-  // own site, so this works on the institute's own site and on a computer running tools/serve.py, which passes
-  // /uploads/uploads/ through to it. Anywhere else (the GitHub preview) the viewer shows the browser's PDF box.
+  // own site, so on the institute's own site (and on a computer running tools/serve.py, which passes
+  // /uploads/uploads/ through to it) it reads them from /uploads/uploads/. Anywhere else (the GitHub preview) it
+  // reads the copies of the exam papers kept in files/; a PDF with no copy there opens in the browser's PDF box.
   const HERE = /(^|\.)ehabomar\.co\.il$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
-  const SRC = h => HERE ? `/uploads/uploads/${h}.pdf` : null;
+  const COPIED = new Set(JSON.stringify(EO).match(/[0-9a-f]{32}/g));
+  const SRC = h => HERE ? `/uploads/uploads/${h}.pdf` : COPIED.has(h) ? `files/${h}.pdf` : null;
   const DETAIL = id => `https://ehabomar.co.il/course/exam/id/${id}/question_id/first`;
   const FIVE = ['571', '572', '581', '582', '806', '807'];
   const FOUR = ['471', '472', '481', '482', '804', '805'];
