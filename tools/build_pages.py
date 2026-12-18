@@ -128,6 +128,7 @@ LIBS = {
     'gsap': '<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>\n<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>',
     'lenis': '<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>',
     'data': '<script src="assets/data/exams.js" defer></script>',
+    'topics-data': '<script src="assets/data/topics.js" defer></script>',
 }
 
 def scripts(names):

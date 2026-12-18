@@ -42,14 +42,38 @@
   if (chipVals.length < 2) $('[data-f-c-wrap]').style.display = 'none';
   const formLabel = v => { const f = C.parseForm(v); return f.text ? v : `${f.diploma ? 'دبلوم ' : ''}${f.num}${f.old ? ` (${f.old})` : ''}`; };
   fc.innerHTML = opt('', isYear ? 'كل النماذج' : 'كل الامتحانات') + chipVals.map(v => opt(v, formLabel(v))).join('');
-  const state = { q: P.get('q') || '', a: P.get('a') || '', b: P.get('b') || '', f: P.get('f') || '' };
-  fq.value = state.q; fa.value = state.a; fb.value = state.b; fc.value = state.f;
+
+  /* topics: the institute's own tags, question by question (assets/data/topics.js). Picking one lists its
+     questions, year by year; a sub-topic narrows them further. */
+  const TOPICS = (W.EOT && W.EOT[sub.key]) || [];
+  const ft = $('[data-f-t]'), fs = $('[data-f-s]');
+  const byDet = new Map(rows.filter(r => r.det).map(r => [String(r.det), r]));
+  TOPICS.forEach(t => { t.n = t.hits.filter(h => byDet.has(String(h[0]))).length; });
+  const fams = [...new Set(TOPICS.map(t => t.f))];
+  ft.innerHTML = opt('', 'كل المواضيع') + fams.map(f => `<optgroup label="${f}">${TOPICS.map((t, i) => t.f === f && t.n ? opt(i, `${t.t} (${t.n})`) : '').join('')}</optgroup>`).join('');
+  if (!TOPICS.length) $('[data-f-t-wrap]').style.display = 'none';
+  const topicIndex = name => { const i = TOPICS.findIndex(t => t.t === name); return i < 0 ? '' : String(i); };
+
+  const state = { q: P.get('q') || '', a: P.get('a') || '', b: P.get('b') || '', f: P.get('f') || '', t: topicIndex(P.get('t') || ''), st: P.get('st') || '' };
+  fq.value = state.q; fa.value = state.a; fb.value = state.b; fc.value = state.f; ft.value = state.t;
+  function paintSubs() {
+    const t = TOPICS[state.t];
+    fs.hidden = !(t && t.subs.length);
+    if (fs.hidden) return;
+    const n = si => t.hits.filter(h => byDet.has(String(h[0])) && h[2] === si).length;
+    fs.innerHTML = `<span class="tsubs__label">${t.t}:</span>`
+      + [['', 'كل الأسئلة', t.n], ...t.subs.map((x, si) => [String(si), x, n(si)])].map(([v, l, k]) =>
+        `<button type="button" class="chip${state.st === v ? ' is-on' : ''}" data-st="${v}">${l}<small>${k}</small></button>`).join('');
+  }
+  fs.addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (!b) return; state.st = b.dataset.st; paintSubs(); onFilter(); });
+  ft.addEventListener('change', () => { state.t = ft.value; state.st = ''; paintSubs(); onFilter(); });
+  paintSubs();
   const onFilter = () => { page = 1; draw(); };
   fq.addEventListener('input', () => { state.q = fq.value.trim(); onFilter(); });
   fa.addEventListener('change', () => { state.a = fa.value; onFilter(); });
   fb.addEventListener('change', () => { state.b = fb.value; onFilter(); });
   fc.addEventListener('change', () => { state.f = fc.value; onFilter(); });
-  reset.addEventListener('click', () => { Object.assign(state, { q: '', a: '', b: '', f: '' }); fq.value = fa.value = fb.value = fc.value = ''; onFilter(); });
+  reset.addEventListener('click', () => { Object.assign(state, { q: '', a: '', b: '', f: '', t: '', st: '' }); fq.value = fa.value = fb.value = fc.value = ft.value = ''; paintSubs(); onFilter(); });
 
   /* results */
   const cat = $('[data-cat]'), more = $('[data-more]');
@@ -72,7 +96,31 @@
   const syncStick = () => d.documentElement.style.setProperty('--stick', (filters.getBoundingClientRect().height + (innerWidth > 734 ? 52 : 52)) + 'px');
   new ResizeObserver(syncStick).observe(filters); syncStick();
 
+  /* one question of the chosen topic: opens that question in whatever the switch says */
+  const GO = { exam: 'انتقل إليه في النموذج', sol: 'افتح حلّه المفصّل', final: 'الإجابات النهائية' };
+  const qcard = (r, q, si, t) => {
+    const a = C.avail(r), ok = a[mode];
+    const href = ok ? C.url(r, mode) + (mode === 'final' ? '' : `&q=${q - 1}`) : '';
+    const what = [r.form.text ? '' : r.lvl, si >= 0 ? t.subs[si] : ''].filter(Boolean).join(' · ');
+    return `<a class="qcard${ok ? '' : ' is-off'}" ${ok ? `href="${href}"` : 'aria-disabled="true"'}>
+      <span class="qcard__q"><small>سؤال</small>${q}</span>
+      <span class="qcard__t"><b>${r.form.text ? r.label : r.form.num}${r.form.old ? `<i>سابقاً ${r.form.old}</i>` : ''}</b><small>${what || r.g.title}</small></span>
+      <span class="qcard__go">${ok ? GO[mode] : 'غير متوفّر'}</span>
+    </a>`;
+  };
+  function topicHits() {
+    const t = TOPICS[state.t], at = new Map();
+    t.hits.forEach(([det, q, si]) => {
+      if (state.st !== '' && String(si) !== state.st) return;
+      const k = String(det);
+      if (!at.has(k)) at.set(k, []);
+      at.get(k).push([q, si]);
+    });
+    return rows.filter(r => r.det && at.has(String(r.det)) && match(r)).flatMap(r => at.get(String(r.det)).map(([q, si]) => ({ r, q, si })));
+  }
+
   function draw() {
+    if (state.t !== '' && TOPICS[state.t]) return drawTopic();
     const hits = rows.filter(match);
     const groups = [];
     hits.forEach(r => { const last = groups[groups.length - 1]; if (last && last.gi === r.gi) last.items.push(r); else groups.push({ gi: r.gi, g: r.g, items: [r] }); });
@@ -91,8 +139,30 @@
         </header>
         <div class="ecards">${gr.items.map(r => C.card(r, mode)).join('')}</div>
       </section>`).join('');
+    done();
+  }
+  function drawTopic() {
+    const t = TOPICS[state.t], hits = topicHits();
+    const groups = [];
+    hits.forEach(h => { const last = groups[groups.length - 1]; if (last && last.gi === h.r.gi) last.items.push(h); else groups.push({ gi: h.r.gi, g: h.r.g, items: [h] }); });
+    const shown = groups.slice(0, page * PER * 3);
+    $('[data-f-count]').innerHTML = `<b>${hits.length}</b> ${hits.length === 1 ? 'سؤال' : hits.length === 2 ? 'سؤالان' : hits.length <= 10 ? 'أسئلة' : 'سؤالاً'}`;
+    reset.hidden = false;
+    more.hidden = shown.length >= groups.length;
+    if (!hits.length) { cat.innerHTML = `<div class="results__empty">لا توجد أسئلة في «${t.t}» بهذه الفلاتر.<button class="btn btn--dark" type="button" onclick="document.querySelector('[data-f-reset]').click()">مسح الفلاتر</button></div>`; done(); return; }
+    cat.innerHTML = `<div class="trows">${shown.map(gr => `
+      <section class="trow">
+        <header class="trow__h">
+          ${isYear ? `<b>${gr.g.year}</b><span>${gr.g.session}</span>` : `<b>${gr.g.set}</b><span>مجموعة · ${gr.g.track}</span>`}
+        </header>
+        <div class="trow__qs">${gr.items.map(h => qcard(h.r, h.q, h.si, t)).join('')}</div>
+      </section>`).join('')}</div>`;
+    done();
+  }
+  function done() {
     const u = new URL(location.href);
-    ['q', 'a', 'b', 'f'].forEach(k => state[k] ? u.searchParams.set(k, state[k]) : u.searchParams.delete(k));
+    ['q', 'a', 'b', 'f', 'st'].forEach(k => state[k] ? u.searchParams.set(k, state[k]) : u.searchParams.delete(k));
+    state.t !== '' && TOPICS[state.t] ? u.searchParams.set('t', TOPICS[state.t].t) : u.searchParams.delete('t');
     u.searchParams.set('m', mode);
     history.replaceState(null, '', u);
     W.ScrollTrigger && W.ScrollTrigger.refresh();

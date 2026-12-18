@@ -27,8 +27,10 @@
       <span class="select"><select data-f-a aria-label="السنة"></select></span>
       <span class="select" data-f-b-wrap><select data-f-b aria-label="الموعد"></select></span>
       <span class="select" data-f-c-wrap><select data-f-c aria-label="النموذج"></select></span>
+      <span class="select select--topic" data-f-t-wrap><select data-f-t aria-label="الموضوع"></select></span>
       <span class="filters__count" data-f-count></span>
       <button class="filters__reset" type="button" data-f-reset hidden>مسح</button>
+      <div class="tsubs" data-f-s hidden></div>
     </div>
   </div>
 
@@ -40,6 +42,6 @@
   </section>
 </main>
 {{footer}}
-{{scripts:data,catalog,archive}}
+{{scripts:data,topics-data,catalog,archive}}
 </body>
 </html>

@@ -109,11 +109,12 @@ Group names must keep their format, because the filters read them:
 
 ```bash
 python3 tools/fetch_questions.py 812   # its question titles and solution files, by solution_id (see section 5)
-python3 tools/build_data.py     # rewrites assets/data/exams.js and assets/data/questions.js
+python3 tools/fetch_topics.py       # its topic tags (see section 5)
+python3 tools/build_data.py     # rewrites assets/data/exams.js, questions.js and topics.js
 python3 tools/build_pages.py    # rewrites the pages, so browsers fetch the new list
 ```
 
-Then upload `assets/data/exams.js`, `assets/data/questions.js` and the top-level `.html` files. That's all: the archive, the search, the filters and the "2026 exams" section on the home page all read from that one list.
+Then upload `assets/data/exams.js`, `assets/data/questions.js`, `assets/data/topics.js` and the top-level `.html` files. That's all: the archive, the search, the filters and the "2026 exams" section on the home page all read from that one list.
 
 **Good to know:**
 - **Exam addresses use positions.** `exam.html?s=bagrut&g=0&i=0` means subject, group number, exam number. Adding a group at the top shifts the numbers of older exams by one, so a bookmarked viewer link may then open a different exam. Links from the archive and the search are always right.
@@ -141,6 +142,21 @@ window.EOQ = { "783": [["هندسة تحليليّة", "7d7c2005…"], ["متّ�
 ```
 
 **After installation, serve this from the platform's own database instead,** for example as a small script the page loads, or an export run after exams are added. New exams then get their questions in the viewer with no extra work: the titles the team already types on the platform are the ones shown. `assets/js/viewer.js` reads `window.EOQ`; nothing else needs to change. Until then, re-running the two commands above also refreshes it.
+
+### Questions by topic
+
+The platform tags every question with a topic («بحث دوال مثلثية») and sometimes a sub-topic («مثلثية مع تكامل»), for its «اختر الموضوع» filter. The new design uses the same tags in two places:
+- **The archive** (`archive.html`) has a «الموضوع» filter. Choosing a topic lists its questions session by session («2024 · صيف موعد أ: 571 سؤال 7، 806 سؤال 7…»), with the sub-topics as buttons under the filters. Year, session and form filters still apply. Each question opens what the «ماذا تحتاج؟» switch says: its worked solution, the exam paper scrolled to that question, or the final answers.
+- **The hub** (`exams.html`) has a «حسب الموضوع» section: every topic of each subject, grouped (functions, geometry, algebra and probability), each opening the archive on that topic.
+
+**In this demo,** the tags were copied from the live site once:
+
+```bash
+python3 tools/fetch_topics.py    # asks the exams page's own topic filter for every topic and sub-topic; writes data/topics.json
+python3 tools/build_data.py      # writes assets/data/topics.js
+```
+
+`assets/data/topics.js` sets `window.EOT`, keyed by subject: `{ "bagrut": [{ "t": topic, "f": group, "subs": [sub-topics], "hits": [[solution_id, question number, sub-topic index or -1], …] }, …] }`. **After installation, serve it from the platform's database instead,** like `window.EOQ` above, so a newly tagged question shows up by itself.
 
 ### The four sample exams
 
