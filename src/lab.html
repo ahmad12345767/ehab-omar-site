@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+{{head:مختبر القوانين — معهد إيهاب عمر|ارفع امتحان بجروت، وشاهد كيف يُقسَم إلى أسئلة وأيّ قسم من ورقة القوانين يفتح لكلّ سؤال.}}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+</head>
+<body>
+{{nav:}}
+<main class="lab">
+  <section class="phero">
+    <div class="container">
+      <p class="eyebrow">مختبر · للتجربة</p>
+      <h1 class="headline">جرّب ورقة القوانين<br>على أيّ امتحان.</h1>
+      <p class="lede">ارفع امتحان بجروت (PDF). يُقرأ نصّه هنا في المتصفّح، ويُقسَم إلى أسئلة، ويُحدَّد موضوع كلّ سؤال وقسم ورقة القوانين الذي سيفتح له. الملف لا يُرفع إلى أيّ مكان.</p>
+    </div>
+  </section>
+
+  <section class="container lab__in">
+    <label class="lab-drop" data-drop>
+      <input type="file" accept="application/pdf,.pdf" data-file hidden>
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 6H14a4 4 0 0 0-4 4v28a4 4 0 0 0 4 4h20a4 4 0 0 0 4-4V16z"/><path d="M28 6v10h10M24 34V22M19 27l5-5 5 5"/></svg>
+      <b>اختر ملف امتحان، أو اسحبه إلى هنا</b>
+      <span>PDF · نماذج البجروت الرسميّة من أيّ سنة</span>
+    </label>
+
+    <div class="lab-status" data-status hidden></div>
+
+    <div class="lab-res" data-res hidden>
+      <header class="lab-head">
+        <div class="lab-head__t">
+          <h2 data-name></h2>
+          <div class="lab-stats" data-stats></div>
+        </div>
+        <div class="lab-head__u">
+          <span>ورقة القوانين</span>
+          <div class="seg-mini" role="tablist" aria-label="المستوى">
+            <button type="button" data-unit="five">5 وحدات</button>
+            <button type="button" data-unit="four">4 وحدات</button>
+          </div>
+        </div>
+      </header>
+      <div class="lab-score" data-score></div>
+      <div class="lab-grid">
+        <ol class="lab-qs" data-qs></ol>
+        <aside class="lab-side" data-side>
+          <div class="lab-side__in">
+            <p class="lab-side__k">ستفتح ورقة القوانين هنا</p>
+            <div class="lab-sheet" data-sheet></div>
+            <p class="lab-side__k">صفحة السؤال في الملف</p>
+            <div class="lab-page" data-page></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+{{footer}}
+{{scripts:}}
+<script src="assets/data/sheets.js" defer></script>
+<script src="assets/js/topics.js" defer></script>
+<script type="module" src="assets/js/lab.js"></script>
+</body>
+</html>

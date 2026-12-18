@@ -157,6 +157,15 @@ The table above is a sample. The full list is in `RULES`.
 
 So a question titled «دالة نسبية» opens the sheet at derivatives, with no extra work. If a title matches no rule, the sheet still opens, at its top. To link a new kind of title, add a rule to `RULES`, for example `[/أسّيّة/, 'growth']`.
 
+### Naming questions automatically (test page)
+
+`lab.html` is a test page, linked from nowhere. Upload an official exam PDF and it does three things:
+1. reads the PDF's text in the browser with pdf.js;
+2. splits it into questions by their numbers («.3» or «٣ .»);
+3. names each question and picks its formula-sheet section, from the words in the question and the chapter it sits in («الفصل الثاني: الهندسة وحساب المثلّثات…»).
+
+The rules are in `assets/js/topics.js`. It can suggest the titles for step 3 below, but check them by eye. It can't read scanned exams (pages that are only pictures).
+
 ### To give another exam this treatment
 1. **Render the pages.** Render each page of the exam PDF, the final-answers PDF and every question's solution PDF to WebP, 1400 px wide, one folder each under `assets/exams/`. Name the files `p01.webp`, `p02.webp`, and so on.
 2. **Register the folders.** Add each folder to `assets/exams/manifest.json` (its page count, width and height), and to `data/flagship-pdfs.txt` (folder name and PDF file name).
