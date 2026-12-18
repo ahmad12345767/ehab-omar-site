@@ -128,13 +128,43 @@ Every other exam opens its original PDF.
 
 Their pages are images in `assets/exams/<name>/p01.webp, p02.webp…`. Their sizes are in `assets/exams/manifest.json`, and they're listed in `FLAG` in `tools/build_data.py`.
 
-**To give another exam this treatment:**
-1. Render each PDF page to WebP, 1400 px wide, into a new folder under `assets/exams/`.
-2. Add the folder to `manifest.json` (its page count, width and height) and to `data/flagship-pdfs.txt`.
-3. Add an entry to `FLAG`.
-4. Change the `assert` count at the end of `build_data.py`.
+### How the viewer knows what each question is about
 
-This is optional. The archive works fully without it.
+Nothing in the code reads the exam to guess its topics. **The question list is typed in by hand, once per exam,** in `FLAG` in `tools/build_data.py`:
+
+```python
+('bagrut', 785): {'exam': pages('bagrut-571-exam'), 'final': pages('bagrut-571-final'), 'qs': [
+    q('bagrut-571-q1', 'أسئلة قصيرة'), q('bagrut-571-q2', 'متواليات'), q('bagrut-571-q3', 'احتمال'), …]},
+```
+
+Each `q(folder, title)` is one question:
+- **`folder`** holds that question's worked solution, which is its own PDF on the platform, rendered as page images.
+- **`title`** is the topic shown in the question list on the right, for example «متواليات».
+
+The titles come from the exam itself (each question's subject) or from the solution's heading on the platform. In the next exam, question 2 might be a function; you type whatever it is.
+
+**The formula sheet then follows the title.** `RULES` at the top of `assets/js/formulas.js` match words in the title to a section of the official sheet:
+
+| Words in the title | Opens at |
+| --- | --- |
+| `متوالي` | sequences |
+| `احتمال`, `برنولي` | probability |
+| `دالة`, `مشتق`, `قصوى` | derivatives |
+| `مثلث`, `هندسة مستوية` | trigonometry and geometry |
+| `تكامل`, `مساحات` | integrals |
+
+The table above is a sample. The full list is in `RULES`.
+
+So a question titled «دالة نسبية» opens the sheet at derivatives, with no extra work. If a title matches no rule, the sheet still opens, at its top. To link a new kind of title, add a rule to `RULES`, for example `[/أسّيّة/, 'growth']`.
+
+### To give another exam this treatment
+1. **Render the pages.** Render each page of the exam PDF, the final-answers PDF and every question's solution PDF to WebP, 1400 px wide, one folder each under `assets/exams/`. Name the files `p01.webp`, `p02.webp`, and so on.
+2. **Register the folders.** Add each folder to `assets/exams/manifest.json` (its page count, width and height), and to `data/flagship-pdfs.txt` (folder name and PDF file name).
+3. **Add the exam to `FLAG`.** Its key is `(subject, solution_id)` from `data/exams.json`. List the questions in order, with their titles.
+4. **Update the count.** Change the `assert` count at the end of `build_data.py`.
+5. **Rebuild.** Run `python3 tools/build_data.py`, then `python3 tools/build_pages.py`.
+
+This is optional. The archive works fully without it: every other exam opens its original PDF and its solution page on the platform.
 
 ## 6. Editing the pages
 
