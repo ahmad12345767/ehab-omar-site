@@ -12,7 +12,7 @@ A redesign concept for [ehabomar.co.il](https://ehabomar.co.il): the exam archiv
 | `exam.html?s=bagrut&g=0&i=0` | The exam viewer: exam paper, worked solution per question, final answers, and the official formula sheet beside the exam (maths only) |
 | `courses.html`, `about.html`, `materials.html`, `contact.html` | The rest of the current site, redesigned |
 
-Four sample exams open fully inside the viewer (Bagrut 571 summer B 2026, grade 10 set 1, grade 9 set 1, Arabic 20381 summer A 2026). Every other exam in the archive opens its original PDF from ehabomar.co.il.
+Every exam with a worked solution opens in the viewer question by question, with the institute's own question titles (copied from the current site, see below), and maths exams open the formula sheet at each question's topic. Four sample exams (Bagrut 571 summer B 2026, grade 10 set 1, grade 9 set 1, Arabic 20381 summer A 2026) have their pages as images; the others show the original PDFs from ehabomar.co.il.
 
 ## Editing
 
