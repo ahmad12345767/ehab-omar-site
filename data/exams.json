@@ -1,0 +1,681 @@
+{
+  "bagrut": [
+    {"group": "2026 - صيف موعد ب", "exams": [
+      {"form": "571", "exam_pdf": "32360a3ce9ea79c5e961527493c54451", "solution_id": 785, "answers_pdf": "7e258f2cb56a89607fa4d1a5fec24f98"},
+      {"form": "471", "exam_pdf": "ebf9c6127789a5ed590f0e16d12c3c26", "solution_id": 784, "answers_pdf": "048c3c3392ed17a4ea08856293a6813c"},
+      {"form": "472", "exam_pdf": "4f3ff5d44cc46f7d931e5e1c0d2aa759", "solution_id": 782, "answers_pdf": "65eee88833c4b305eaad997fa188f8f6"},
+      {"form": "572", "exam_pdf": "c2072f4a032e9e85a549229e8ff3e850", "solution_id": 783, "answers_pdf": "81e9d72ae10a592745406ce80228a7b4"}
+    ]},
+    {"group": "2026 - صيف موعد أ", "exams": [
+      {"form": "571", "exam_pdf": "de08f2b1df214b920ffb1c8b71d385b3", "solution_id": 750, "answers_pdf": "fe32418903e8ad17d27123ebbd7d8cc8"},
+      {"form": "471", "exam_pdf": "9769d078854f202a6ad1946e82251bc3", "solution_id": 748, "answers_pdf": "5bb8d7e0783d8aa1ef50d91868fcece7"},
+      {"form": "472", "exam_pdf": "f0a8e7a4a26b6b5c4872617f17ff80ad", "solution_id": 749, "answers_pdf": "954a0330577ba2c5342eee4300548a40"},
+      {"form": "572", "exam_pdf": "3303649dfd6d4132c31b50feeebaa39d", "solution_id": 747, "answers_pdf": "d326bd0c26a24ff409b61361fcaeda63"}
+    ]},
+    {"group": "2026 - شتاء", "exams": [
+      {"form": "804 (481)", "exam_pdf": "bea7ac1bd039f2f18a1f8c1aa41240f8", "solution_id": 663, "answers_pdf": "4e01a7daedc86bf2a160d7d20e9fd74e"},
+      {"form": "805 (482)", "exam_pdf": "bc7b271c02675bd7118f2607bc75a249", "solution_id": 666, "answers_pdf": "26cf372d5e884d8606585b4f0c0a194a"},
+      {"form": "806 (581)", "exam_pdf": "192acf983e5f5460d2ffec27bf97ab3d", "solution_id": 667, "answers_pdf": "bc1f42ac5e47b3118b5982951cea27ac"},
+      {"form": "571", "exam_pdf": "2ffd5aa06287cdb88954e13f004d4056", "solution_id": 665, "answers_pdf": "c130e1e2898ee005f68ef8589ee0d0f0"},
+      {"form": "471", "exam_pdf": "a6721a020a4f2c94a6def20b3fdef7f7", "solution_id": 662, "answers_pdf": "dc11e379311125751d37291ecda8a42c"},
+      {"form": "472", "exam_pdf": "5bcff7d20e6ec12888edeb3392e006b5", "solution_id": 664, "answers_pdf": "06148c03644c7d7704be7b6cc4d5f193"},
+      {"form": "572", "exam_pdf": "fece16d17e8950f7161fe2ccf821fae9", "solution_id": 661, "answers_pdf": "e30581bbdf7872dad6f51a6892a8107e"}
+    ]},
+    {"group": "2025 - صيف موعد ب", "exams": [
+      {"form": "804 (481)", "exam_pdf": "1239b13daca0e85c93dd3c7b4546e92e", "solution_id": 569, "answers_pdf": "31ececf8c1f5118e0d6b91cea8e371b8"},
+      {"form": "805 (482)", "exam_pdf": "6787172b3b14a80b94f10b324300229d", "solution_id": 565, "answers_pdf": "bf1fad29664e2f30489cda9df292c930"},
+      {"form": "806 (581)", "exam_pdf": "14bc0182e5cebe8ff021f52e977f2040", "solution_id": 570, "answers_pdf": "bb5720156774daa25a0516f50dfeaff9"},
+      {"form": "807 (582)", "exam_pdf": "93e853679879df3074b379fe478312ba", "solution_id": 566, "answers_pdf": "9b605ffcb0043b4932469c8340903ecd"},
+      {"form": "571", "exam_pdf": "9bd7e26132be471fe40d5ee73dfb398c", "solution_id": 567, "answers_pdf": "cf972ccbc2a6183a8b05a5cae3360a2b"},
+      {"form": "471", "exam_pdf": "948b8515b0723c9b64de9c344c1add09", "solution_id": 568, "answers_pdf": "6447dec587191cc564ddc5c66fa6dcaa"},
+      {"form": "472", "exam_pdf": "232dc9a0cfeb6459c78cce1f0d88625e", "solution_id": 571, "answers_pdf": "ad85b3ba1c9c80e20bc9d75f2794ef76"}
+    ]},
+    {"group": "2025 - صيف موعد أ", "exams": [
+      {"form": "804 (481)", "exam_pdf": "c24c8371f73df454a9b2df2f3ba48338", "solution_id": 516, "answers_pdf": "a6d3fc85541982d5825bbd7eb730fb04"},
+      {"form": "805 (482)", "exam_pdf": "196c4d2023853c53d36a7874ad37c206", "solution_id": 519, "answers_pdf": "7ad73550e4fba4b53edeae15ce9e3b01"},
+      {"form": "806 (581)", "exam_pdf": "bbc25642c5fffb63be14a0b4b54a30fb", "solution_id": 518, "answers_pdf": "e3c40f379c6191210b499bd415abe459"},
+      {"form": "807 (582)", "exam_pdf": "d2ad5d15baf28e476c324f3dd87a1d7f", "solution_id": 514, "answers_pdf": "28b680d1f7be7bee2c30eb89c01773ab"},
+      {"form": "571", "exam_pdf": "9e1506db7f9c73b38040ad9c825bb03c", "solution_id": 517, "answers_pdf": "30b2dbde9fdc2ce930eb5ea003bc4d5c"},
+      {"form": "471", "exam_pdf": "4d0046852d6d576c14628e0d8ebb5722", "solution_id": 515, "answers_pdf": "1b7d964d5b82ce14b3a41c376848b44c"},
+      {"form": "دبلوم 571", "exam_pdf": "1f2a1f30d39b50a91fa1c052b9cd8eba", "solution_id": 483, "answers_pdf": null},
+      {"form": "دبلوم 471", "exam_pdf": "0ffa15b917ed8497ccf8a34a067b6a6e", "solution_id": 484, "answers_pdf": null},
+      {"form": "472", "exam_pdf": "ef3ec6a9fd6649b0b5fb0a5e867bd053", "solution_id": 546, "answers_pdf": "c97c929e3fd37f39336f3712157e2414"}
+    ]},
+    {"group": "2025 - شتاء", "exams": [
+      {"form": "804 (481)", "exam_pdf": "e82bea93ba5995893b5d78b0b16591d9", "solution_id": 458, "answers_pdf": "dcbafd218df8c248f5064540e46e15c1"},
+      {"form": "805 (482)", "exam_pdf": "5b9684aa155c216ac1fcc8b95c277d14", "solution_id": 459, "answers_pdf": "9e894a1a5b5d93a93352e49c00c9acb8"},
+      {"form": "806 (581)", "exam_pdf": "807ec3a92d2a5b77e66f09e36f9c9abf", "solution_id": 460, "answers_pdf": "799175bc3267abe9897572dea3225a9b"},
+      {"form": "807 (582)", "exam_pdf": "e7de7a335827df9b67112eecfa2e441f", "solution_id": 456, "answers_pdf": "653110eb4ec261af7d707d811856b204"},
+      {"form": "571", "exam_pdf": "39928e4ee301b63182bdf241416137fe", "solution_id": 480, "answers_pdf": "274b0b9953c25bb0ef317156b955078c"},
+      {"form": "471", "exam_pdf": "95753a8701fbe9d9c04f9d7240cac5f8", "solution_id": 481, "answers_pdf": "6ee3093f1883d33360c3ba6a98c7308d"},
+      {"form": "472", "exam_pdf": "70de2812f41e9c426cf035451bd2814f", "solution_id": 498, "answers_pdf": "a0c39b822af59126baded85732b94910"}
+    ]},
+    {"group": "2024 - صيف موعد ب", "exams": [
+      {"form": "804 (481)", "exam_pdf": "d3e0d11b7fee7cc171b24798a2b5ab55", "solution_id": 318, "answers_pdf": "aa3645c4202a6734a092725e7363201a"},
+      {"form": "805 (482)", "exam_pdf": "201815f5a16c063fc9c2ece3c92d5385", "solution_id": 321, "answers_pdf": "22f08d96779faaa6f4b2fc020e277b74"},
+      {"form": "806 (581)", "exam_pdf": "be9f5c5b6ccde45621b0229b6cb42cba", "solution_id": 317, "answers_pdf": "06a79d1cb0dd998d9d36b491bd52e20c"},
+      {"form": "807 (582)", "exam_pdf": "83e16cd44bcdece39f45a1ecc7828491", "solution_id": 320, "answers_pdf": "e981e6f589350f4e55d7478a4f6c49c2"},
+      {"form": "571", "exam_pdf": "8220c704e44e1ab7252a5cabf5e67c7d", "solution_id": 378, "answers_pdf": "ddd95548098a2700da598b33d823cb33"},
+      {"form": "471", "exam_pdf": "5dab9f1cd0c10a93673ed797fa2ce150", "solution_id": 421, "answers_pdf": "7d2dee77dd4dd1139bfbbea18e7c1360"},
+      {"form": "472", "exam_pdf": "0eb6ebef11b7e26ab972d4733d1e9e10", "solution_id": 499, "answers_pdf": "f894a0e75d19aff088ba5c1f57805efa"}
+    ]},
+    {"group": "2024 - صيف موعد أ", "exams": [
+      {"form": "804 (481)", "exam_pdf": "9adcc4b79f934c97545012e4043729fe", "solution_id": 230, "answers_pdf": "1a1fcaa9abf56e837dff9f1b13a934dc"},
+      {"form": "805 (482)", "exam_pdf": "1d3fd39996e82b51e0c02ff20c1a95f5", "solution_id": 231, "answers_pdf": "5195b253154e3589e5354b65cc7d9657"},
+      {"form": "806 (581)", "exam_pdf": "fb4457967bf02c6bc0bfc708e35ec273", "solution_id": 228, "answers_pdf": "cf3c0da06f0a69d791f457b844c56af1"},
+      {"form": "807 (582)", "exam_pdf": "4ef8a12229e41981b78d48031b62f2b7", "solution_id": 227, "answers_pdf": "dfacd55fdb4622c686e7045c06f102d7"},
+      {"form": "دبلوم 581", "exam_pdf": "8ddbc6d69e334696a29b26a0d2b36bc3", "solution_id": 222, "answers_pdf": null},
+      {"form": "دبلوم 582", "exam_pdf": null, "solution_id": 223, "answers_pdf": null},
+      {"form": "دبلوم581 (B)", "exam_pdf": "acb86d645895df2f171dd737b662079f", "solution_id": 224, "answers_pdf": null},
+      {"form": "دبلوم 482", "exam_pdf": null, "solution_id": 225, "answers_pdf": null},
+      {"form": "دبلوم 481", "exam_pdf": null, "solution_id": 226, "answers_pdf": null},
+      {"form": "571", "exam_pdf": "09d89dc78e09d05a1f127144bf094b60", "solution_id": 377, "answers_pdf": "366d837ba644b65ea82bc48d1b77b77f"},
+      {"form": "471", "exam_pdf": "0b0651d4a5c3ed480f4dbe28d612b0a6", "solution_id": 422, "answers_pdf": "4ed040f1d51f450b1fde0654556b759d"},
+      {"form": "472", "exam_pdf": "d89b6af6f34fecda48880c9a2c55af1a", "solution_id": 500, "answers_pdf": "eb426171785c5c4276307d5fa0336c1f"}
+    ]},
+    {"group": "2024 - شتاء", "exams": [
+      {"form": "804 (481)", "exam_pdf": "8423bc02931b76e610c512b1d8e8c2eb", "solution_id": 219, "answers_pdf": "60d210f0c36de15a6639b27c7c019f35"},
+      {"form": "805 (482)", "exam_pdf": "9fb18a4e1284f0e04b1d708d58cb9b84", "solution_id": 217, "answers_pdf": "0e27a1d96e6020f23df63ea4bb00f73a"},
+      {"form": "806 (581)", "exam_pdf": "23280ee9f97439a977bc3a5a0c6fbbe5", "solution_id": 218, "answers_pdf": "8e3099b9b646c76dab73258795c835c6"},
+      {"form": "807 (582)", "exam_pdf": "c314b894f46349ff1f6e3ccf862bfc3b", "solution_id": 216, "answers_pdf": "5b358fc0a9752ec525880ff641da91e5"},
+      {"form": "571", "exam_pdf": "59ec742b95231175fa3f923a470bbf52", "solution_id": 382, "answers_pdf": null},
+      {"form": "471", "exam_pdf": "127cb8f10d2ec94d8703aafb5ef86767", "solution_id": 423, "answers_pdf": null},
+      {"form": "472", "exam_pdf": "b50828299fa9f25b1bd6d14b744b996e", "solution_id": 511, "answers_pdf": null}
+    ]},
+    {"group": "2023 - صيف موعد ب", "exams": [
+      {"form": "804 (481)", "exam_pdf": "7cd36a01a24d71175abaac9a6694c829", "solution_id": 166, "answers_pdf": "9514c5645fd31b841b6b4570b4d7f5be"},
+      {"form": "805 (482)", "exam_pdf": "7592dad16c520528c7b87d58693fc003", "solution_id": 164, "answers_pdf": "ab70cec8f47c04981255bd19a1da7bd1"},
+      {"form": "806 (581)", "exam_pdf": "6f56e9625b82c4efe2dfcdc4d838842b", "solution_id": 167, "answers_pdf": "eb0d58cec98818acb6d0c990ee36ad09"},
+      {"form": "807 (582)", "exam_pdf": "8b1f7d16bd2e708b9b4b287dd1e788c0", "solution_id": 165, "answers_pdf": "d93dc48350caa5c751fc0b0f15b35190"},
+      {"form": "571", "exam_pdf": "80e6b7329e3695266783f86590305542", "solution_id": 390, "answers_pdf": null},
+      {"form": "471", "exam_pdf": "0c1fd801c915457bfefb9e5a322b2edc", "solution_id": 424, "answers_pdf": null},
+      {"form": "472", "exam_pdf": "85d431b3f9918265e8b449e9486a0410", "solution_id": 512, "answers_pdf": null}
+    ]},
+    {"group": "2023 - صيف موعد أ", "exams": [
+      {"form": "804 (481)", "exam_pdf": "66d0f7b09255ae93119c5da085e6f4ac", "solution_id": 158, "answers_pdf": "b81c703be113b1df82945bcaea480b69"},
+      {"form": "805 (482)", "exam_pdf": "57671d78275e4ff82810546d80ce6fb0", "solution_id": 159, "answers_pdf": "eb95b1872d5632a188d7b26c9771ddc0"},
+      {"form": "806 (581)", "exam_pdf": "fcb4c602aa5303d9251d7466f9f84a5d", "solution_id": 156, "answers_pdf": "07ad60c0d852c8b068198f0e8848f56e"},
+      {"form": "807 (582)", "exam_pdf": "17e2a74e8b4183e97205e7438cbc065c", "solution_id": 157, "answers_pdf": "9d9f40c16a85399771aca0f261236640"},
+      {"form": "571", "exam_pdf": "f8592642db393f70341c0e398ea01418", "solution_id": 388, "answers_pdf": null},
+      {"form": "471", "exam_pdf": "2195e68279499c23f85d8f65f9301f2a", "solution_id": 425, "answers_pdf": null},
+      {"form": "472", "exam_pdf": "4ad4036c961d77c456590f7c2c5a017f", "solution_id": 521, "answers_pdf": null}
+    ]},
+    {"group": "2023 - صيف موعد خاص", "exams": [
+      {"form": "804 (481)", "exam_pdf": "b9a25bf93574da0b3c8271dba0ae48a6", "solution_id": 162, "answers_pdf": null},
+      {"form": "805 (482)", "exam_pdf": "51f744844f0ee306939a29d43bfc5250", "solution_id": 160, "answers_pdf": null},
+      {"form": "806 (581)", "exam_pdf": "00527ff34f799d4e2118ceafc2f1cdbc", "solution_id": 163, "answers_pdf": null},
+      {"form": "807 (582)", "exam_pdf": "9ea53498a535af520fdf23ae9dd663f7", "solution_id": 161, "answers_pdf": null},
+      {"form": "571", "exam_pdf": "fb25b57dc53a5c1d428e67e8defeb9ba", "solution_id": 391, "answers_pdf": null},
+      {"form": "471", "exam_pdf": "10647b608e2b65ac2749a855519ede47", "solution_id": 426, "answers_pdf": null},
+      {"form": "472", "exam_pdf": "62ae0125516bbd673f3b9684c84f76d6", "solution_id": 551, "answers_pdf": null}
+    ]},
+    {"group": "2023 - شتاء", "exams": [
+      {"form": "804 (481)", "exam_pdf": "f8acc542ecd7c5e30dac95e6473a5795", "solution_id": 147, "answers_pdf": "668931c74f78fb8b67aa9ebe3f155733"},
+      {"form": "805 (482)", "exam_pdf": "b6a432ee4f5d9d1e8b9cfa2f70f88251", "solution_id": 150, "answers_pdf": "3cd66dbf830aabdfbdb13513144638cf"},
+      {"form": "806 (581)", "exam_pdf": "fecf2db79480d93b9cca5cbe9d00d3be", "solution_id": 149, "answers_pdf": "2e746770791cc1e6b9e5c9623a943422"},
+      {"form": "807 (582)", "exam_pdf": "c46cd32080cc4e7725ee31529213ea04", "solution_id": 151, "answers_pdf": "abacc567c75e20b3b1dcf26c7885d5ea"},
+      {"form": "571", "exam_pdf": "cdc8ab2e33f66689489f2a5b0dfcc846", "solution_id": 392, "answers_pdf": null},
+      {"form": "471", "exam_pdf": "74a161eae9faf099f633cc28ac04d464", "solution_id": 427, "answers_pdf": null},
+      {"form": "472", "exam_pdf": "c9ac01839e3bbba3c4606aec8c196e95", "solution_id": 547, "answers_pdf": null}
+    ]},
+    {"group": "2022 - صيف موعد ب", "exams": [
+      {"form": "804 (481)", "exam_pdf": "7898577a4745bbfa8041336b28e18686", "solution_id": 148, "answers_pdf": "e015c9ffc81fd0e77a73cc94dbd32b75"},
+      {"form": "805 (482)", "exam_pdf": "e7bfb39ef1da06dd8f620bb2ca8d0b4f", "solution_id": 123, "answers_pdf": "4e8c22b0a6ccf361ae45ea662e8de31c"},
+      {"form": "806 (581)", "exam_pdf": "8fc2983f352d04f46ec3af7b2b353f11", "solution_id": 114, "answers_pdf": "cbe0182ab4dcc67599a91982bdd4d1a7"},
+      {"form": "807 (582)", "exam_pdf": "f99426164f778bfdc556eab6a8759db7", "solution_id": 116, "answers_pdf": "02046984bd1de749dd4590a43076002f"},
+      {"form": "571", "exam_pdf": "de7630175862801787a2e26b60c75cb0", "solution_id": 393, "answers_pdf": null},
+      {"form": "471", "exam_pdf": "8e97843faa8ab7905c8657866b185ec3", "solution_id": 428, "answers_pdf": null},
+      {"form": "472", "exam_pdf": "06f5812e48d4a2e9b49dc2158031bd68", "solution_id": 549, "answers_pdf": null}
+    ]},
+    {"group": "2022 - صيف موعد أ", "exams": [
+      {"form": "804 (481)", "exam_pdf": "98aa7a0890ef0e102e8dd4812937f124", "solution_id": 146, "answers_pdf": "0fb2b188680fa2c2d70fd365635a7061"},
+      {"form": "805 (482)", "exam_pdf": "3ce501aab5a70554efcbdc3dbc3dab83", "solution_id": 133, "answers_pdf": "467d478fe451b7ba75f63c87a12e8dc7"},
+      {"form": "806 (581)", "exam_pdf": "bf21e6c09319965a46046b3fc41f2f6c", "solution_id": 88, "answers_pdf": "0267016c8e1046b10cf74bb2e04558fb"},
+      {"form": "807 (582)", "exam_pdf": "9cdcc4d3eb6db3971ce8948650eb2e21", "solution_id": 115, "answers_pdf": "ad17030dbf6e0f5af564396f1434e3c6"},
+      {"form": "571", "exam_pdf": "b377be8790cfaf6e8b66ebad18f18a48", "solution_id": 375, "answers_pdf": null},
+      {"form": "471", "exam_pdf": "79641ba25a77c81ee38ff340be6b9fc5", "solution_id": 429, "answers_pdf": null},
+      {"form": "472", "exam_pdf": "c304ab023767981b8b75948f78ef1291", "solution_id": 548, "answers_pdf": null}
+    ]},
+    {"group": "2022 - شتاء -المتعذّر", "exams": [
+      {"form": "804 (481)", "exam_pdf": "f02d0ffca3718fabe6442f462bae9992", "solution_id": 153, "answers_pdf": null},
+      {"form": "805 (482)", "exam_pdf": "dfe753fbd90d50de87a02b729ee3a4ac", "solution_id": 127, "answers_pdf": null},
+      {"form": "806 (581)", "exam_pdf": "aa1737b5ae379fd404f1e0154292b495", "solution_id": 87, "answers_pdf": "ff46fc2c03702f6efa6f58a9d86444c2"},
+      {"form": "807 (582)", "exam_pdf": "02e76914375f79289e8652554f3a8f15", "solution_id": 213, "answers_pdf": null},
+      {"form": "571", "exam_pdf": "3dade46316fd10b9046248b4a79f7522", "solution_id": 384, "answers_pdf": null},
+      {"form": "471", "exam_pdf": "81c45995ce0fe0b504af924ecda12ec1", "solution_id": 431, "answers_pdf": null},
+      {"form": "472", "exam_pdf": "514726b5d6646305e58106ef4860387e", "solution_id": 523, "answers_pdf": null}
+    ]},
+    {"group": "2022 - شتاء", "exams": [
+      {"form": "804 (481)", "exam_pdf": "b2b79fcf1658ab2d7af8021c165a22d4", "solution_id": 37, "answers_pdf": "c9742b33156800123cf94e0652cb1798"},
+      {"form": "805 (482)", "exam_pdf": "8f55fca3b0238ba8d6d0957b1d82e67a", "solution_id": 132, "answers_pdf": "892d811999b10323dac0a8b78ddd28fa"},
+      {"form": "806 (581)", "exam_pdf": "5cd803a4b66ca14fdda16fe2d282d005", "solution_id": 36, "answers_pdf": "4ac3252c327b145ef6d6d38d08aeba69"},
+      {"form": "807 (582)", "exam_pdf": "53538fb0d789043963cb4af2bea5cd6d", "solution_id": 84, "answers_pdf": "42dcb8d691f9a8dbdc54eb2a74ba6264"},
+      {"form": "571", "exam_pdf": "6489385160f9b43afe1fce210a424119", "solution_id": 385, "answers_pdf": null},
+      {"form": "471", "exam_pdf": "a38f45ff6e9396c8a0643309b67b7c3f", "solution_id": 430, "answers_pdf": null},
+      {"form": "472", "exam_pdf": "18ed1ba5250ef714078945354a00566a", "solution_id": 522, "answers_pdf": null}
+    ]},
+    {"group": "2021 - صيف موعد ب", "exams": [
+      {"form": "804 (481)", "exam_pdf": "ec751f6922d66c1625516f6164227f4c", "solution_id": 113, "answers_pdf": "06fdfca77ab591de3bc39c33e671c866"},
+      {"form": "805 (482)", "exam_pdf": "5dc01d5dd46fffc851bafb9c0dfd3ebf", "solution_id": 121, "answers_pdf": "01791c40d8d3dba07d52fa330897f871"},
+      {"form": "806 (581)", "exam_pdf": "bf7d97dbb03e0aaf597ba55b4c028f7f", "solution_id": 5, "answers_pdf": "037bb16f893e04b0f2b1c1bbba359cfb"},
+      {"form": "807 (582)", "exam_pdf": "3e294106de983d025852fe8f30f94653", "solution_id": 50, "answers_pdf": "f72d58809a4694273b698d8ba111cefe"},
+      {"form": "571", "exam_pdf": "1e5a612ccd13f5707c7149d7adf7923e", "solution_id": 386, "answers_pdf": null},
+      {"form": "471", "exam_pdf": "083a4a81b3b30eb3cd43016d5b999652", "solution_id": 432, "answers_pdf": null}
+    ]},
+    {"group": "2021 - صيف موعد أ", "exams": [
+      {"form": "804 (481)", "exam_pdf": "fec190b7de61a9b721fb958cc900afec", "solution_id": 112, "answers_pdf": null},
+      {"form": "805 (482)", "exam_pdf": "4f520a42c50956ebc509329689053c51", "solution_id": 125, "answers_pdf": null},
+      {"form": "806 (581)", "exam_pdf": "ee4ab9d71a232f856594968dfd2b3d9d", "solution_id": 7, "answers_pdf": null},
+      {"form": "807 (582)", "exam_pdf": "b8421cf837ee01f42c447655bfa5b95c", "solution_id": 49, "answers_pdf": null},
+      {"form": "571", "exam_pdf": "783dfd7b72a01696966e258502f853b4", "solution_id": 387, "answers_pdf": null},
+      {"form": "471", "exam_pdf": "3612fbb84a3003f2950c066c19cd53e0", "solution_id": 433, "answers_pdf": null}
+    ]},
+    {"group": "2021 - صيف موعد خاص", "exams": [
+      {"form": "804 (481)", "exam_pdf": "47a8a6cfb6e0a175d48fa2ad0c5d7324", "solution_id": 154, "answers_pdf": null},
+      {"form": "805 (482)", "exam_pdf": "cb999c370975e49eda20dcccfb6e264b", "solution_id": 130, "answers_pdf": null},
+      {"form": "806 (581)", "exam_pdf": "d29097f18c3df517525a2ab9ff55fa6b", "solution_id": 214, "answers_pdf": null},
+      {"form": "807 (582)", "exam_pdf": "c46ec7516b5024e393369d84482992e2", "solution_id": 215, "answers_pdf": null},
+      {"form": "571", "exam_pdf": "46cdb7d79a469cb2ac2ffc2b50d1c69e", "solution_id": 389, "answers_pdf": null},
+      {"form": "471", "exam_pdf": "028cffb1885c0f7c9cc51436f28f5958", "solution_id": 435, "answers_pdf": null}
+    ]},
+    {"group": "2021 - شتاء -المتعذّر", "exams": [
+      {"form": "804 (481)", "exam_pdf": "ac32feb55d093d324ee671831d64f713", "solution_id": 155, "answers_pdf": null},
+      {"form": "805 (482)", "exam_pdf": "1cf43def16f0f9f74eaabc84a3752fc7", "solution_id": 120, "answers_pdf": null},
+      {"form": "806 (581)", "exam_pdf": "0a424c282747f4e55d836c9eaa6e78e2", "solution_id": 117, "answers_pdf": null},
+      {"form": "807 (582)", "exam_pdf": "eb667bcdcc8bc086ea99bf4a2b48e543", "solution_id": 118, "answers_pdf": null}
+    ]},
+    {"group": "2021 - شتاء متأخر", "exams": [
+      {"form": "804 (481)", "exam_pdf": "ba624ee8f0ce08327fa4b1cae124cdb9", "solution_id": 152, "answers_pdf": "dc0a2db8f4fb2884d8d65938b577a78e"},
+      {"form": "805 (482)", "exam_pdf": "685cf599bbcb3219d8a15f87b913fa96", "solution_id": 131, "answers_pdf": "5b872b53d1c18cc099f4630789b6a6ce"},
+      {"form": "806 (581)", "exam_pdf": "a50ec53215ec4219d5469a545203f469", "solution_id": 67, "answers_pdf": "226cd5651b1e9318645aff9ef4d1b7fd"},
+      {"form": "807 (582)", "exam_pdf": "11383648310b6571fa959b5d9810234d", "solution_id": 86, "answers_pdf": "eef02cb7edca2166e24f1c334a7c4eaa"}
+    ]},
+    {"group": "2021 - شتاء", "exams": [
+      {"form": "804 (481)", "exam_pdf": "bd6e90b2b7afea20e02de2a0d9b34231", "solution_id": 111, "answers_pdf": "3197e11425e6d88db4375a21a1781d37"},
+      {"form": "805 (482)", "exam_pdf": "b94fbeff41feb9c311ea358d51fac69b", "solution_id": 128, "answers_pdf": "3554721c485f3c68a6ef423489c69d15"},
+      {"form": "806 (581)", "exam_pdf": "6512275724eb487376fbba0f39aa3141", "solution_id": 27, "answers_pdf": "bae772f18c7cf91c2b07c97a2bb86455"},
+      {"form": "807 (582)", "exam_pdf": "e050fe8564e812d6c1155a004630c388", "solution_id": 83, "answers_pdf": "06995abc199f6bdc9400551b64db4821"},
+      {"form": "571", "exam_pdf": "c6c2f4063b97c1369155d5c9962211ce", "solution_id": 383, "answers_pdf": null},
+      {"form": "471", "exam_pdf": "e6093cd415a8a4af4158823063b93074", "solution_id": 434, "answers_pdf": null}
+    ]},
+    {"group": "2020 - صيف موعد ب", "exams": [
+      {"form": "804 (481)", "exam_pdf": "ae6e78f114ffaf0ff8c0c48d34be6e13", "solution_id": 110, "answers_pdf": "b097e31313de5825da8c2554a25f8de0"},
+      {"form": "805 (482)", "exam_pdf": "8c4bd16328cff74f457650b6075bda24", "solution_id": 129, "answers_pdf": "972024e40c156d7d7133906bcf6329fe"},
+      {"form": "806 (581)", "exam_pdf": "4b2dd768fc8e2d8bd249d62566a8a4a1", "solution_id": 28, "answers_pdf": "efbf218a66182c2cfb6fa2857145c95a"},
+      {"form": "807 (582)", "exam_pdf": "bd25ed8176fb8d5fac728a81f9532943", "solution_id": 68, "answers_pdf": "4e18c6d5f16f88e2da3961495424207f"},
+      {"form": "571", "exam_pdf": "4fc0474e7a1a93e88b080591a306ea30", "solution_id": 394, "answers_pdf": null},
+      {"form": "471", "exam_pdf": "8424fcc7e9ea2f9bbf417b15f83005dc", "solution_id": 436, "answers_pdf": null}
+    ]},
+    {"group": "2020 - صيف موعد أ", "exams": [
+      {"form": "804 (481)", "exam_pdf": "8b1f9839d33512fe15edcf5ff6f974f2", "solution_id": 109, "answers_pdf": "f389e6088ce8dc228bb508fd65487d7a"},
+      {"form": "805 (482)", "exam_pdf": "ca535e4bd732161a04850795e54802fd", "solution_id": 126, "answers_pdf": "c9d7f6118f989c4bc330436a58621530"},
+      {"form": "806 (581)", "exam_pdf": "e1a2ced84b2435ad781849cf6bfab13e", "solution_id": 29, "answers_pdf": "ef83b5e28710c751af8d4959bcb72242"},
+      {"form": "807 (582)", "exam_pdf": "4db06651fdea9a16088b1e0e5bb6ce63", "solution_id": 66, "answers_pdf": "3d1ae4633bc5f1c714e3f66ac1088d72"},
+      {"form": "571", "exam_pdf": "39d0a049e068a9f3c1468c61074b78af", "solution_id": 376, "answers_pdf": null},
+      {"form": "471", "exam_pdf": "253178c8f00f025bbf4e3bb371f7f285", "solution_id": 437, "answers_pdf": null}
+    ]},
+    {"group": "2020 - شتاء", "exams": [
+      {"form": "804 (481)", "exam_pdf": "e84301ac83bc61af178f90a8711ed927", "solution_id": 108, "answers_pdf": "7e1658240355b40387a6b3da46f1c302"},
+      {"form": "805 (482)", "exam_pdf": "75a617df3086d5821c008f6e125aa022", "solution_id": 124, "answers_pdf": "70a31c333750889600eb1fc0a7edc2ae"},
+      {"form": "806 (581)", "exam_pdf": "eb986e974e60af3c4e73b9e308ea3bae", "solution_id": 30, "answers_pdf": "29bcdeb2837bf3efa8445db1353fb81e"},
+      {"form": "807 (582)", "exam_pdf": "d7b56ea1b2341a22e2771ad9fe1a9f57", "solution_id": 65, "answers_pdf": "badf538c6e855d976c476ad49f33bf19"}
+    ]},
+    {"group": "2019 - صيف موعد ب", "exams": [
+      {"form": "804 (481)", "exam_pdf": "f3b5e8a4e353572ed70055ab7624cca9", "solution_id": 107, "answers_pdf": "30d57f226b49569bc44786ef68613fad"},
+      {"form": "805 (482)", "exam_pdf": "ffebdb29d6e480e5b4d682eb9764c115", "solution_id": 134, "answers_pdf": "f209b0b12a3fe30b05a7d8f484c8e2f4"},
+      {"form": "806 (581)", "exam_pdf": "852992241be63c81cfbdc58233756ae1", "solution_id": 31, "answers_pdf": "c9ec9191f83cf7d324e8c6ec8c0b7ece"},
+      {"form": "807 (582)", "exam_pdf": "e3c7f75584a9979264e0049a40f6a174", "solution_id": 119, "answers_pdf": "f79015629bcaeb5669466e5e206ded7a"}
+    ]},
+    {"group": "2019 - صيف موعد أ", "exams": [
+      {"form": "804 (481)", "exam_pdf": "b67b7ef846a8c915bf4cdc70600ea581", "solution_id": 106, "answers_pdf": "8d7dcbdf9cf979ce8259b4c161ba40bd"},
+      {"form": "805 (482)", "exam_pdf": "2fef41dbbc55c43c6f17a108dfc6594e", "solution_id": 135, "answers_pdf": "31649fc053628422dea02b3bdb4b7705"},
+      {"form": "806 (581)", "exam_pdf": "472e947b5fab1cf5c627a1b30405f28b", "solution_id": 32, "answers_pdf": "910878a00f4049754654eda37ad14325"},
+      {"form": "807 (582)", "exam_pdf": "bbcfdbd68217127b8b7b0d98863aba4f", "solution_id": 51, "answers_pdf": "c71b4d2a263b2798a9a6974262838580"}
+    ]},
+    {"group": "2019 - شتاء", "exams": [
+      {"form": "804 (481)", "exam_pdf": "3bc44de5f653a898dba4d96f000ccd67", "solution_id": 105, "answers_pdf": "2f7a72bf6b1407415414d73469b7cbf6"},
+      {"form": "805 (482)", "exam_pdf": "1cfb6cc291c0399f8af7f3b3b417bf5a", "solution_id": 136, "answers_pdf": "d899c3d292b0832e9844a88a3c0303e0"},
+      {"form": "806 (581)", "exam_pdf": "a22120924e18e59b5b2b805f67eefa8c", "solution_id": 14, "answers_pdf": "a9da6f26a8e9ca1fc0cb5dc7523ad380"},
+      {"form": "807 (582)", "exam_pdf": "eede9ce0331689a13e9cf88a5eb518fd", "solution_id": 52, "answers_pdf": "b69a292a7b2124baf8f8d8018246534d"}
+    ]},
+    {"group": "2018 - صيف موعد ب", "exams": [
+      {"form": "804 (481)", "exam_pdf": "f73cb9598e5f90606d9cbd01a1120504", "solution_id": 104, "answers_pdf": "ad35b5d253841df176e8ceee802815c8"},
+      {"form": "805 (482)", "exam_pdf": "9061cb5b8363b4e08c20a33b2f9ebcfa", "solution_id": 137, "answers_pdf": "d8ba27a47533ae7f6c965e0be31205b4"},
+      {"form": "806 (581)", "exam_pdf": "e90c19e905472940da4972d9689d118a", "solution_id": 17, "answers_pdf": "45191edfe9d7621d03f253930bd93ad6"},
+      {"form": "807 (582)", "exam_pdf": "442271485065dcb54e6d985b80965691", "solution_id": 53, "answers_pdf": "09361d71fb88e04c23fbef4f7c7434ba"}
+    ]},
+    {"group": "2018 - صيف موعد أ", "exams": [
+      {"form": "804 (481)", "exam_pdf": "a8d378cbc41fbffc5df23ed796932f31", "solution_id": 103, "answers_pdf": "9b5d4a9338f1eebcdb370af340ea97bf"},
+      {"form": "805 (482)", "exam_pdf": "997809c1308ebcce3f262bf408ee87b5", "solution_id": 138, "answers_pdf": "c69e494e124c9be0387b446c76f8d178"},
+      {"form": "806 (581)", "exam_pdf": "943911a645953fc2a81502400b02fff9", "solution_id": 16, "answers_pdf": "21445ccdb3193871c63138da804e78a8"},
+      {"form": "807 (582)", "exam_pdf": "62d68a6cf02a7085959a200011e26c5d", "solution_id": 54, "answers_pdf": "58dbffc6f3130438d21230c5cd3c88ea"}
+    ]},
+    {"group": "2018 - شتاء", "exams": [
+      {"form": "804 (481)", "exam_pdf": "34ef962d8e1f06a348050e3885d0b1f8", "solution_id": 102, "answers_pdf": null},
+      {"form": "805 (482)", "exam_pdf": "32209378af685b9b732dc4a69178681f", "solution_id": 139, "answers_pdf": null},
+      {"form": "806 (581)", "exam_pdf": "0e3703136b4bb4c7add2eadb259f254a", "solution_id": 15, "answers_pdf": null},
+      {"form": "807 (582)", "exam_pdf": "ef829c730a61f0ea2e7592e4694e66e0", "solution_id": 55, "answers_pdf": null}
+    ]},
+    {"group": "2017 - صيف موعد ب", "exams": [
+      {"form": "804 (481)", "exam_pdf": "0761bd6233f836e92d1f3ecd366ffa43", "solution_id": 101, "answers_pdf": null},
+      {"form": "805 (482)", "exam_pdf": "f34d69a1c2dfc03db770fa6c05f30ac3", "solution_id": 141, "answers_pdf": null},
+      {"form": "806 (581)", "exam_pdf": "5aafff6c078e747658564acbce2137ad", "solution_id": 20, "answers_pdf": null},
+      {"form": "807 (582)", "exam_pdf": "65f7862624c947fde0401324c5066d72", "solution_id": 57, "answers_pdf": null}
+    ]},
+    {"group": "2017 - صيف موعد أ", "exams": [
+      {"form": "804 (481)", "exam_pdf": "8035273e23980120179e0a8d7cb60f5a", "solution_id": 100, "answers_pdf": null},
+      {"form": "805 (482)", "exam_pdf": "0e2b2c2218cb23ecbf0e200d32d43ebf", "solution_id": 142, "answers_pdf": null},
+      {"form": "806 (581)", "exam_pdf": "5e77dbf54c8d92d03331dbea4d96caad", "solution_id": 19, "answers_pdf": null},
+      {"form": "807 (582)", "exam_pdf": "03577bd14dc203588572ca83b2cd2904", "solution_id": 56, "answers_pdf": null}
+    ]},
+    {"group": "2017 - شتاء", "exams": [
+      {"form": "804 (481)", "exam_pdf": "1447bc702b12ba985b52b43de6c4ed32", "solution_id": 98, "answers_pdf": null},
+      {"form": "805 (482)", "exam_pdf": "a829ee5cb2a9d7ac106ccf4a6f927a86", "solution_id": 143, "answers_pdf": null},
+      {"form": "806 (581)", "exam_pdf": "d719ff06b2bb9e72408d47124599522a", "solution_id": 18, "answers_pdf": null},
+      {"form": "807 (582)", "exam_pdf": "8f23ea7b7014902ae9cd415b2aede9ee", "solution_id": 58, "answers_pdf": null}
+    ]},
+    {"group": "2016 - صيف موعد ب", "exams": [
+      {"form": "804 (481)", "exam_pdf": "f0d8b28d649da32d8bff20e1c997e8f2", "solution_id": 91, "answers_pdf": null},
+      {"form": "805 (482)", "exam_pdf": null, "solution_id": 140, "answers_pdf": null},
+      {"form": "806 (581)", "exam_pdf": null, "solution_id": 22, "answers_pdf": null},
+      {"form": "807 (582)", "exam_pdf": "07216e651e39770e3f84b7a7c9c066e5", "solution_id": 61, "answers_pdf": null}
+    ]},
+    {"group": "2016 - صيف موعد أ", "exams": [
+      {"form": "804 (481)", "exam_pdf": "f93cbc292abd92786778435fe66fab2a", "solution_id": 90, "answers_pdf": null},
+      {"form": "805 (482)", "exam_pdf": null, "solution_id": 144, "answers_pdf": null},
+      {"form": "806 (581)", "exam_pdf": null, "solution_id": 21, "answers_pdf": null},
+      {"form": "807 (582)", "exam_pdf": "428058a3fb3fbe49ab6e18a525b5ec17", "solution_id": 59, "answers_pdf": null}
+    ]},
+    {"group": "2016 - شتاء", "exams": [
+      {"form": "804 (481)", "exam_pdf": null, "solution_id": 89, "answers_pdf": null},
+      {"form": "805 (482)", "exam_pdf": null, "solution_id": 145, "answers_pdf": null},
+      {"form": "806 (581)", "exam_pdf": null, "solution_id": 23, "answers_pdf": null},
+      {"form": "807 (582)", "exam_pdf": "161a8b74fdea00460e80699feb0bee87", "solution_id": 60, "answers_pdf": null}
+    ]},
+    {"group": "2015 - صيف موعد ب", "exams": [
+      {"form": "804 (481)", "exam_pdf": null, "solution_id": 94, "answers_pdf": null},
+      {"form": "805 (482)", "exam_pdf": null, "solution_id": 170, "answers_pdf": null},
+      {"form": "806 (581)", "exam_pdf": null, "solution_id": 26, "answers_pdf": null},
+      {"form": "807 (582)", "exam_pdf": "2c38d8d5805a61fe14172f3a78f7d917", "solution_id": 64, "answers_pdf": null}
+    ]},
+    {"group": "2015 - صيف موعد أ", "exams": [
+      {"form": "804 (481)", "exam_pdf": "f246ef7b0a3cd8d4237d10c1ddd1c78d", "solution_id": 93, "answers_pdf": null},
+      {"form": "805 (482)", "exam_pdf": null, "solution_id": 168, "answers_pdf": null},
+      {"form": "806 (581)", "exam_pdf": null, "solution_id": 25, "answers_pdf": null},
+      {"form": "807 (582)", "exam_pdf": "d5a3183ebc5c3d64436084127430b16b", "solution_id": 63, "answers_pdf": null}
+    ]},
+    {"group": "2015 - شتاء", "exams": [
+      {"form": "804 (481)", "exam_pdf": null, "solution_id": 92, "answers_pdf": null},
+      {"form": "805 (482)", "exam_pdf": null, "solution_id": 169, "answers_pdf": null},
+      {"form": "806 (581)", "exam_pdf": null, "solution_id": 24, "answers_pdf": null},
+      {"form": "807 (582)", "exam_pdf": "7312dfac2a8f23e7b34ca4e448733710", "solution_id": 62, "answers_pdf": null}
+    ]},
+    {"group": "2014 - صيف موعد ب", "exams": [
+      {"form": "804 (481)", "exam_pdf": "01020eba315f74d10050b6f84e6eee44", "solution_id": 97, "answers_pdf": null},
+      {"form": "805 (482)", "exam_pdf": null, "solution_id": 172, "answers_pdf": null},
+      {"form": "806 (581)", "exam_pdf": null, "solution_id": 35, "answers_pdf": null},
+      {"form": "807 (582)", "exam_pdf": null, "solution_id": 71, "answers_pdf": null}
+    ]},
+    {"group": "2014 - صيف موعد أ", "exams": [
+      {"form": "804 (481)", "exam_pdf": "2aed7631c3868c93301e7c0b34c15995", "solution_id": 96, "answers_pdf": null},
+      {"form": "805 (482)", "exam_pdf": null, "solution_id": 173, "answers_pdf": null},
+      {"form": "806 (581)", "exam_pdf": null, "solution_id": 34, "answers_pdf": null},
+      {"form": "807 (582)", "exam_pdf": "91233591d64304b1482b344596e2eeee", "solution_id": 70, "answers_pdf": null}
+    ]},
+    {"group": "2014 - شتاء", "exams": [
+      {"form": "804 (481)", "exam_pdf": "f748fe98eabba2fac595b80b8cd373b1", "solution_id": 95, "answers_pdf": null},
+      {"form": "805 (482)", "exam_pdf": null, "solution_id": 171, "answers_pdf": null},
+      {"form": "806 (581)", "exam_pdf": "dd6e5646d377ec457bf0c7815c126cb0", "solution_id": 33, "answers_pdf": null},
+      {"form": "807 (582)", "exam_pdf": "c3a0f3712b8b00cc3214bd1478f0b9ac", "solution_id": 69, "answers_pdf": null}
+    ]},
+    {"group": "2013 - صيف موعد ب", "exams": [
+      {"form": "804 (481)", "exam_pdf": "d6186de30672e62df2220600966bf684", "solution_id": 201, "answers_pdf": null},
+      {"form": "805 (482)", "exam_pdf": "9bcf07d40bfefe9dca4bcf7da62eac15", "solution_id": 176, "answers_pdf": null},
+      {"form": "806 (581)", "exam_pdf": "024fafba0891f8ad0cdbe2a6f84d5027", "solution_id": 40, "answers_pdf": null},
+      {"form": "807 (582)", "exam_pdf": "c54e714aacfe346280295680a1bddc07", "solution_id": 74, "answers_pdf": null}
+    ]},
+    {"group": "2013 - صيف موعد أ", "exams": [
+      {"form": "804 (481)", "exam_pdf": "be60998fe953c98aed131e92faf40bc6", "solution_id": 200, "answers_pdf": null},
+      {"form": "805 (482)", "exam_pdf": "8e0188f2d454beb2dfaa4b55d45c414d", "solution_id": 175, "answers_pdf": null},
+      {"form": "806 (581)", "exam_pdf": "fd6947e12e1a76140f7c6e8bc26044fd", "solution_id": 39, "answers_pdf": null},
+      {"form": "807 (582)", "exam_pdf": "3cd95488da3e0a1f5236a236abeb79a3", "solution_id": 73, "answers_pdf": null}
+    ]},
+    {"group": "2013 - شتاء", "exams": [
+      {"form": "804 (481)", "exam_pdf": "04d935a9d4c2289627622dc1fd3f5351", "solution_id": 202, "answers_pdf": null},
+      {"form": "805 (482)", "exam_pdf": "8ba45e9537cfc9ee755ad3c0eaa31918", "solution_id": 174, "answers_pdf": null},
+      {"form": "806 (581)", "exam_pdf": "308ef4382ecb93d30e12afe116c5f8ac", "solution_id": 38, "answers_pdf": null},
+      {"form": "807 (582)", "exam_pdf": "f8620374558111ea03e69904fc826eeb", "solution_id": 72, "answers_pdf": null}
+    ]},
+    {"group": "2012 - صيف موعد ب", "exams": [
+      {"form": "804 (481)", "exam_pdf": "2e9810402fbe9786ed73a001f4322c4f", "solution_id": 206, "answers_pdf": null},
+      {"form": "805 (482)", "exam_pdf": null, "solution_id": 182, "answers_pdf": null},
+      {"form": "806 (581)", "exam_pdf": "326e78b0df9d8e20916b53c78f11134f", "solution_id": 43, "answers_pdf": null},
+      {"form": "807 (582)", "exam_pdf": "ad56550d42250c0c6dd67823d47ac504", "solution_id": 75, "answers_pdf": null}
+    ]},
+    {"group": "2012 - صيف موعد أ", "exams": [
+      {"form": "804 (481)", "exam_pdf": "df1dd5a0d7919ae76e812700020bcf46", "solution_id": 204, "answers_pdf": null},
+      {"form": "805 (482)", "exam_pdf": null, "solution_id": 183, "answers_pdf": null},
+      {"form": "806 (581)", "exam_pdf": "8bff9c1ba0f179491dfc6b7498e02f76", "solution_id": 42, "answers_pdf": null},
+      {"form": "807 (582)", "exam_pdf": "6b8efe90f7777de9e9e9c963e19f05e8", "solution_id": 76, "answers_pdf": null}
+    ]},
+    {"group": "2012 - شتاء", "exams": [
+      {"form": "804 (481)", "exam_pdf": "c8342519c9e113f0358c807e25d3fc75", "solution_id": 205, "answers_pdf": null},
+      {"form": "805 (482)", "exam_pdf": null, "solution_id": 177, "answers_pdf": null},
+      {"form": "806 (581)", "exam_pdf": "bd1c8972a452137538de4b95c1aceae1", "solution_id": 41, "answers_pdf": null},
+      {"form": "807 (582)", "exam_pdf": "85f056d2aa07fd18583edfacab423dba", "solution_id": 85, "answers_pdf": null}
+    ]},
+    {"group": "2011 - صيف موعد ب", "exams": [
+      {"form": "804 (481)", "exam_pdf": "957700d170eb4428d9e6b1f38610f815", "solution_id": 208, "answers_pdf": null},
+      {"form": "805 (482)", "exam_pdf": "7f05bc49992f6cce786c387eb022001b", "solution_id": 180, "answers_pdf": null},
+      {"form": "806 (581)", "exam_pdf": null, "solution_id": 46, "answers_pdf": null},
+      {"form": "807 (582)", "exam_pdf": "1b5ac629517cd96f0a249cc55cc17a6a", "solution_id": 77, "answers_pdf": null}
+    ]},
+    {"group": "2011 - صيف موعد أ", "exams": [
+      {"form": "804 (481)", "exam_pdf": "1e1dbd6b63d26e0cf17f2817e1a005b7", "solution_id": 207, "answers_pdf": null},
+      {"form": "805 (482)", "exam_pdf": "479e32779fdec063cf589579d48cbcfc", "solution_id": 179, "answers_pdf": null},
+      {"form": "806 (581)", "exam_pdf": null, "solution_id": 45, "answers_pdf": null},
+      {"form": "807 (582)", "exam_pdf": "ca8d6626eab07ef45815be6f755846c3", "solution_id": 78, "answers_pdf": null}
+    ]},
+    {"group": "2011 - شتاء", "exams": [
+      {"form": "804 (481)", "exam_pdf": "3ec8ec881c9c7d58dc8c89fb08a5a5d9", "solution_id": 203, "answers_pdf": null},
+      {"form": "805 (482)", "exam_pdf": "f851b9bafe2867407a15a35b9c0781e6", "solution_id": 178, "answers_pdf": null},
+      {"form": "806 (581)", "exam_pdf": null, "solution_id": 44, "answers_pdf": null},
+      {"form": "807 (582)", "exam_pdf": "327c8613561e3b80f02da4eab0ece0fc", "solution_id": 79, "answers_pdf": null}
+    ]},
+    {"group": "2010 - صيف موعد ب", "exams": [
+      {"form": "804 (481)", "exam_pdf": "9f475912c1530c3d00e3fdfb897ef7c2", "solution_id": 212, "answers_pdf": null},
+      {"form": "805 (482)", "exam_pdf": "3596e44a3da2a7e626c5da3102f2b71f", "solution_id": 181, "answers_pdf": null},
+      {"form": "807 (582)", "exam_pdf": "45478b000156347553410864db0b7c9a", "solution_id": 82, "answers_pdf": null}
+    ]},
+    {"group": "2010 - صيف موعد أ", "exams": [
+      {"form": "804 (481)", "exam_pdf": "076627cccff2a1a4c5d0673f0f28f344", "solution_id": 209, "answers_pdf": null},
+      {"form": "807 (582)", "exam_pdf": "2f9b70f78c3437f92a12fafd5e6234c7", "solution_id": 81, "answers_pdf": null}
+    ]},
+    {"group": "2010 - شتاء", "exams": [
+      {"form": "804 (481)", "exam_pdf": "0b1340237e995d04500fd52d8d3762f4", "solution_id": 210, "answers_pdf": null},
+      {"form": "807 (582)", "exam_pdf": "978d69249c349ff9437d27d1fb081433", "solution_id": 80, "answers_pdf": null}
+    ]}
+  ],
+  "arabic": [
+    {"group": "2026 - شتاء", "exams": [
+      {"form": "20381", "exam_pdf": null, "solution_id": null, "answers_pdf": "f9b27b2dbcbe93d4cd036a5bd3b0fe0c"}
+    ]},
+    {"group": "2026 - صيف موعد أ", "exams": [
+      {"form": "20381", "exam_pdf": "7ff2f6932bd9c35308bde660ff49fe45", "solution_id": null, "answers_pdf": "383cb590bfa5c3e083cf44f6974bb3d4"}
+    ]},
+    {"group": "2025 - صيف موعد ب", "exams": [
+      {"form": "20381", "exam_pdf": "8c5387416380f713c3faf02739c53a39", "solution_id": null, "answers_pdf": "d6dd53fa7a11d8825a90128de3d6fa11"}
+    ]},
+    {"group": "2025 - شتاء", "exams": [
+      {"form": "20381", "exam_pdf": "1994aa078062f19e7be6a2ffb36186e5", "solution_id": null, "answers_pdf": "4704dc2159436b4c469b2e73b63a4600"}
+    ]},
+    {"group": "2025 - صيف موعد أ", "exams": [
+      {"form": "20381", "exam_pdf": null, "solution_id": null, "answers_pdf": "18f0f7a46270073ec6070573e66a1f29"}
+    ]},
+    {"group": "2024 - شتاء", "exams": [
+      {"form": "20381", "exam_pdf": "c783dac50cabe6c28e074690c39f58e7", "solution_id": null, "answers_pdf": null}
+    ]},
+    {"group": "2024 - صيف موعد أ", "exams": [
+      {"form": "20381", "exam_pdf": null, "solution_id": null, "answers_pdf": null}
+    ]},
+    {"group": "2023 - صيف موعد ب", "exams": [
+      {"form": "20381", "exam_pdf": "2261df5dc3704e407de4370aa3ddadc9", "solution_id": 187, "answers_pdf": null}
+    ]},
+    {"group": "2023 - شتاء", "exams": [
+      {"form": "20381", "exam_pdf": null, "solution_id": 185, "answers_pdf": null}
+    ]},
+    {"group": "2023 - صيف موعد أ", "exams": [
+      {"form": "20381", "exam_pdf": "bc9254076bfc52ab71cdeee984e6d691", "solution_id": 186, "answers_pdf": null}
+    ]},
+    {"group": "2022 - شتاء", "exams": [
+      {"form": "20381", "exam_pdf": null, "solution_id": 188, "answers_pdf": null}
+    ]},
+    {"group": "2022 - صيف موعد أ", "exams": [
+      {"form": "20381", "exam_pdf": "41b6da607cc2b0fa522b05def88faf15", "solution_id": 189, "answers_pdf": null}
+    ]},
+    {"group": "2021 - صيف موعد أ", "exams": [
+      {"form": "20381", "exam_pdf": "02150d7c3b43d9cf3c6df3098b758e49", "solution_id": 190, "answers_pdf": null}
+    ]},
+    {"group": "2020 - شتاء", "exams": [
+      {"form": "20381", "exam_pdf": "88b9c54bac554a86344b47f2e9d20dfb", "solution_id": 191, "answers_pdf": null}
+    ]},
+    {"group": "2020 - صيف موعد أ", "exams": [
+      {"form": "20381", "exam_pdf": "001e129d3d0cc5056f02bd0a87dcbb65", "solution_id": 192, "answers_pdf": null}
+    ]},
+    {"group": "2019 - شتاء", "exams": [
+      {"form": "20381", "exam_pdf": "640ec8ca3a6606259099be22d4680218", "solution_id": 193, "answers_pdf": null}
+    ]},
+    {"group": "2019 - صيف موعد أ", "exams": [
+      {"form": "20381", "exam_pdf": "fce73d2048b52f77b6df3ce11ebd4a02", "solution_id": 194, "answers_pdf": null}
+    ]},
+    {"group": "2018 - صيف موعد ب", "exams": [
+      {"form": "20381", "exam_pdf": "28130ed8054c6b45992ad96d0f3d8996", "solution_id": 197, "answers_pdf": null}
+    ]},
+    {"group": "2018 - شتاء", "exams": [
+      {"form": "20381", "exam_pdf": "b9c8b337a86cb9cec042374040f787e8", "solution_id": 195, "answers_pdf": null}
+    ]},
+    {"group": "2018 - صيف موعد أ", "exams": [
+      {"form": "20381", "exam_pdf": "14ecf6405c2714bd88b88e56ea3b5ef8", "solution_id": 196, "answers_pdf": null}
+    ]},
+    {"group": "2017 - صيف موعد ب", "exams": [
+      {"form": "20381", "exam_pdf": "73d8a6153c56f64d638ed4eefeb7b7ee", "solution_id": 199, "answers_pdf": null}
+    ]},
+    {"group": "2017 - صيف موعد أ", "exams": [
+      {"form": "20381", "exam_pdf": "5774c0f2d7cb143c0806170b5cf48703", "solution_id": 198, "answers_pdf": null}
+    ]}
+  ],
+  "grade9": [
+    {"group": "مجموعة 1 - تاسع", "exams": [
+      {"form": "شهري الفصل الأول", "exam_pdf": "fb371dca078dec7b9654f0afe4ef7ac1", "solution_id": 729, "answers_pdf": "13664b6f52afefafa5a64f8aa4dbd893"},
+      {"form": "فصلي الفصل الأول", "exam_pdf": "3ae564e4d03025eb536cbd2cb973486c", "solution_id": 685, "answers_pdf": "980c43a07090db288ff7bc480456bec9"},
+      {"form": "فصلي الفصل الثاني", "exam_pdf": "a01715e9a089bfb860bee3060203f948", "solution_id": 673, "answers_pdf": "4a186c548a9a46f25045db79bc0262d7"},
+      {"form": "فصلي الفصل الثالث", "exam_pdf": "17a5f5dff65d90185556325038bb3c7c", "solution_id": 674, "answers_pdf": "98649c4158625d5170cd5fd83baf2190"}
+    ]},
+    {"group": "مجموعة 2 - تاسع", "exams": [
+      {"form": "شهري الفصل الأول", "exam_pdf": "ac155696c4995eae3101618a4a84efe8", "solution_id": 738, "answers_pdf": "930d8080370ecba6801b8898a3203c46"},
+      {"form": "فصلي الفصل الأول", "exam_pdf": "ad4c74c6ec8d15a511cf0a610e3b714f", "solution_id": 687, "answers_pdf": "35e1a9fae3f91b0bebd3499994006e9f"},
+      {"form": "فصلي الفصل الثاني", "exam_pdf": "30f3650a22b6b3b21f137356dd85700d", "solution_id": 675, "answers_pdf": "4aaa9300161928471870dbb7a647a229"},
+      {"form": "فصلي الفصل الثالث", "exam_pdf": "8ced84070e23a0d0a4e2416ee5fe36da", "solution_id": 676, "answers_pdf": "335139c306c9376405f658d364542694"}
+    ]},
+    {"group": "مجموعة 3 - تاسع", "exams": [
+      {"form": "شهري الفصل الأول", "exam_pdf": "e0c3f3c5f03565fdc70ee3d01c83fc17", "solution_id": 739, "answers_pdf": "68d7c8e4abbc82d8eedacfb9596f9609"},
+      {"form": "فصلي الفصل الأول", "exam_pdf": "28e9e6fdd34a093a26cfcdff24642312", "solution_id": 688, "answers_pdf": "9dad2ef4220cf42fdbf8034f830d667a"},
+      {"form": "فصلي الفصل الثاني", "exam_pdf": "e160864f2ec47606946ca6e2916b399f", "solution_id": 677, "answers_pdf": "0b79aa536da8b364f30e00dd3d96547b"},
+      {"form": "فصلي الفصل الثالث", "exam_pdf": "f8b2d28b1728a3eaf5f3fe543e71f29a", "solution_id": 678, "answers_pdf": "269ed76fe3b32843321d94eda768e5ba"}
+    ]},
+    {"group": "مجموعة 4 - تاسع", "exams": [
+      {"form": "شهري الفصل الأول", "exam_pdf": "4eee2439cfcda455be6b18a3ee7047e3", "solution_id": 740, "answers_pdf": "e48cd7faf85d45bf5529189a5e2d770b"},
+      {"form": "فصلي الفصل الأول", "exam_pdf": "d6905b8cce268b0f710c162de06b1f6d", "solution_id": 686, "answers_pdf": "3b7d8a6ffadb60dac1495ab28362d682"},
+      {"form": "فصلي الفصل الثاني", "exam_pdf": "e8fc68021ac1d5fe83ab7ccccd7ef534", "solution_id": 679, "answers_pdf": "ec8eac8ad903619567782c349340e88b"},
+      {"form": "فصلي الفصل الثالث", "exam_pdf": "510fe155e7c7bd9512842586cbe55172", "solution_id": 680, "answers_pdf": "670a8dab559f518e3d82b9ec0ebbc25e"}
+    ]},
+    {"group": "مجموعة 5 - تاسع", "exams": [
+      {"form": "شهري الفصل الأول", "exam_pdf": "ce2d09bb937b6f13ed9cac3b20a65e17", "solution_id": 741, "answers_pdf": "6371782b31b79d471e3859bc3c02177f"},
+      {"form": "فصلي الفصل الأول", "exam_pdf": "caa791ecc5e9ad0011b63143b1113fca", "solution_id": 689, "answers_pdf": "434d671033291cdf366e237555a2471d"},
+      {"form": "فصلي الفصل الثاني", "exam_pdf": "8aae3215f95f4c9cf5a86a05e18a18f5", "solution_id": 701, "answers_pdf": "b92ccf8b28ff6af961e25ba3f8356987"},
+      {"form": "فصلي الفصل الثالث", "exam_pdf": "4d07a1357fc94ebf4ac3c1628cad5d9f", "solution_id": 681, "answers_pdf": "251efa3873d3771f59276a14c0f03130"}
+    ]},
+    {"group": "مجموعة 6 - تاسع", "exams": [
+      {"form": "شهري الفصل الأول", "exam_pdf": "0e6f133ed136dc9de5039b132c6bdd3b", "solution_id": 742, "answers_pdf": "58e3e7f9090bb9c75abe821b06beee58"},
+      {"form": "فصلي الفصل الأول", "exam_pdf": "cc06fe8637daec1b94faf5ceb46740d6", "solution_id": 691, "answers_pdf": "0e214f56c859e2fb3c8433d40d021302"},
+      {"form": "فصلي الفصل الثاني", "exam_pdf": "457523f7221368f3212c1075f2e505bd", "solution_id": 702, "answers_pdf": "d191caa16b80fcad72653bd54ed68b95"},
+      {"form": "فصلي الفصل الثالث", "exam_pdf": "a67d8991dc016758ebb2f6d2bd6e8143", "solution_id": 682, "answers_pdf": "ba7c53030fbcf92002c388ff6491f575"}
+    ]},
+    {"group": "مجموعة 7 - تاسع", "exams": [
+      {"form": "شهري الفصل الأول", "exam_pdf": "05f35519765422fbe17ed081b71149bd", "solution_id": 730, "answers_pdf": "da235b16561c424041b144cee62fb5c2"},
+      {"form": "فصلي الفصل الأول", "exam_pdf": "98734e162f94745fc6ca1e6c3e21c5ad", "solution_id": 692, "answers_pdf": "749814adad47363205b23c299f367921"},
+      {"form": "فصلي الفصل الثاني", "exam_pdf": "277cbde4351aca8be050cd3c57f07a50", "solution_id": 703, "answers_pdf": "6cf6256a483f736b0d0515a57078a505"},
+      {"form": "فصلي الفصل الثالث", "exam_pdf": "e94c13cec8a05eaff0d73a4fc23d97ec", "solution_id": 683, "answers_pdf": "cf1ab26855f1af610fdafcdd55653305"}
+    ]},
+    {"group": "مجموعة 8 - تاسع", "exams": [
+      {"form": "شهري الفصل الأول", "exam_pdf": "6cad81061c60aafd434ca875ac2b9888", "solution_id": 743, "answers_pdf": "48159f7cfff8ad2d8f4dfe5521d273c0"},
+      {"form": "فصلي الفصل الأول", "exam_pdf": "f380a38e3810fc7db0c674ef5706a67f", "solution_id": 693, "answers_pdf": "fb84e072e47f37eaf7a246f339b9c10a"},
+      {"form": "فصلي الفصل الثاني", "exam_pdf": "f59a4672737b6a0f0896428c3b9aab97", "solution_id": 704, "answers_pdf": "3157f1641aaf4bf265e450843fdd304b"},
+      {"form": "فصلي الفصل الثالث", "exam_pdf": "ed89300736da50ebebbfc2c1b0ad9620", "solution_id": 684, "answers_pdf": "8de5d0345577ca3492a0ebebc6f98d40"}
+    ]},
+    {"group": "مجموعة 9 - تاسع", "exams": [
+      {"form": "شهري الفصل الأول", "exam_pdf": "e24036f270a648cc8c530e9eaf48ac78", "solution_id": 732, "answers_pdf": "865c67be2f03c97837c9ff0c0a5ffee4"},
+      {"form": "فصلي الفصل الأول", "exam_pdf": "074e73127ac4b4b8e5ab735d792273e1", "solution_id": 694, "answers_pdf": "a3343eb1c3820baf5f9059c3fbb9be1d"},
+      {"form": "فصلي الفصل الثاني", "exam_pdf": "58fd910974bc02805f6a27b3235f75df", "solution_id": 705, "answers_pdf": "e72bafa2367fc37212a452ac6875f7a4"},
+      {"form": "فصلي الفصل الثالث", "exam_pdf": "8be5cb62d08c451ff17fcfe1491e366c", "solution_id": null, "answers_pdf": "5c6a71efcbc193f11a27e3dc27caca4f"}
+    ]},
+    {"group": "مجموعة 10 - تاسع", "exams": [
+      {"form": "شهري الفصل الأول", "exam_pdf": "1414577abf9dd274322f8b4f4979e64e", "solution_id": 733, "answers_pdf": "1fe98a3539f405e6d0dd32de95391741"},
+      {"form": "فصلي الفصل الأول", "exam_pdf": "6b61578648a3a97190b1e6376ea96756", "solution_id": 695, "answers_pdf": "9fe9dc77281e254188de7c1466a3861d"},
+      {"form": "فصلي الفصل الثاني", "exam_pdf": "8f02a73a9318caf528ca2a6fb623418f", "solution_id": 706, "answers_pdf": "e7a84060af0fcb9f6760261a81978f83"},
+      {"form": "فصلي الفصل الثالث", "exam_pdf": "01fc5330daad0e97f2e06f866a3cf504", "solution_id": 717, "answers_pdf": "b13188aa221f77c995a65baeaad7c298"}
+    ]},
+    {"group": "مجموعة 11 - تاسع", "exams": [
+      {"form": "شهري الفصل الأول", "exam_pdf": "958a5457c85bdf73fe8437c8de00e0ea", "solution_id": 734, "answers_pdf": "37c9341a0a5a2011f7d47dcab0ad9a02"},
+      {"form": "فصلي الفصل الأول", "exam_pdf": "1004417afb9e57f1f0c571772a1bf6dc", "solution_id": 696, "answers_pdf": "eb43aa9c626ce547e26eebf23ec5c856"},
+      {"form": "فصلي الفصل الثاني", "exam_pdf": "4f1f90f1d7e8863cd23d0c70d059f91c", "solution_id": 707, "answers_pdf": "63e32b1cd63d592bb3589c42ce14ad9c"},
+      {"form": "فصلي الفصل الثالث", "exam_pdf": "a92dab9affe095ec49216a170a986045", "solution_id": 855, "answers_pdf": "064298d84da960c3b869c64d0aa63fc1"}
+    ]},
+    {"group": "مجموعة 12 - تاسع", "exams": [
+      {"form": "شهري الفصل الأول", "exam_pdf": "e89569333b493d841ae4962396d47c12", "solution_id": 735, "answers_pdf": "a1b86baa5119ea557e2202f827b28f6f"},
+      {"form": "فصلي الفصل الأول", "exam_pdf": "0c218b6ad9d526936a409b71eeda55d8", "solution_id": 697, "answers_pdf": "dea1f86e286db4d58364ad99c241d8a6"},
+      {"form": "فصلي الفصل الثاني", "exam_pdf": "e1ea4e1dd770e5968e182ff8ddf1de11", "solution_id": null, "answers_pdf": "0a065fbe9167af0e2586a0039231eee6"},
+      {"form": "فصلي الفصل الثالث", "exam_pdf": "d1188278f5688e7abbdb2e10f8d68ab4", "solution_id": 715, "answers_pdf": "a3b81618256dccdf689f48bef4ed897d"}
+    ]},
+    {"group": "مجموعة 13 - تاسع", "exams": [
+      {"form": "شهري الفصل الأول", "exam_pdf": "67097be3df04f97518b60ba79011eb97", "solution_id": 736, "answers_pdf": "f500d8915fa93bbaf547dbf22d6d9f58"},
+      {"form": "فصلي الفصل الأول", "exam_pdf": "1bdcc23500ccd777ec24cbcb9ec3a349", "solution_id": 698, "answers_pdf": "e42d4a94b859afcda1f73a1ed4675b5d"},
+      {"form": "فصلي الفصل الثاني", "exam_pdf": "a971e70bab659060825fd92cd880ab2b", "solution_id": null, "answers_pdf": "2a0c00703492775a3e80daba438c4b92"},
+      {"form": "فصلي الفصل الثالث", "exam_pdf": "1ac9e13f160ef90d62520f9c0603aff9", "solution_id": 714, "answers_pdf": "22edb274030a92d67acd589aece8189c"}
+    ]},
+    {"group": "مجموعة 14 - تاسع", "exams": [
+      {"form": "شهري الفصل الأول", "exam_pdf": "e28236bf5e574edc0432ddf24deb3d8f", "solution_id": 737, "answers_pdf": "096a2fb5ea1e78cf536e350bf1a3027c"},
+      {"form": "فصلي الفصل الأول", "exam_pdf": "1fdd2336fa85e448615fecb1366af255", "solution_id": 699, "answers_pdf": "4dfab5948ec657f1d6194e05deba91e0"},
+      {"form": "فصلي الفصل الثاني", "exam_pdf": "28746bb43a28a1f9f2d3488e423928be", "solution_id": null, "answers_pdf": "b2672cc9391d27bbc2c227e149498c9f"},
+      {"form": "فصلي الفصل الثالث", "exam_pdf": "388e77b267dd97180586f6eb0058271c", "solution_id": 713, "answers_pdf": "5a7c57b6028f5c0a48146b18b5e1ff18"}
+    ]},
+    {"group": "مجموعة 15 - تاسع", "exams": [
+      {"form": "شهري الفصل الأول", "exam_pdf": "bdf8ffd616572e3f05c7c79230cd026d", "solution_id": 731, "answers_pdf": "536cce73c14d4d7100071c594e189fd0"},
+      {"form": "فصلي الفصل الأول", "exam_pdf": "d671818df1e25811680b75e380eb43b1", "solution_id": 700, "answers_pdf": "8032f11a3c0042a29bca80119d8b43d1"},
+      {"form": "فصلي الفصل الثاني", "exam_pdf": "73d8eb7732f161abbb121b3b8facad16", "solution_id": null, "answers_pdf": "a41a2b84dd7930515715b765cf6d2e28"},
+      {"form": "فصلي الفصل الثالث", "exam_pdf": "015a751a32e0a41bf6f775576737ae50", "solution_id": 712, "answers_pdf": "fc452faf80c30d61e025a8e0ab44bbe3"}
+    ]}
+  ],
+  "grade10": [
+    {"group": "مجموعة 1 - عاشر 4 وحدات", "exams": [
+      {"form": "شهري فصل أول", "exam_pdf": "1f1a9c2d61aac650b97e63fb7ce88634", "solution_id": 813, "answers_pdf": "e7b8bd5e7abaae115063404d457d321f"},
+      {"form": "فصلي فصل أول", "exam_pdf": "e2319f4b70590939d03c4e3f2b1949ee", "solution_id": 796, "answers_pdf": "1a35059069369c7773cb6082964fb1bb"},
+      {"form": "فصلي فصل ثاني", "exam_pdf": "cb9cdcd00fe653b44b25d6bfe2ffb321", "solution_id": 760, "answers_pdf": "b952c5ae01449902e4e5b6b1de401766"},
+      {"form": "فصلي فصل ثالث", "exam_pdf": "677cd5c00ebd0a106cd893ef1c478bba", "solution_id": 744, "answers_pdf": "0b276d2c5ab27ea23e173baa29a971ec"}
+    ]},
+    {"group": "مجموعة 1 - عاشر 5 وحدات", "exams": [
+      {"form": "شهري فصل أول", "exam_pdf": "3e0ad05550eeb6c7ac55fa699cb640e9", "solution_id": 762, "answers_pdf": "24a15d9ff89bcc15da3d42adea340eed"},
+      {"form": "فصلي فصل أول", "exam_pdf": "0cb82e0f60e13511aef70c6a1a7c3a82", "solution_id": 779, "answers_pdf": "1611d280899832b9b694e0fe4b561140"},
+      {"form": "فصلي فصل ثاني", "exam_pdf": "f642712d142878a4696d17ce7238658b", "solution_id": 745, "answers_pdf": "3543e5183b1e18070d3644f036af0425"},
+      {"form": "فصلي فصل ثالث", "exam_pdf": "551a0f27b41238966d55c8ff4b2ae08b", "solution_id": 752, "answers_pdf": "8d4e4ea670386189b6c5fea26c206b6c"}
+    ]},
+    {"group": "مجموعة 2 - عاشر 4 وحدات", "exams": [
+      {"form": "شهري فصل أول", "exam_pdf": "9c82f0cf55106e347a9a46d1c5d7f41f", "solution_id": 814, "answers_pdf": "d46a47706c14c66c9e84582e35e5470a"},
+      {"form": "فصلي فصل أول", "exam_pdf": "8be7ed75fa5656639e80e1f02e073788", "solution_id": 797, "answers_pdf": "9526ca544ab4fc51a322ddc4eea15e54"},
+      {"form": "فصلي فصل ثاني", "exam_pdf": "e2c1c6e20aa5eac3425da965ad98a132", "solution_id": 761, "answers_pdf": "72f2cc3528bf78f0a948f1d1caed929c"},
+      {"form": "فصلي فصل ثالث", "exam_pdf": "211d7c674a56b064285d211194f474cd", "solution_id": 839, "answers_pdf": "c31cb0adcc5bbe210994038bf06f45c8"}
+    ]},
+    {"group": "مجموعة 2 - عاشر 5 وحدات", "exams": [
+      {"form": "شهري فصل أول", "exam_pdf": "241dc3d037fd2b770a0cda9de747f76c", "solution_id": 763, "answers_pdf": "1d4326f9035f51ed187e3ef8b54f11ce"},
+      {"form": "فصلي فصل أول", "exam_pdf": "59bedc40b158ab0cc4e65eab0b62f9c0", "solution_id": 776, "answers_pdf": "16620f8d3245ce1e9bbe37637af1d92e"},
+      {"form": "فصلي فصل ثاني", "exam_pdf": "c2dca35568073f50fd1f4771e5b2647c", "solution_id": 753, "answers_pdf": "4e2ba75ec5ac274d5a2d622581097147"},
+      {"form": "فصلي فصل ثالث", "exam_pdf": "b57da8ca234258a8a504c5c4340343c3", "solution_id": 746, "answers_pdf": "d3e6556dd29f74a02caee97fa0711814"}
+    ]},
+    {"group": "مجموعة 3 - عاشر 4 وحدات", "exams": [
+      {"form": "شهري فصل أول", "exam_pdf": "0083246addd3aea89fb38760df4a4479", "solution_id": 816, "answers_pdf": "7f286b826bceea6d6938d6c331470034"},
+      {"form": "فصلي فصل أول", "exam_pdf": "7eba217d0b2eaf0737b37518270e7451", "solution_id": 798, "answers_pdf": "493de9ad8d8c3cefd068975c5ddd47ae"},
+      {"form": "فصلي فصل ثاني", "exam_pdf": "97307a37df7f0d6a341ba87a5b8bb237", "solution_id": 826, "answers_pdf": null},
+      {"form": "فصلي فصل ثالث", "exam_pdf": "2f9418f3dfe1cfaf9f3b3ed22ad965e3", "solution_id": 840, "answers_pdf": "c1c21141fa3f574ae11b38fe89adbc01"}
+    ]},
+    {"group": "مجموعة 3 - عاشر 5 وحدات", "exams": [
+      {"form": "شهري فصل أول", "exam_pdf": "792f6bdd3e28040a80de6686135e243b", "solution_id": 764, "answers_pdf": "d8c57393a23cdb4fbd2a3663f7bf41f1"},
+      {"form": "فصلي فصل أول", "exam_pdf": "b4616cd378744a0045e975c0a94fff2d", "solution_id": 808, "answers_pdf": "03a60fb3b836fbd3e543202230556174"},
+      {"form": "فصلي فصل ثاني", "exam_pdf": "1357f2f4a609cb65e2046bdd3002e9ac", "solution_id": 755, "answers_pdf": "6d0e11fe07b810b3fdbcbb59130db38f"},
+      {"form": "فصلي فصل ثالث", "exam_pdf": "6517f398fd53a54b4824adda35790533", "solution_id": 754, "answers_pdf": "275b4b3be1f242d5a6b94c99102f7b47"}
+    ]},
+    {"group": "مجموعة 4 - عاشر 4 وحدات", "exams": [
+      {"form": "شهري فصل أول", "exam_pdf": "3a305ada2049bfaa868f6406d9d9c2c8", "solution_id": 817, "answers_pdf": "20fe7adb337d6e6dbfa5483097f9af60"},
+      {"form": "فصلي فصل أول", "exam_pdf": "813b723d33475806acea4836a699c215", "solution_id": 799, "answers_pdf": "524cf5e9b349e6e15519982266bffd7b"},
+      {"form": "فصلي فصل ثاني", "exam_pdf": "2a31a072dedf6908345d343db1bdf3f9", "solution_id": 825, "answers_pdf": null},
+      {"form": "فصلي فصل ثالث", "exam_pdf": "894b85a6ccf908f33ef3ea57281351d4", "solution_id": 841, "answers_pdf": "e80bde6f21161d48184ca9a5253a1476"}
+    ]},
+    {"group": "مجموعة 4 - عاشر 5 وحدات", "exams": [
+      {"form": "شهري فصل أول", "exam_pdf": "1d4cc65a5f05dd7062b5e8c1521c2cc6", "solution_id": 766, "answers_pdf": "71b5b23bbdb99d0fe38721676d0497ff"},
+      {"form": "فصلي فصل أول", "exam_pdf": "762bdc64639ea99d6bea8a6ddb715dd8", "solution_id": 778, "answers_pdf": "681231bdbe45336a06c21712d84de5b8"},
+      {"form": "فصلي فصل ثاني", "exam_pdf": "8f8c897c72ddcfdd32691a324f2754ae", "solution_id": 757, "answers_pdf": "2b6fa1b1ae45b1f2fa448205f6e884eb"},
+      {"form": "فصلي فصل ثالث", "exam_pdf": "a23071d4d97e2dbc45d8eb18ab4bf2fd", "solution_id": 756, "answers_pdf": "ea5c563d900b76b15f83d9535d3a4528"}
+    ]},
+    {"group": "مجموعة 5 - عاشر 4 وحدات", "exams": [
+      {"form": "شهري فصل أول", "exam_pdf": "780d66595664d1ca9f27c6dbbe09095b", "solution_id": 818, "answers_pdf": "61fe38c60a2a7ade43affd5c5278bda9"},
+      {"form": "فصلي فصل أول", "exam_pdf": "46ff6fad6b0ae08adaa2cfa5a40edd40", "solution_id": 800, "answers_pdf": "40827d39cef5023d0c7cb85c5d9a0d06"},
+      {"form": "فصلي فصل ثاني", "exam_pdf": "9f661738ad38a1f0aa0e936bd9e8ba00", "solution_id": 827, "answers_pdf": null},
+      {"form": "فصلي فصل ثالث", "exam_pdf": "fbec25c4444e6a863951b5e3bdad71bb", "solution_id": 844, "answers_pdf": "f671a3a2c5f6cd1d7784f38314b23178"}
+    ]},
+    {"group": "مجموعة 5 - عاشر 5 وحدات", "exams": [
+      {"form": "شهري فصل أول", "exam_pdf": "8b29ee90e70d186b47dc1922eaf68feb", "solution_id": 787, "answers_pdf": "a2006d0702681b4aa6a7c324694e9f4c"},
+      {"form": "فصلي فصل أول", "exam_pdf": "656004abff2487ca816524b31ec54a34", "solution_id": 794, "answers_pdf": "64795f29f8c3e47fd1ede18d6872cecd"},
+      {"form": "فصلي فصل ثاني", "exam_pdf": "0e850123c8d61552270b60f217018929", "solution_id": 759, "answers_pdf": "e6a739fc5409fd617cb6183b7474270b"},
+      {"form": "فصلي فصل ثالث", "exam_pdf": "3f7f88fe2acfbc3072b724cc0e9e340a", "solution_id": 835, "answers_pdf": "728b8aad84e02191e99a52fb4d5ac5d4"}
+    ]},
+    {"group": "مجموعة 6 - عاشر 4 وحدات", "exams": [
+      {"form": "شهري فصل أول", "exam_pdf": "96bc9b5b8023b595e11203334338256f", "solution_id": 819, "answers_pdf": "63c89606b6a2c5bb23daec4d20895dde"},
+      {"form": "فصلي فصل أول", "exam_pdf": "53f0821186954ae8cda262d82a538bef", "solution_id": 801, "answers_pdf": "b250d8ed14ed8cf82689bebfca7e3756"},
+      {"form": "فصلي فصل ثاني", "exam_pdf": "e05fc8d631efa282f27a04343933107b", "solution_id": 828, "answers_pdf": null},
+      {"form": "فصلي فصل ثالث", "exam_pdf": "9a62e258a3d3b584a71f82fac50e505e", "solution_id": 849, "answers_pdf": "b366563811feb201e6d6e9b74bd0194d"}
+    ]},
+    {"group": "مجموعة 6 - عاشر 5 وحدات", "exams": [
+      {"form": "شهري فصل أول", "exam_pdf": "32f6b7d98e2279690d4b4fc431963819", "solution_id": 788, "answers_pdf": "117482e2fde2cb8108bc13a516f9f216"},
+      {"form": "فصلي فصل أول", "exam_pdf": "2c02a0957779d0726b1f532e829e66cc", "solution_id": 790, "answers_pdf": "7406f7c2d42b06ff324e81a792aee3b7"},
+      {"form": "فصلي فصل ثاني", "exam_pdf": "4a1f7dcfcb6355cf3db3c59cbbbfaba9", "solution_id": 775, "answers_pdf": "2efb8abbc461db1d7604e60a216c24e2"},
+      {"form": "فصلي فصل ثالث", "exam_pdf": "710e6658ed7d2fd25d330d718f03f090", "solution_id": 765, "answers_pdf": "a2c9767546436609585d79918bfab124"}
+    ]},
+    {"group": "مجموعة 7 - عاشر 4 وحدات", "exams": [
+      {"form": "شهري فصل أول", "exam_pdf": "b6a5413b41e039631e47b8e70de2aa3f", "solution_id": 820, "answers_pdf": "fd222a2f015d990075b941193025330b"},
+      {"form": "فصلي فصل أول", "exam_pdf": "c12bf5a5db46fa5fac6bd6d468d73241", "solution_id": 802, "answers_pdf": "abb407f403c9de31c1edbdb2f7fda246"},
+      {"form": "فصلي فصل ثاني", "exam_pdf": "e067fe9314cc50988f9d9ae11ba7ac6f", "solution_id": 829, "answers_pdf": null},
+      {"form": "فصلي فصل ثالث", "exam_pdf": "db7fdb1872ab8e8e479bb248df239fc2", "solution_id": 850, "answers_pdf": "572a5a6d3d006ef2f9c14c50390fb4c3"}
+    ]},
+    {"group": "مجموعة 7 - عاشر 5 وحدات", "exams": [
+      {"form": "شهري فصل أول", "exam_pdf": "8e34773e14fa02859cceb85e333c9389", "solution_id": 789, "answers_pdf": "a2a183e0a06d59ffaebcdee6c003d0c1"},
+      {"form": "فصلي فصل أول", "exam_pdf": "f2c7e47e135db90f964750105af31277", "solution_id": 803, "answers_pdf": "01da0eba2ae2c7fcc933ca3d3f9d4d18"},
+      {"form": "فصلي فصل ثاني", "exam_pdf": "c247ec3aae77dc616b8f7edb507bf18a", "solution_id": 777, "answers_pdf": "1da593e86466fbf9295d7eacd3100451"},
+      {"form": "فصلي فصل ثالث", "exam_pdf": "53b6a984125b576552f741f70a730a31", "solution_id": 833, "answers_pdf": "2bc22c8630624f9c6f718065acacb61f"}
+    ]},
+    {"group": "مجموعة 8 - عاشر 4 وحدات", "exams": [
+      {"form": "شهري فصل أول", "exam_pdf": "94a42cc21270d290594eab56794106f1", "solution_id": 822, "answers_pdf": "512d5cb9e782e55bc04c2ae8d0a580f2"},
+      {"form": "فصلي فصل أول", "exam_pdf": "5aa2b3038cd083d6c6d88ca62cd2ff1b", "solution_id": 804, "answers_pdf": "f1562853d8abdf95575863021edf6d39"},
+      {"form": "فصلي فصل ثاني", "exam_pdf": "36a23712d19a43183568ef3f63a80a19", "solution_id": 830, "answers_pdf": null},
+      {"form": "فصلي فصل ثالث", "exam_pdf": "e0452624a52e61e18dc8f9a017eded5d", "solution_id": 851, "answers_pdf": "1617c18677075ab38d8f633b35bf3f08"}
+    ]},
+    {"group": "مجموعة 8 - عاشر 5 وحدات", "exams": [
+      {"form": "شهري فصل أول", "exam_pdf": "1afd5908f0f914c325ba90e141e41687", "solution_id": 791, "answers_pdf": "38f23d2ed9c5f6ea68a9dc430958bcb1"},
+      {"form": "فصلي فصل أول", "exam_pdf": "4d1b5dcd0598de7b40f9f8527d95ab50", "solution_id": 793, "answers_pdf": "37ea8cdaf92eedefac553974eceb4880"},
+      {"form": "فصلي فصل ثاني", "exam_pdf": "d1a296c6b677e6623c4cb59ab3b61581", "solution_id": 780, "answers_pdf": "b50acba3fb5553edd881cd67e6d3c5e6"},
+      {"form": "فصلي فصل ثالث", "exam_pdf": "a230dd1c542bc37824869a1487489801", "solution_id": 834, "answers_pdf": "2f0925f52d32d994ece23d7f86a3c55b"}
+    ]},
+    {"group": "مجموعة 9 - عاشر 4 وحدات", "exams": [
+      {"form": "شهري فصل أول", "exam_pdf": "e53da5a34f6dc7eae91245dacad0f9ec", "solution_id": 823, "answers_pdf": "87e557797636927e63bb4fe620c92e98"},
+      {"form": "فصلي فصل أول", "exam_pdf": "7010ceff8b0719606285229efe4ecc3e", "solution_id": 805, "answers_pdf": "1df3f7ec761f261828ee9d83bcf309f2"},
+      {"form": "فصلي فصل ثاني", "exam_pdf": "d28cfd3fc27bae216fd669034a81c16e", "solution_id": 831, "answers_pdf": null},
+      {"form": "فصلي فصل ثالث", "exam_pdf": "b4ce0ff57403c1d584cb633affe11bb8", "solution_id": 854, "answers_pdf": "a926f26e956c8510c3d0d780d69d3803"}
+    ]},
+    {"group": "مجموعة 9 - عاشر 5 وحدات", "exams": [
+      {"form": "شهري فصل أول", "exam_pdf": "324b051178ef4dccb2864c11a38025a8", "solution_id": 792, "answers_pdf": "bea75c12d5e0e92350e47ee6650d416d"},
+      {"form": "فصلي فصل أول", "exam_pdf": "dad3e33389f3e143b78324d08282cfe9", "solution_id": 837, "answers_pdf": null},
+      {"form": "فصلي فصل ثاني", "exam_pdf": "692def6eb4a966f8a0cd98c2c6f0d983", "solution_id": 781, "answers_pdf": "966ca2a51b0fe6d0ffa9476d78001133"},
+      {"form": "فصلي فصل ثالث", "exam_pdf": "8f451382336e1ecc0499091733c022c5", "solution_id": 836, "answers_pdf": "08a311a8559ece81b7c040e9e482c4ec"}
+    ]},
+    {"group": "مجموعة 10 - عاشر 4 وحدات", "exams": [
+      {"form": "شهري فصل أول", "exam_pdf": "10e78e70a6caee9103b74b040c09f4f5", "solution_id": 824, "answers_pdf": "76e6506fe3dd726b58f56e6db6747761"},
+      {"form": "فصلي فصل أول", "exam_pdf": "3e4f946984a5810d7a75b9c5f55dd818", "solution_id": 806, "answers_pdf": "1acf94da7a65a3e23657ae81647a23d1"},
+      {"form": "فصلي فصل ثاني", "exam_pdf": "a4a7eccfd2b74e7ad6ea06eb7873c139", "solution_id": 832, "answers_pdf": null},
+      {"form": "فصلي فصل ثالث", "exam_pdf": "2cf2bd7c76e92d6c93612e0a9be47195", "solution_id": 853, "answers_pdf": "03469a7f90cf2a47bc3ec5b56243f047"}
+    ]},
+    {"group": "مجموعة 10 - عاشر 5 وحدات", "exams": [
+      {"form": "شهري فصل أول", "exam_pdf": "ed6001d3b29b2def7151cadd5121e325", "solution_id": 795, "answers_pdf": "15e87e8b711147c3987f9f6cfba501b5"},
+      {"form": "فصلي فصل أول", "exam_pdf": "0bd77fc220210ca52ff240bb3fb26635", "solution_id": 821, "answers_pdf": "25b4d79d94be8a424756e6599e66751a"},
+      {"form": "فصلي فصل ثاني", "exam_pdf": "7c09fb6d8815ca28a30ee87e88e0390d", "solution_id": 786, "answers_pdf": "192361c447fd6b4c946e84d67f19db3c"},
+      {"form": "فصلي فصل ثالث", "exam_pdf": "3902b1d60c2f9cec57a33c4dd9f702a2", "solution_id": 852, "answers_pdf": "67da2daee085783b3534c87fc41553c7"}
+    ]}
+  ]
+}

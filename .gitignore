@@ -5,3 +5,6 @@ __pycache__/
 
 # formula sheet build
 tools/sheets/node_modules/
+
+# sales proposal (has the price): kept out of the public repo
+proposal/

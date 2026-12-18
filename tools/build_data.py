@@ -1,8 +1,10 @@
-"""Builds assets/data/exams.js from the parsed listing of the current site (_source/exams-raw.json)
-and the page images in assets/exams/ (manifest.json)."""
+"""Builds assets/data/exams.js from the exam listing (data/exams.json), the page images in
+assets/exams/ (manifest.json) and the PDF names of the four sample exams (data/flagship-pdfs.txt).
+
+To add an exam: add a line to data/exams.json, then run  python3 tools/build_data.py  (see HANDOVER.md)."""
 import json, os
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-raw = json.load(open(f'{ROOT}/_source/exams-raw.json'))
+listing = json.load(open(f'{ROOT}/data/exams.json'))
 man = json.load(open(f'{ROOT}/assets/exams/manifest.json'))
 
 SUBJECTS = [
@@ -12,7 +14,7 @@ SUBJECTS = [
     ('arabic', '2', 'لغة عربية · نحو', 'بجروت العربية', 'امتحانات بجروت اللغة العربية (نحو، نموذج 20381) مع الإجابات النهائية.', 'year'),
 ]
 
-HASH = dict(l.split() for l in open(f'{ROOT}/_source/pdfs/list.txt') if l.strip())
+HASH = dict(l.split() for l in open(f'{ROOT}/data/flagship-pdfs.txt') if l.strip())
 
 def pages(d):
     m = man[d]
@@ -37,7 +39,8 @@ FLAG = {
 
 out = {'subjects': [], 'flag': {}}
 for key, sid, name, short, blurb, kind in SUBJECTS:
-    groups = raw[sid]
+    groups = [[g['group'], [[e['form'], e['exam_pdf'], e['solution_id'], e['answers_pdf']] for e in g['exams']]]
+              for g in listing[key]]
     total = sum(len(g[1]) for g in groups)
     detailed = sum(1 for g in groups for it in g[1] if it[2])
     out['subjects'].append({'key': key, 'name': name, 'short': short, 'blurb': blurb, 'kind': kind,

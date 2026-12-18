@@ -1,0 +1,163 @@
+# Handover guide: the new ehabomar.co.il front end
+
+This guide is for the developer who will put the new front end online for معهد إيهاب عمر and look after it afterwards. It covers what the code is, what it depends on, how to install it, and how to add a new exam.
+
+Preview: https://ahmad12345767.github.io/ehab-omar-site/
+
+---
+
+## 1. What this is
+
+**A static front end: plain HTML, CSS and JavaScript.** There is no server code, no database and no framework, and nothing needs compiling to run it. Any web server or static host can serve the folder as it is.
+
+It replaces the **public pages** of the current site:
+- the home page
+- the exam archive, with search and filters
+- the exam viewer
+- the courses, materials, about and contact pages
+
+It does **not** replace the existing platform. Student accounts, the student login, course purchase and registration, the detailed solutions and the PDF files all stay where they are today. The new pages simply link to them.
+
+| Page | File |
+| --- | --- |
+| Home | `index.html` |
+| Archive hub (search across every exam) | `exams.html` |
+| One archive (`?s=bagrut`, `grade10`, `grade9`, `arabic`) | `archive.html` |
+| Exam viewer (exam, solution per question, final answers, formula sheet) | `exam.html?s=…&g=…&i=…` |
+| Courses, materials, about, contact | `courses.html`, `materials.html`, `about.html`, `contact.html` |
+
+Arabic, right to left. Light and dark theme. Built for phones first.
+
+## 2. What it links to on the existing platform
+
+These addresses on **ehabomar.co.il** must keep working. If any of them moves, update the code at the place given.
+
+| What | Address | Set in |
+| --- | --- | --- |
+| Exam and answer PDFs | `/uploads/uploads/<file>.pdf` | `assets/js/catalog.js` (`PDF`) |
+| Detailed solutions | `/course/exam/id/<id>/question_id/first` | `assets/js/catalog.js` (`DETAIL`) |
+| Student login | `/learn/default/index` | `tools/build_pages.py` (header and footer) |
+| Course pages, purchase, registration | `/course/index/id/<id>`, `/course/register`, `/course/courseRegister` | `src/courses.html`, `src/index.html` |
+| Study materials (PDFs) | `/site/material/id/<id>` | `src/materials.html`, `assets/data/sheets.js` |
+| Contact email | `contact@ehabomar.co.il` | `src/contact.html`, footer |
+
+**The contact form** opens the student's email app with the message already written (`mailto:`), so it needs no server.
+
+**Libraries load from the jsDelivr CDN:**
+- GSAP and ScrollTrigger (animation)
+- Lenis (smooth scrolling)
+- three.js (the 3D compass on the home page only)
+- KaTeX's stylesheet (the formula sheet)
+
+## 3. Installing it
+
+**The pages that go online are the files at the top level of the repository, plus the `assets/` folder:**
+- `index.html`, `exams.html`, `archive.html`, `exam.html`, `courses.html`, `materials.html`, `about.html`, `contact.html`
+- `assets/`
+- `.nojekyll`, which only matters on GitHub Pages
+
+`src/`, `tools/` and `data/` are only for editing. They don't need to be on the server.
+
+**Option A: same domain, next to the platform (recommended).**
+- Serve the new files for the public pages: `/`, `/index.html`, `/exams.html` and the rest.
+- Keep the platform's own paths going to the platform: `/course/…`, `/learn/…`, `/uploads/…`, `/site/…`.
+- None of the new files' names clash with those paths.
+- Add redirects from the old public addresses to the new pages (for example the old home, archive and contact URLs), so search results and saved links still land somewhere.
+
+**Option B: a separate address.**
+- Put the folder on any static host: Cloudflare Pages, Netlify or GitHub Pages, all free at this size.
+- Point the domain, or a subdomain, at it.
+- All the platform links are written as full `https://ehabomar.co.il/…` addresses, so they keep working from anywhere.
+
+**Checks after installing:**
+- [ ] The home page shows the 3D compass and the ring of archives.
+- [ ] Search on `exams.html` finds an exam, for example "571".
+- [ ] `exam.html?s=bagrut&g=0&i=0` opens the sample exam, its solutions and the formula sheet.
+- [ ] An older exam opens its PDF from ehabomar.co.il.
+- [ ] "دخول الطلاب" (student login) opens the student login.
+- [ ] The sun / moon button switches the theme.
+
+## 4. Adding a new exam
+
+You need Python 3, which macOS and Linux already have.
+
+**1. Upload the PDFs to the platform as usual.** Note the file name each one gets under `/uploads/uploads/` (the part before `.pdf`), and the id of its detailed-solution page if there is one.
+
+**2. Add one line to `data/exams.json`.** Find the subject and the session. If the session is new, add a new group at the **top** of that subject, since the newest goes first. Example:
+
+```json
+{"group": "2027 - شتاء", "exams": [
+  {"form": "571", "exam_pdf": "<exam file name>", "solution_id": 812, "answers_pdf": "<answers file name>"}
+]},
+```
+
+| Field | Meaning | If missing |
+| --- | --- | --- |
+| `form` | The questionnaire number, e.g. `"571"`, or `"804 (481)"` for new and old numbers. For grade 9 and 10, the exam's name, e.g. `"شهري فصل أول"`. | required |
+| `exam_pdf` | File name of the exam PDF | `null`: the exam is shown as unavailable |
+| `solution_id` | The id in `/course/exam/id/<id>/…` | `null`: no "detailed solution" button |
+| `answers_pdf` | File name of the final-answers PDF | `null`: no "final answers" button |
+
+Group names must keep their format, because the filters read them:
+- **Bagrut and Arabic:** `YYYY - <session>`, e.g. `2027 - صيف موعد أ`.
+- **Grade 9 and 10:** `مجموعة N - <track>`, e.g. `مجموعة 3 - عاشر 5 وحدات`.
+
+**3. Rebuild and upload:**
+
+```bash
+python3 tools/build_data.py     # rewrites assets/data/exams.js
+python3 tools/build_pages.py    # rewrites the pages, so browsers fetch the new list
+```
+
+Then upload `assets/data/exams.js` and the top-level `.html` files. That's all: the archive, the search, the filters and the "2026 exams" section on the home page all read from that one list.
+
+**Good to know:**
+- **Exam addresses use positions.** `exam.html?s=bagrut&g=0&i=0` means subject, group number, exam number. Adding a group at the top shifts the numbers of older exams by one, so a bookmarked viewer link may then open a different exam. Links from the archive and the search are always right.
+- **A few totals are typed in by hand:** "445 امتحاناً" (445 exams), "283", "56 موعداً" (56 sessions) and similar. They're in `src/index.html` and `src/exams.html`. Update them now and then, then run `build_pages.py`.
+- **The home page's "2026 exams" section is set to one year.** When the next year's exams arrive, change `2026` in two places: `x.g.year === 2026` in `assets/js/home.js`, and the heading "امتحانات 2026." in `src/index.html`.
+
+## 5. The four sample exams that open inside the viewer
+
+Four exams open page by page inside the viewer, with a worked solution per question and the formula sheet beside the exam:
+- Bagrut 571, summer B 2026
+- Grade 10, set 1
+- Grade 9, set 1
+- Arabic 20381, summer A 2026
+
+Every other exam opens its original PDF.
+
+Their pages are images in `assets/exams/<name>/p01.webp, p02.webp…`. Their sizes are in `assets/exams/manifest.json`, and they're listed in `FLAG` in `tools/build_data.py`.
+
+**To give another exam this treatment:**
+1. Render each PDF page to WebP, 1400 px wide, into a new folder under `assets/exams/`.
+2. Add the folder to `manifest.json` (its page count, width and height) and to `data/flagship-pdfs.txt`.
+3. Add an entry to `FLAG`.
+4. Change the `assert` count at the end of `build_data.py`.
+
+This is optional. The archive works fully without it.
+
+## 6. Editing the pages
+
+- **Page content** is in `src/*.html`. The header, footer and `<head>` are shared and written once, in `tools/build_pages.py`.
+- **After editing,** run `python3 tools/build_pages.py`. It writes the top-level `.html` files and stamps a new `?v=` on the scripts, so browsers don't keep old copies.
+- **Styles** are in `assets/css/site.css` (colours, type, header and footer) and `assets/css/pages.css` (everything else). Its last block, `NIGHT`, holds the dark theme. Use the colour tokens (`--text`, `--bg`, `--fill`, `--white`…) rather than fixed colours, so new parts follow the theme.
+- **Scripts** are in `assets/js/`, one file per job:
+  - `catalog.js`: the exam list helpers and the platform links
+  - `archive.js` and `hub.js`: the archive and search
+  - `viewer.js`: the exam viewer
+  - `formulas.js`: the formula sheet
+  - `theme.js`: day and night
+  - `hero3d.js`: the 3D compass
+  - `home.js` and `site.js`: the home page and the shared parts
+- **To preview locally,** run `python3 -m http.server 8790` in the repository folder and open http://localhost:8790.
+- **`tools/audit.js`** checks every page in a browser for overlapping, clipped or overflowing text and for broken links. How to run it is in its first lines.
+
+`README.md` has more detail on the compass, the formula sheet and the dark theme.
+
+## 7. Scope of the handover
+
+The code is delivered as-is, together with this guide. After the bug-fix period agreed in the proposal, the following are done by the client's own developer:
+- installing it
+- connecting it to the domain and the platform
+- adding exams
+- any further changes
