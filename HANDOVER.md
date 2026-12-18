@@ -105,57 +105,67 @@ Group names must keep their format, because the filters read them:
 **3. Rebuild and upload:**
 
 ```bash
-python3 tools/build_data.py     # rewrites assets/data/exams.js
+python3 tools/fetch_questions.py 812   # its question titles and solution files, by solution_id (see section 5)
+python3 tools/build_data.py     # rewrites assets/data/exams.js and assets/data/questions.js
 python3 tools/build_pages.py    # rewrites the pages, so browsers fetch the new list
 ```
 
-Then upload `assets/data/exams.js` and the top-level `.html` files. That's all: the archive, the search, the filters and the "2026 exams" section on the home page all read from that one list.
+Then upload `assets/data/exams.js`, `assets/data/questions.js` and the top-level `.html` files. That's all: the archive, the search, the filters and the "2026 exams" section on the home page all read from that one list.
 
 **Good to know:**
 - **Exam addresses use positions.** `exam.html?s=bagrut&g=0&i=0` means subject, group number, exam number. Adding a group at the top shifts the numbers of older exams by one, so a bookmarked viewer link may then open a different exam. Links from the archive and the search are always right.
 - **A few totals are typed in by hand:** "445 امتحاناً" (445 exams), "283", "56 موعداً" (56 sessions) and similar. They're in `src/index.html` and `src/exams.html`. Update them now and then, then run `build_pages.py`.
 - **The home page's "2026 exams" section is set to one year.** When the next year's exams arrive, change `2026` in two places: `x.g.year === 2026` in `assets/js/home.js`, and the heading "امتحانات 2026." in `src/index.html`.
 
-## 5. The four sample exams that open inside the viewer
+## 5. Questions and the formula sheet
 
-Four exams open page by page inside the viewer, with a worked solution per question and the formula sheet beside the exam:
+### Every exam's questions come from the platform
+
+In the viewer, every exam with a worked solution lists its questions on the right, with the institute's own titles («سؤال 2 - متّجهات» → «متّجهات»). Each question opens its own solution file. These are the same titles and files behind the numbered circles on the platform's solution pages.
+
+**In this demo,** they were copied from the live site once:
+
+```bash
+python3 tools/fetch_questions.py    # reads every solution page, slowly; writes data/questions.json
+python3 tools/build_data.py         # writes assets/data/questions.js for the viewer
+```
+
+`assets/data/questions.js` sets `window.EOQ`, keyed by the exam's `solution_id`, one entry per question:
+
+```js
+window.EOQ = { "783": [["هندسة تحليليّة", "7d7c2005…"], ["متّجهات", "3ea27ec5…"], …] };
+//                    [title,             solution PDF file name (as in /uploads/uploads/<name>.pdf)]
+```
+
+**After installation, serve this from the platform's own database instead,** for example as a small script the page loads, or an export run after exams are added. New exams then get their questions in the viewer with no extra work: the titles the team already types on the platform are the ones shown. `assets/js/viewer.js` reads `window.EOQ`; nothing else needs to change. Until then, re-running the two commands above also refreshes it.
+
+### The four sample exams
+
+Four exams have their pages turned into images, so they open without a PDF frame. This looks best on phones, where a PDF inside a page often shows only its first page:
 - Bagrut 571, summer B 2026
 - Grade 10, set 1
 - Grade 9, set 1
 - Arabic 20381, summer A 2026
 
-Every other exam opens its original PDF.
+Their pages are in `assets/exams/<name>/p01.webp, p02.webp…`. Their sizes are in `assets/exams/manifest.json`, and they're listed in `FLAG` in `tools/build_data.py` with their question titles typed in. Every other exam shows its PDFs inside the viewer, with a link to open each one on its own.
 
-Their pages are images in `assets/exams/<name>/p01.webp, p02.webp…`. Their sizes are in `assets/exams/manifest.json`, and they're listed in `FLAG` in `tools/build_data.py`.
+### The formula sheet follows the title
 
-### How the viewer knows what each question is about
-
-Nothing in the code reads the exam to guess its topics. **The question list is typed in by hand, once per exam,** in `FLAG` in `tools/build_data.py`:
-
-```python
-('bagrut', 785): {'exam': pages('bagrut-571-exam'), 'final': pages('bagrut-571-final'), 'qs': [
-    q('bagrut-571-q1', 'أسئلة قصيرة'), q('bagrut-571-q2', 'متواليات'), q('bagrut-571-q3', 'احتمال'), …]},
-```
-
-Each `q(folder, title)` is one question:
-- **`folder`** holds that question's worked solution, which is its own PDF on the platform, rendered as page images.
-- **`title`** is the topic shown in the question list on the right, for example «متواليات».
-
-The titles come from the exam itself (each question's subject) or from the solution's heading on the platform. In the next exam, question 2 might be a function; you type whatever it is.
-
-**The formula sheet then follows the title.** `RULES` at the top of `assets/js/formulas.js` match words in the title to a section of the official sheet:
+Nothing reads the exam to guess its topics: the title decides. `RULES` near the top of `assets/js/formulas.js` match words in the title to a section of the official sheet. The first rule that matches wins. Titles are compared without diacritics and with one alef, so the platform's spellings («إحتمال», «احتمال» with a vowel mark, «دوال لوغاريثميّة», «دوال لوغرثمية») all work:
 
 | Words in the title | Opens at |
 | --- | --- |
-| `متوالي` | sequences |
-| `احتمال`, `برنولي` | probability |
-| `دالة`, `مشتق`, `قصوى` | derivatives |
-| `مثلث`, `هندسة مستوية` | trigonometry and geometry |
-| `تكامل`, `مساحات` | integrals |
+| `متوالي`, `استقراء` | sequences |
+| `احتمال` | probability |
+| `توزيع طبيعي` · `احصاء`, `انحدار` | normal distribution · statistics (4 units) |
+| `متجه` · `مركب` · `تكامل` | vectors · complex numbers · integrals |
+| `فراغ` | solids in space (before plane trigonometry, so «حساب مثلثات في الفراغ» lands here) |
+| `هندسة تحليلية`, `قطع`, `محل هندسي` | analytic geometry |
+| `دالة`, `دوال`, `بحث دالة`, `بولينوم`, `قصوى` | derivatives (before trigonometry, so «دوال مثلثية» lands here) |
+| `مثلث`, `هندسة` | trigonometry and geometry |
+| `كلامية`, `حركة`, `معادلة`, `متباينة` | algebra |
 
-The table above is a sample. The full list is in `RULES`.
-
-So a question titled «دالة نسبية» opens the sheet at derivatives, with no extra work. If a title matches no rule, the sheet still opens, at its top. To link a new kind of title, add a rule to `RULES`, for example `[/أسّيّة/, 'growth']`.
+With the institute's titles as of December 2026, **97% of maths questions open at a section**. The rest are «أسئلة قصيرة» (short questions mix topics, so the sheet opens at its top) and notes such as «بقية الأسئلة تجدونها في نموذج 581…», which the viewer shows under the question list rather than as a question. To link a new kind of title, add a rule to `RULES`, for example `[/اسيه/, 'growth']` (written as the compared form: ة → ه, no diacritics).
 
 ### Naming questions automatically (test page)
 
@@ -173,7 +183,7 @@ The rules are in `assets/js/topics.js`. It can suggest the titles for step 3 bel
 4. **Update the count.** Change the `assert` count at the end of `build_data.py`.
 5. **Rebuild.** Run `python3 tools/build_data.py`, then `python3 tools/build_pages.py`.
 
-This is optional. The archive works fully without it: every other exam opens its original PDF and its solution page on the platform.
+This is optional: without it, an exam's questions still open in the viewer as PDFs.
 
 ## 6. Editing the pages
 

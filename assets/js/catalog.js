@@ -67,7 +67,7 @@
     const files = Object.keys(MODES).map(k => `<i class="${a[k] ? 'is-yes' : ''}${k === mode ? ' is-cur' : ''}">${k === 'exam' ? 'النموذج' : k === 'sol' ? 'الحل' : 'الإجابات'}</i>`).join('');
     const num = r.form.text ? `<b class="ecard__num ecard__num--txt">${r.label}</b>` : `<b class="ecard__num">${r.form.num}</b>`;
     return `<a class="ecard${r.flag ? ' is-flag' : ''}${ok ? '' : ' is-off'}" ${ok ? `href="${C.url(r, mode)}"` : 'aria-disabled="true"'}>
-      <span class="ecard__top"><span>${r.lvl || ''}</span>${r.flag ? '<span class="badge">كامل في العارض</span>' : ''}</span>
+      <span class="ecard__top"><span>${r.lvl || ''}</span></span>
       ${num}${r.form.old ? `<span class="ecard__old">سابقاً ${r.form.old}</span>` : ''}
       <span class="ecard__files">${files}</span>
       <span class="ecard__go">${ok ? OPEN[mode] : 'غير متوفّر لهذا الامتحان'}</span>

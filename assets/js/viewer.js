@@ -9,12 +9,20 @@
   const rows = C.all(sub.key);
   let row = rows.find(r => r.gi === +(P.get('g') || 0) && r.ii === +(P.get('i') || 0)) || rows[0];
   const flag = row.flag;
-  const hasSol = flag ? flag.qs.length > 0 : !!row.det;
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  /* the questions: the four sample exams carry their own page images (flag); every other exam has its
+     question titles and solution files from the institute's site (assets/data/questions.js, window.EOQ) */
+  const eoq = !flag && row.det && W.EOQ && W.EOQ[row.det];
+  // an entry with no file is a note from the institute («بقية الأسئلة تجدونها في نموذج 581…», «قريباً…»)
+  const remote = eoq ? eoq.filter(r => r[1] || r[2]).map(([t, pdf, img], k) => ({ t: t || `السؤال ${k + 1}`, pdf, img: img || [] })) : null;
+  const notes = eoq ? eoq.filter(r => !r[1] && !r[2]).map(r => r[0]).filter(Boolean) : [];
+  const QS = flag ? flag.qs : remote || [];
+  const hasSol = QS.length > 0 || !!row.det;
   const avail = { exam: !!row.exam, sol: hasSol, final: !!row.fin };
   let tab = P.get('tab') || 'exam';
-  W.EOView = { sub, row, flag, current: { tab, q: null } };       // read by formulas.js
+  W.EOView = { sub, row, flag, qs: QS, current: { tab, q: null } };       // read by formulas.js
   if (!avail[tab]) tab = ['exam', 'sol', 'final'].find(t => avail[t]) || 'exam';
-  let qi = Math.max(0, Math.min(+(P.get('q') || 0), flag ? flag.qs.length - 1 : 0));
+  let qi = Math.max(0, Math.min(+(P.get('q') || 0), Math.max(0, QS.length - 1)));
   const seenKey = `eo-seen-${sub.key}-${row.gi}-${row.ii}`;
   const seen = new Set(JSON.parse(localStorage.getItem(seenKey) || '[]'));
 
@@ -40,14 +48,17 @@
 
   /* -------------------------------------------------------------- side list */
   const qlist = $('[data-qlist]'), qchips = $('[data-qchips]');
-  if (flag && flag.qs.length) {
-    qlist.innerHTML = flag.qs.map((q, k) => `
+  if (QS.length) {
+    qlist.innerHTML = QS.map((q, k) => `
       <button class="qbtn" type="button" data-q="${k}">
         <span class="qbtn__n">${k + 1}</span>
-        <span class="qbtn__t"><b>${q.t}</b><small>${q.n} ${q.n > 2 ? 'صفحات' : q.n === 2 ? 'صفحتان' : 'صفحة'}</small></span>
+        <span class="qbtn__t"><b>${esc(q.t)}</b><small>${q.d ? `${q.n} ${q.n > 2 ? 'صفحات' : q.n === 2 ? 'صفحتان' : 'صفحة'}` : q.pdf ? 'الحل · PDF' : 'الحل'}</small></span>
         <span class="qbtn__done"></span>
       </button>`).join('');
-    qchips.innerHTML = flag.qs.map((q, k) => `<button type="button" data-q="${k}">${k + 1} · ${q.t}</button>`).join('');
+    // chips are narrow: drop «(تم ازالته من المنهاج)» and «- ارشادات حل…» there; the list keeps the full title
+    const short = t => t.replace(/\s*\([^)]*\)\s*$/, '').replace(/\s+-\s+[اإ]رشادات.*$/, '');
+    qchips.innerHTML = QS.map((q, k) => `<button type="button" data-q="${k}">${k + 1} · ${esc(short(q.t))}</button>`).join('');
+    if (notes.length) qlist.insertAdjacentHTML('beforeend', notes.map(n => `<p class="qnote">${esc(n)}</p>`).join(''));
     d.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => { qi = +b.dataset.q; setTab('sol', true); }));
   } else {
     $('[data-side-title]').textContent = 'عن هذا الامتحان';
@@ -99,20 +110,24 @@
     if (tab === 'exam') {
       pdf = row.exam && C.PDF(row.exam);
       if (flag) { part = flag.exam; html = title('النموذج الأصلي', pages(part.n)) + sheets(part, 'النموذج'); }
-      else html = title('النموذج الأصلي', 'الملف الأصلي') + `<iframe class="vw-frame" src="${pdf}#view=FitH" title="النموذج الأصلي"></iframe>`;
+      else html = title('النموذج الأصلي', 'الملف الأصلي') + frame(pdf, 'النموذج الأصلي');
     } else if (tab === 'final') {
       pdf = row.fin && C.PDF(row.fin);
       if (flag) { part = flag.final; html = title('الإجابات النهائية', pages(part.n)) + sheets(part, 'الإجابات النهائية'); }
-      else html = title('الإجابات النهائية', 'الملف الأصلي') + `<iframe class="vw-frame" src="${pdf}#view=FitH" title="الإجابات النهائية"></iframe>`;
-    } else if (flag && flag.qs.length) {
-      const q = flag.qs[qi];
-      part = q; pdf = q.pdf && C.PDF(q.pdf);
+      else html = title('الإجابات النهائية', 'الملف الأصلي') + frame(pdf, 'الإجابات النهائية');
+    } else if (QS.length) {
+      const q = QS[qi];
+      pdf = q.pdf && C.PDF(q.pdf);
       seen.add(qi); localStorage.setItem(seenKey, JSON.stringify([...seen]));
-      const prev = flag.qs[qi - 1], next = flag.qs[qi + 1];
-      html = title(`<span class="k">${qi + 1}.</span>${q.t}`, `السؤال ${qi + 1} من ${flag.qs.length}`) + sheets(q, `حل السؤال ${qi + 1}`) + `
+      const prev = QS[qi - 1], next = QS[qi + 1];
+      let body;
+      if (q.d) { part = q; body = sheets(q, `حل السؤال ${qi + 1}`); }
+      else if (q.pdf) body = frame(pdf, `حل السؤال ${qi + 1}`);
+      else body = q.img.map((src, k) => `<figure class="sheet is-loaded"><img class="is-loaded" src="${src}" alt="حل السؤال ${qi + 1}، صورة ${k + 1}" loading="lazy"></figure>`).join('');
+      html = title(`<span class="k">${qi + 1}.</span>${esc(q.t)}`, `السؤال ${qi + 1} من ${QS.length}`) + body + `
         <div class="vw-next">
-          <button type="button" data-go="${qi - 1}" ${prev ? '' : 'hidden'}><small>السؤال السابق</small><b>${prev ? `${qi} · ${prev.t}` : ''}</b></button>
-          ${next ? `<button type="button" class="is-end" data-go="${qi + 1}"><small>السؤال التالي</small><b>${qi + 2} · ${next.t}</b></button>`
+          <button type="button" data-go="${qi - 1}" ${prev ? '' : 'hidden'}><small>السؤال السابق</small><b>${prev ? `${qi} · ${esc(prev.t)}` : ''}</b></button>
+          ${next ? `<button type="button" class="is-end" data-go="${qi + 1}"><small>السؤال التالي</small><b>${qi + 2} · ${esc(next.t)}</b></button>`
                  : (avail.final ? `<button type="button" class="is-end" data-tabgo="final"><small>أنهيت الأسئلة</small><b>قارن بالإجابات النهائية</b></button>` : '<span></span>')}
         </div>`;
     } else {
@@ -120,7 +135,7 @@
         <div class="vw-note">
           <span class="eyebrow" style="margin:0">الحلول المفصّلة</span>
           <h3>الحل المفصّل لهذا الامتحان متوفّر سؤالاً سؤالاً.</h3>
-          <p>في نسخة العرض هذه تظهر الحلول المفصّلة داخل العارض لأربعة امتحانات نموذجية، منها نموذج 571 صيف 2026 موعد ب. حلول هذا الامتحان تُفتح من الموقع الحالي للمعهد.</p>
+          <p>حلول هذا الامتحان تُفتح من الموقع الحالي للمعهد.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <a class="btn" href="${C.DETAIL(row.det)}" target="_blank" rel="noopener">افتح الحل المفصّل</a>
             <a class="more" href="exam.html?s=bagrut&g=0&i=0&tab=sol">شاهد مثالاً كاملاً</a>
@@ -144,10 +159,15 @@
     if (G) G.fromTo(docin.children, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .8, ease: 'expo.out', stagger: .06 });
     const u = new URL(location.href);
     u.searchParams.set('tab', tab);
-    tab === 'sol' && flag ? u.searchParams.set('q', qi) : u.searchParams.delete('q');
+    tab === 'sol' && QS.length ? u.searchParams.set('q', qi) : u.searchParams.delete('q');
     history.replaceState(null, '', u);
-    W.EOView.current = { tab, q: tab === 'sol' && flag && flag.qs.length ? flag.qs[qi].t : null };
+    W.EOView.current = { tab, q: tab === 'sol' && QS.length ? QS[qi].t : null };
     d.dispatchEvent(new CustomEvent('eo:view', { detail: W.EOView.current }));
+  }
+  // a PDF inside the page; phones often show only its first page there, so it can also open on its own
+  function frame(src, label) {
+    return `<iframe class="vw-frame" src="${src}#view=FitH" title="${label}"></iframe>
+      <a class="vw-open" href="${src}" target="_blank" rel="noopener">لا يظهر الملف كاملاً؟ افتحه وحده ${chev}</a>`;
   }
   function title(h, meta) { return `<div class="vw-sec"><h2>${h}</h2><span>${meta}</span></div>`; }
   function pages(n) { return n > 2 ? `${n} صفحات` : n === 2 ? 'صفحتان' : 'صفحة واحدة'; }
@@ -191,7 +211,7 @@
   /* -------------------------------------------------------------- keyboard */
   addEventListener('keydown', e => {
     if (e.target.closest('input,textarea')) return;
-    const n = flag ? flag.qs.length : 0;
+    const n = QS.length;
     if (e.key === 'ArrowLeft' && tab === 'sol' && qi < n - 1) { qi++; render(); }
     else if (e.key === 'ArrowRight' && tab === 'sol' && qi > 0) { qi--; render(); }
     else if (e.key === '1') setTab('exam');

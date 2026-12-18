@@ -170,7 +170,7 @@
       return `<article class="xcard${feature ? ' xcard--feature' : ''}">
         <span class="xcard__meta">${x.sub.key === 'arabic' ? 'بجروت العربية' : 'بجروت الرياضيات'}</span>
         <span class="xcard__session">${x.g.session} ${x.g.year}</span>
-        ${feature ? '<span class="xcard__flag">يفتح كاملاً في العارض</span>' : ''}
+        ${feature ? '<span class="xcard__flag">الأحدث</span>' : ''}
         <span class="xcard__num">${x.form.num}</span>
         <span class="xcard__lvl">${x.lvl || ''}${x.form.old ? ` · سابقاً ${x.form.old}` : ''}</span>
         <div class="xcard__acts">

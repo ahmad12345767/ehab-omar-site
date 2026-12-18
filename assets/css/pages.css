@@ -382,6 +382,7 @@ body.app { background: var(--bg-2); overflow: hidden; height: 100vh; height: 100
 .seg__pill { position: absolute; top: 3px; bottom: 3px; border-radius: 8px; background: var(--pill); box-shadow: 0 1px 4px rgba(0, 0, 0, .14); transition: left .35s var(--ease-out), width .35s var(--ease-out); }
 .vw-tools { display: flex; gap: 6px; align-items: center; }
 .tool { height: 34px; min-width: 34px; padding: 0 9px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--text); transition: background .2s, color .2s; }
+.tool[hidden] { display: none; }
 .tool:hover { background: var(--fill); }
 .tool svg { width: 17px; height: 17px; }
 .tool.is-on { background: var(--accent); color: #fff; }
@@ -425,6 +426,9 @@ body.app { background: var(--bg-2); overflow: hidden; height: 100vh; height: 100
 .vw-next .is-end { text-align: end; }
 .vw-next [hidden] { visibility: hidden; display: grid; }
 .vw-frame { width: 100%; height: calc(100dvh - 170px); min-height: 520px; border: 0; border-radius: 8px; background: var(--white); box-shadow: 0 2px 12px rgba(0, 0, 0, .06); }
+.qnote { margin: 10px 4px 0; padding: 10px 12px; border-radius: 12px; background: var(--fill-faint); font-size: 13px; line-height: 1.6; color: var(--text-2); }
+.vw-open { display: inline-flex; align-items: center; gap: 4px; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--accent-ink); }
+.vw-open svg { width: 14px; height: 14px; }
 .vw-note { border-radius: 22px; padding: 32px; background: var(--white); display: grid; gap: 14px; justify-items: start; }
 .vw-note h3 { font-size: 26px; font-weight: 700; }
 .vw-note p { color: var(--text-2); max-width: 36em; }

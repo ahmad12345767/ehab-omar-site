@@ -20,20 +20,26 @@
   const auto = /خمس|5 وحدات/.test(lvl) ? 'five' : /أربع|4 وحدات/.test(lvl) ? 'four' : '';
   let unit = auto || store.unit || 'five';
 
-  /* question title → section of the sheet (first rule that matches and exists in this sheet) */
+  /* question title → section of the sheet: the first rule that matches and exists in this sheet.
+     Titles are the institute's own («دوال لوغاريثميّة», «إحتمال», «هندسة مدمجة»…); they are compared without
+     diacritics and with one alef, so spellings like «إحتمال» / «احتمال» / «احتمال» with a vowel mark all match.
+     Order matters: functions before plain trigonometry («دوال مثلثية» is a function), space before the plane. */
   const RULES = [
-    [/متوالي/, 'seq'], [/احتمال|برنولي|بينومي/, 'prob'], [/توزيع طبيعي|طبيعيّ/, 'normal'], [/إحصاء|انحراف|انحدار/, 'stats'],
-    [/متّجه|متجه/, 'vectors'], [/مركّب|مركب/, 'complex'], [/تكامل|مساحات/, 'int'],
-    [/دالّة|دالة|اشتقاق|مشتق|قصوى|تفاضل|التحليل الرياضي/, 'diff'],
-    [/مثلّث|مثلث|هندسة مستوية/, 'trig'], [/تحليليّة|تحليلية|مستقيم|دائرة|قطع/, 'analytic'], [/فراغ|أجسام/, 'solids'],
-    [/لوغاريتم|لوغريثم/, 'logs'], [/قوى|أسّ|أسس/, 'powers'], [/تزايد|تضاؤل|نموّ|نمو/, 'growth'],
-    [/معادل|متباين|جبر|عوامل/, 'algebra'],
+    [/متوالي|استقراء/, 'seq'], [/احتمال|برنولي|بينومي/, 'prob'], [/توزيع طبيعي/, 'normal'], [/احصاء|انحراف|انحدار|مقاييس المركز/, 'stats'],
+    [/متجه/, 'vectors'], [/مركب/, 'complex'], [/تكامل|مساحات/, 'int'],
+    [/فراغ|اجسام/, 'solids'], [/هندسه تحليل|تحليليه|تحليله|قطع|محل هندسي/, 'analytic'],
+    [/داله|دوال|بحث دال|بحث دو|بولينوم|اشتقاق|مشتق|قصوى|قصوي|تفاضل|التحليل الرياضي/, 'diff'],
+    [/مثلث|هندسه/, 'trig'],
+    [/لوغاريتم|لوغريثم|لوغاريثم/, 'logs'], [/قوي/, 'powers'], [/تزايد|تضاول|تناقص|نمو(?!ذج)/, 'growth'],
+    [/كلامي|حركه|بيع|شراء|معادل|متباين|جبر|عوامل|هيئه|تعويض|بارامتر|بارمتر|تربيعي/, 'algebra'],
   ];
   const ALIAS = { solids: 'shapes', shapes: 'solids' };
+  const plain = t => t.replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و');
   let qTitle = V.current ? V.current.q : null, now = null, lastJump = null;
   const topicOf = t => {
     if (!t || !W.EOSheets) return null;
     const ids = W.EOSheets[unit].sections.map(s => s.id);
+    t = plain(t);
     for (const [re, id] of RULES) if (re.test(t)) return ids.includes(id) ? id : ids.includes(ALIAS[id]) ? ALIAS[id] : null;
     return null;
   };

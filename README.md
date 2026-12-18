@@ -24,6 +24,7 @@ python3 tools/build_pages.py
 
 - `tools/audit.js` checks every page in the browser for tight lines, overlapping or clipped text, sideways overflow and broken links (see the comment at its top).
 - `tools/build_data.py` builds `assets/data/exams.js` (the archive listing) from `data/exams.json`, one line per exam. `HANDOVER.md` explains how to add an exam.
+- `tools/fetch_questions.py` copies every exam's question titles and solution files from the current site into `data/questions.json`; `build_data.py` turns it into `assets/data/questions.js`, so every exam's solutions open question by question in the viewer, with the formula sheet at each question's topic.
 - `tools/compass_scene.py` is the Blender scene for the hero's drafting compass. The home page renders it live with WebGL (three.js, `assets/js/hero3d.js`): the model is exported to `assets/compass/compass.glb`, and its motion (fly in, stand up, one turn around the needle, lift away) is computed from the scroll position and eased every frame. The pencil line, the ink and the ring follow the same eased value, so they stay in sync. Re-export the model after changing it:
 
 ```bash
