@@ -41,7 +41,7 @@
 .hero__copy::before { content: ""; position: absolute; z-index: -1; inset: -16% -22%; background: radial-gradient(closest-side, rgba(var(--bg-rgb), .97) 55%, rgba(var(--bg-rgb), 0) 100%); pointer-events: none; }
 .hero__copy .eyebrow { margin-bottom: 12px; }
 .hero__title { font-size: clamp(56px, 7.2vw, 112px); line-height: 1.24; font-weight: 700; }
-.hero__lede { margin: 22px auto 30px; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.5; font-weight: 500; color: var(--text-2); max-width: 24em; }
+.hero__lede { margin: 22px auto 30px; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.5; font-weight: 500; color: var(--text-2); max-width: 29em; }
 .hero__copy .links { justify-content: center; }
 .hero__copy > * { opacity: 0; transform: translateY(24px); animation: rise 1.1s var(--ease-out) forwards; }
 .hero__copy > :nth-child(2) { animation-delay: .08s; } .hero__copy > :nth-child(3) { animation-delay: .16s; } .hero__copy > :nth-child(4) { animation-delay: .24s; }
