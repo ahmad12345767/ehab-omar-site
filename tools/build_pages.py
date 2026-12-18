@@ -22,6 +22,9 @@ THEME_TOOL = f'<button class="tool tool--theme" type="button" data-theme-btn ari
 # set before the first paint, so a night visit never flashes white: the saved choice, else the device's own setting
 THEME_BOOT = """<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('eo-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);if(t==='dark')document.querySelector('meta[name=theme-color]').setAttribute('content','#000000')})()</script>"""
 
+# trial top bars (assets/css/navs.css): the chosen one is set before the page draws, so it never flickers
+NAV_BOOT = """<script>(function(){var n;try{n=localStorage.getItem('eo-nav')}catch(e){}document.documentElement.setAttribute('data-nav',/^[0-5]$/.test(n||'')?n:'1')})()</script>"""
+
 MARK = '''<svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
   <path d="M33.2 13.4A15 15 0 1 0 34.6 24" stroke="#f56300" stroke-width="3.6" stroke-linecap="round"/>
   <rect x="11.2" y="21.5" width="3.4" height="7.5" rx="1.2" fill="currentColor"/>
@@ -48,6 +51,7 @@ def head(title, desc):
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#fbfbfd">
 {THEME_BOOT}
+{NAV_BOOT}
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -55,7 +59,8 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css?v={V}">
-<link rel="stylesheet" href="assets/css/pages.css?v={V}">'''
+<link rel="stylesheet" href="assets/css/pages.css?v={V}">
+<link rel="stylesheet" href="assets/css/navs.css?v={V}">'''
 
 def logo():
     return f'<a class="logo" href="index.html" aria-label="معهد إيهاب عمر — الرئيسية">{MARK}<b>إيهاب عمر</b></a>'
@@ -133,7 +138,7 @@ LIBS = {
 
 def scripts(names):
     names = [n.strip() for n in names if n.strip()]
-    out = [LIBS['gsap'], LIBS['lenis'], '<script src="assets/js/site.js" defer></script>', '<script src="assets/js/theme.js" defer></script>']
+    out = [LIBS['gsap'], LIBS['lenis'], '<script src="assets/js/site.js" defer></script>', '<script src="assets/js/theme.js" defer></script>', '<script src="assets/js/navs.js" defer></script>']
     for n in names:
         out.append(LIBS.get(n) or f'<script src="assets/js/{n}.js" defer></script>')
     return '\n'.join(out)

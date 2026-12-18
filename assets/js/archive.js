@@ -93,7 +93,7 @@
 
   /* the year headers stick under the filter bar: keep the offset in step with its height */
   const filters = d.querySelector('.filters');
-  const syncStick = () => d.documentElement.style.setProperty('--stick', (filters.getBoundingClientRect().height + (innerWidth > 734 ? 52 : 52)) + 'px');
+  const syncStick = () => d.documentElement.style.setProperty('--stick', (filters.getBoundingClientRect().height + (d.querySelector('.gnav') ? d.querySelector('.gnav').offsetHeight : 52)) + 'px');
   new ResizeObserver(syncStick).observe(filters); syncStick();
 
   /* one question of the chosen topic: opens that question in whatever the switch says */

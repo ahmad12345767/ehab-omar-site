@@ -16,7 +16,7 @@
   W.EO = W.EO || {};
   W.EOScroll = {
     lenis,
-    to(t, o = {}) { lenis ? lenis.scrollTo(t, { offset: -60, duration: 1.2, ...o }) : (typeof t === 'number' ? scrollTo({ top: t, behavior: 'smooth' }) : d.querySelector(t)?.scrollIntoView({ behavior: 'smooth' })); }
+    to(t, o = {}) { lenis ? lenis.scrollTo(t, { offset: -((d.querySelector('.gnav') || {}).offsetHeight || 52) - 8, duration: 1.2, ...o }) : (typeof t === 'number' ? scrollTo({ top: t, behavior: 'smooth' }) : d.querySelector(t)?.scrollIntoView({ behavior: 'smooth' })); }
   };
   d.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');

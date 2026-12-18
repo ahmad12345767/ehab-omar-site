@@ -41,6 +41,7 @@
   --w: 1200px;
   --w-wide: 1440px;
   --pad: clamp(20px, 4vw, 44px);
+  --nav-h: 52px;
   --sec: clamp(88px, 11vw, 160px);
   --r: 28px;
   --r-sm: 18px;
@@ -125,7 +126,7 @@ ul, ol { list-style: none; }
 
 /* ------------------------------------------------------------------ global nav */
 .gnav {
-  position: sticky; top: 0; z-index: 60; height: 52px;
+  position: sticky; top: 0; z-index: 60; height: var(--nav-h);
   background: rgba(var(--bg-rgb), .8); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
   border-bottom: 1px solid var(--hair);
 }
@@ -147,7 +148,7 @@ ul, ol { list-style: none; }
 .ribbon a { color: var(--accent-ink); font-weight: 500; }
 .ribbon a:hover { text-decoration: underline; }
 
-.mnav { position: fixed; inset: 52px 0 0; z-index: 59; background: rgba(var(--bg-rgb), .97); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 24px var(--pad); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .3s var(--ease), transform .3s var(--ease), visibility .3s; }
+.mnav { position: fixed; inset: var(--nav-h) 0 0; z-index: 59; background: rgba(var(--bg-rgb), .97); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 24px var(--pad); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .3s var(--ease), transform .3s var(--ease), visibility .3s; }
 .is-menu .mnav { opacity: 1; visibility: visible; transform: none; }
 .mnav a { display: block; padding: 12px 0; font-size: 28px; font-weight: 700; border-bottom: 1px solid var(--line-2); }
 .mnav .btn { margin-top: 28px; width: 100%; }
