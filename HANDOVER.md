@@ -61,6 +61,7 @@ These addresses on **ehabomar.co.il** must keep working. If any of them moves, u
 **Option A: same domain, next to the platform (recommended).**
 - Serve the new files for the public pages: `/`, `/index.html`, `/exams.html` and the rest.
 - Keep the platform's own paths going to the platform: `/course/…`, `/learn/…`, `/uploads/…`, `/site/…`.
+- The exam viewer reads the exam PDFs at `/uploads/uploads/…` on its own domain to draw their pages (see section 5). That is why this option is the recommended one: it needs nothing else.
 - None of the new files' names clash with those paths.
 - Add redirects from the old public addresses to the new pages (for example the old home, archive and contact URLs), so search results and saved links still land somewhere.
 
@@ -68,12 +69,14 @@ These addresses on **ehabomar.co.il** must keep working. If any of them moves, u
 - Put the folder on any static host: Cloudflare Pages, Netlify or GitHub Pages, all free at this size.
 - Point the domain, or a subdomain, at it.
 - All the platform links are written as full `https://ehabomar.co.il/…` addresses, so they keep working from anywhere.
+- A web page may only read files from its own address. So on a separate address the viewer shows the platform's PDFs in the browser's own PDF box, as the current site does, unless the platform lets that address read them: send the header `Access-Control-Allow-Origin: <the new address>` on `/uploads/uploads/*.pdf`, then make `SRC` in `assets/js/catalog.js` return the full `https://ehabomar.co.il/uploads/uploads/…` address for it.
 
 **Checks after installing:**
 - [ ] The home page shows the 3D compass and the ring of archives.
 - [ ] Search on `exams.html` finds an exam, for example "571".
 - [ ] `exam.html?s=bagrut&g=0&i=0` opens the sample exam, its solutions and the formula sheet.
-- [ ] An older exam opens its PDF from ehabomar.co.il.
+- [ ] An older exam, for example `exam.html?s=bagrut&g=49&i=2`, opens page by page with the small pages on the side, and «+» makes its pages bigger.
+- [ ] On «النموذج», picking a question in the list scrolls the paper to it.
 - [ ] "دخول الطلاب" (student login) opens the student login.
 - [ ] The sun / moon button switches the theme.
 
@@ -147,7 +150,22 @@ Four exams have their pages turned into images, so they open without a PDF frame
 - Grade 9, set 1
 - Arabic 20381, summer A 2026
 
-Their pages are in `assets/exams/<name>/p01.webp, p02.webp…`. Their sizes are in `assets/exams/manifest.json`, and they're listed in `FLAG` in `tools/build_data.py` with their question titles typed in. Every other exam shows its PDFs inside the viewer, with a link to open each one on its own.
+Their pages are in `assets/exams/<name>/p01.webp, p02.webp…`. Their sizes are in `assets/exams/manifest.json`, and they're listed in `FLAG` in `tools/build_data.py` with their question titles typed in.
+
+### Every other exam: its PDFs drawn as pages
+
+Every other exam looks and works the same way: the viewer reads its PDF with pdf.js and draws each page into the page (`assets/js/pdfview.js`). So there is no PDF box inside the page with its own scroll bar: the whole page scrolls, «+» and «−» make the pages bigger, and the small pages on the side jump to each page. Pages are drawn as they come into view, sharper again after zooming, and kept, so going back to a page is instant. At night they turn dark like the sample pages.
+
+pdf.js may only read files from the page's own site, so this works on ehabomar.co.il (option A above) and on a computer running `python3 tools/serve.py` (section 6). Anywhere else, such as the GitHub preview, the viewer falls back to the browser's PDF box, with a link to open the file on its own.
+
+### Two question lists: the exam paper and the solutions
+
+The question list on the right changes with the tab:
+- **On «النموذج» (the exam paper)**, a question takes you to where it starts in the paper. As you scroll, the question on screen lights up. Either way it becomes the current question, so the formula sheet opens at its topic while the student is still reading the question, before any solution.
+- **On «الحل المفصّل» (the solutions)**, a question opens its solution.
+- **Switching tabs keeps your place.** Going to the solutions opens the solution of the question you were reading, and going back opens the paper at it.
+
+**How it finds where each question starts.** For the sample exams the places are typed into `QPOS` in `tools/build_data.py`. For every other exam, the viewer reads the paper's text with pdf.js and `EOTopics.split` in `assets/js/topics.js` looks for the question numbers: «1.» or «.1» in the ministry's exams, «1 )» in the institute's own grade 9 and 10 exams. The longest run 1, 2, 3… wins, so numbered instructions on the cover don't count. Question N in the paper is question N in the list. Tested on 68 exams (Bagrut 2010–2026, grades 9 and 10): it found every question each paper holds (some 571 papers hold only question 1; the institute's note sends the rest to 581). A scanned paper (pictures with no text) gives nothing to read; there, picking a question still opens the formula sheet at its topic.
 
 ### The formula sheet follows the title
 
@@ -183,7 +201,7 @@ The rules are in `assets/js/topics.js`. It can suggest the titles for step 3 bel
 4. **Update the count.** Change the `assert` count at the end of `build_data.py`.
 5. **Rebuild.** Run `python3 tools/build_data.py`, then `python3 tools/build_pages.py`.
 
-This is optional: without it, an exam's questions still open in the viewer as PDFs.
+This is optional: every exam already opens page by page. Images only make an exam load a little faster and work away from the institute's site too.
 
 ## 6. Editing the pages
 
@@ -194,11 +212,13 @@ This is optional: without it, an exam's questions still open in the viewer as PD
   - `catalog.js`: the exam list helpers and the platform links
   - `archive.js` and `hub.js`: the archive and search
   - `viewer.js`: the exam viewer
+  - `pdfview.js`: draws a PDF's pages for the viewer (pdf.js)
+  - `topics.js`: reads an exam's questions from its text (where each starts; the test page's naming)
   - `formulas.js`: the formula sheet
   - `theme.js`: day and night
   - `hero3d.js`: the 3D compass
   - `home.js` and `site.js`: the home page and the shared parts
-- **To preview locally,** run `python3 -m http.server 8790` in the repository folder and open http://localhost:8790.
+- **To preview locally,** run `python3 tools/serve.py` in the repository folder and open http://localhost:8790. It serves the site the way it will sit on ehabomar.co.il, passing `/uploads/uploads/` through to the platform, so every exam opens page by page. (A plain `python3 -m http.server` works too, but then exams other than the four samples show the browser's PDF box.)
 - **`tools/audit.js`** checks every page in a browser for overlapping, clipped or overflowing text and for broken links. How to run it is in its first lines.
 
 `README.md` has more detail on the compass, the formula sheet and the dark theme.

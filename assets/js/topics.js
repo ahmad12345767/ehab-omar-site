@@ -65,27 +65,35 @@
 
   /* ----------------------------------------------------------- splitting */
   const MARK = [/^\s*\.\s*(\d{1,2})(?=\s|$)/, /^\s*(\d{1,2})\s*\.(?!\d)/];
+  const PAREN = /^\s*(\d{1,2})\s*\)\s*\S/;
   const JUNK = /يتبع في صفحه|^\s*-\s*\d+\s*-|ملحق|تتمه/;
   const hebrewOnly = s => /[֐-׿]/.test(s) && !/[؀-ۿ]/.test(s);
 
   function split(pages) {
     const lines = [];
-    pages.forEach((ls, p) => ls.forEach(raw => {
-      const s = N(raw);
+    // a line is its text, or { s, y } from rowsOf (y: how far down the page it sits, 0 at the top, 1 at the bottom)
+    pages.forEach((ls, p) => ls.forEach(row => {
+      const raw = typeof row === 'string' ? row : row.s, s = N(raw);
       if (!s.trim() || hebrewOnly(s)) return;
-      lines.push({ p, s, raw: raw.normalize('NFKC').replace(/\s+/g, ' ').trim() });
+      lines.push({ p, s, y: row.y, raw: raw.normalize('NFKC').replace(/\s+/g, ' ').trim() });
     }));
-    // candidates: lines that start with a number and a dot
-    const cand = [];
-    lines.forEach((l, i) => { for (const re of MARK) { const m = l.s.match(re); if (m) { cand.push({ i, n: +m[1] }); break; } } });
-    // the longest run 1, 2, 3… (a later run wins a tie: the cover's instructions come first)
-    let best = [];
-    cand.forEach((c, k) => {
-      if (c.n !== 1) return;
-      const run = [c];
-      for (let j = k + 1; j < cand.length; j++) if (cand[j].n === run.length + 1) run.push(cand[j]);
-      if (run.length >= best.length) best = run;
-    });
+    // candidates: lines that start with a number and a dot (the ministry's exams), or a number and a bracket
+    // («1 ) حلوا…», the institute's own exams); the longest run 1, 2, 3… of either kind wins
+    const runOf = marks => {
+      const cand = [];
+      lines.forEach((l, i) => { for (const re of marks) { const m = l.s.match(re); if (m) { cand.push({ i, n: +m[1] }); break; } } });
+      // a later run wins a tie: the cover's instructions come first
+      let best = [];
+      cand.forEach((c, k) => {
+        if (c.n !== 1) return;
+        const run = [c];
+        for (let j = k + 1; j < cand.length; j++) if (cand[j].n === run.length + 1) run.push(cand[j]);
+        if (run.length >= best.length) best = run;
+      });
+      return best;
+    };
+    const dot = runOf(MARK), par = runOf([PAREN]);
+    const best = par.length > dot.length || (par.length && par.length === dot.length && par[0].i > dot[0].i) ? par : dot;
     if (best.length < 1) return { lines, qs: [] };
     // chapters: «الفصل …:» lines
     const chap = [];
@@ -95,7 +103,7 @@
       const body = lines.slice(c.i, end).filter(l => !JUNK.test(l.s));
       const ch = chap.filter(h => h.i < c.i).pop();
       const text = body.map(l => l.s).join(' ');
-      return { n: c.n, page: lines[c.i].p + 1, text, key: K(text), raw: body.map(l => l.raw).join(' '), chapter: ch ? ch.t.trim() : '', chapterShown: ch ? ch.shown : '' };
+      return { n: c.n, page: lines[c.i].p + 1, y: lines[c.i].y, text, key: K(text), raw: body.map(l => l.raw).join(' '), chapter: ch ? ch.t.trim() : '', chapterShown: ch ? ch.shown : '' };
     });
     return { lines, qs };
   }
@@ -172,18 +180,25 @@
   }
 
   /* pdf.js text items of one page → lines, right to left, top to bottom */
-  function linesOf(items) {
+  // a page's text items grouped into lines, top to bottom, each right to left. With the page's view box
+  // ([x0, y0, x1, y1] from pdf.js) each line also says how far down the page its top is (0–1).
+  function rowsOf(items, view) {
     const rows = [];
     for (const it of items) {
       if (!it.str || !it.str.trim()) continue;
       const y = it.transform[5], h = Math.abs(it.transform[3]) || 10;
       let r = rows.find(r => Math.abs(r.y - y) < Math.min(r.h, h) * 0.45);
-      if (!r) rows.push(r = { y, h, items: [] });
+      if (!r) rows.push(r = { y, h, top: y + h, items: [] });
       r.items.push(it);
+      r.top = Math.max(r.top, y + h);
     }
     rows.sort((a, b) => b.y - a.y);
-    return rows.map(r => r.items.sort((a, b) => (b.transform[4] + b.width) - (a.transform[4] + a.width)).map(i => i.str).join(' '));
+    return rows.map(r => ({
+      s: r.items.sort((a, b) => (b.transform[4] + b.width) - (a.transform[4] + a.width)).map(i => i.str).join(' '),
+      y: view ? Math.max(0, Math.min(1, (view[3] - r.top) / (view[3] - view[1]))) : undefined,
+    }));
   }
+  const linesOf = items => rowsOf(items).map(r => r.s);
 
-  window.EOTopics = { N, K, split, classify, unitOf, linesOf, topics: T, BY };
+  window.EOTopics = { N, K, split, classify, unitOf, linesOf, rowsOf, topics: T, BY };
 })();

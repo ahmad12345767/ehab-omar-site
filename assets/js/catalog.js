@@ -3,6 +3,11 @@
   const EO = window.EO;
   if (!EO) return;
   const PDF = h => `https://ehabomar.co.il/uploads/uploads/${h}.pdf`;
+  // where the viewer reads a PDF to draw its pages (assets/js/pdfview.js). A page may only read files from its
+  // own site, so this works on the institute's own site and on a computer running tools/serve.py, which passes
+  // /uploads/uploads/ through to it. Anywhere else (the GitHub preview) the viewer shows the browser's PDF box.
+  const HERE = /(^|\.)ehabomar\.co\.il$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+  const SRC = h => HERE ? `/uploads/uploads/${h}.pdf` : null;
   const DETAIL = id => `https://ehabomar.co.il/course/exam/id/${id}/question_id/first`;
   const FIVE = ['571', '572', '581', '582', '806', '807'];
   const FOUR = ['471', '472', '481', '482', '804', '805'];
@@ -47,7 +52,7 @@
   const subject = k => EO.subjects.find(s => s.key === k);
   /* Arabic counted nouns: 1 امتحان واحد · 2 امتحانان · 3–10 امتحانات · 11+ امتحاناً */
   const count = (n, [one, two, few, many]) => n === 1 ? one : n === 2 ? two : n % 100 >= 3 && n % 100 <= 10 ? `${n} ${few}` : `${n} ${many}`;
-  window.EOCat = { PDF, DETAIL, parseGroup, parseForm, level, all, url, subject, count };
+  window.EOCat = { PDF, SRC, DETAIL, parseGroup, parseForm, level, all, url, subject, count };
 })();
 
 /* Exam cards + the "what do you need?" switch, shared by the archive and the hub. */

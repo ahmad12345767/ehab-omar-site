@@ -12,7 +12,7 @@ A redesign concept for [ehabomar.co.il](https://ehabomar.co.il): the exam archiv
 | `exam.html?s=bagrut&g=0&i=0` | The exam viewer: exam paper, worked solution per question, final answers, and the official formula sheet beside the exam (maths only) |
 | `courses.html`, `about.html`, `materials.html`, `contact.html` | The rest of the current site, redesigned |
 
-Every exam with a worked solution opens in the viewer question by question, with the institute's own question titles (copied from the current site, see below), and maths exams open the formula sheet at each question's topic. Four sample exams (Bagrut 571 summer B 2026, grade 10 set 1, grade 9 set 1, Arabic 20381 summer A 2026) have their pages as images; the others show the original PDFs from ehabomar.co.il.
+Every exam with a worked solution opens in the viewer question by question, with the institute's own question titles (copied from the current site, see below), and maths exams open the formula sheet at each question's topic. Every exam opens page by page, the pages sitting in the page itself (one scroll, real zoom, small pages on the side): four sample exams (Bagrut 571 summer B 2026, grade 10 set 1, grade 9 set 1, Arabic 20381 summer A 2026) from their own page images, the others from the original PDFs on ehabomar.co.il, drawn by pdf.js (`assets/js/pdfview.js`). That reading needs the site's own domain, or `tools/serve.py` locally; elsewhere the viewer falls back to the browser's PDF box. On «النموذج» the question list scrolls the paper to each question (found in the paper's text by `assets/js/topics.js`) and the formula sheet follows it; on «الحل المفصّل» it opens each solution.
 
 ## Editing
 
@@ -56,9 +56,9 @@ Every page has a dark theme. The sun / moon button sits in the header and in the
 Preview locally:
 
 ```bash
-python3 -m http.server 8790
+python3 tools/serve.py
 ```
 
-then open http://localhost:8790.
+then open http://localhost:8790. It passes `/uploads/uploads/` through to ehabomar.co.il (keeping copies in `_source/pdfcache/`), the way the site will sit on the institute's domain, so every exam opens page by page.
 
 Libraries (from jsDelivr): GSAP + ScrollTrigger, Lenis, three.js (home page only). Type: the system font (SF Arabic / SF Pro on Apple devices), IBM Plex Sans Arabic elsewhere, STIX Two Text for the maths on the hero.

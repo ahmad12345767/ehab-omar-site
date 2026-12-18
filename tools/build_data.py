@@ -16,9 +16,19 @@ SUBJECTS = [
 
 HASH = dict(l.split() for l in open(f'{ROOT}/data/flagship-pdfs.txt') if l.strip())
 
+# where each question starts in the sample exams' papers: [page (from 0), how far down it (0-1)], found in their
+# PDFs by assets/js/topics.js (EOTopics.split), the way the viewer finds them in every other exam
+QPOS = {
+    'bagrut-571-exam': [[1, .25], [3, .13], [3, .57], [4, .16], [4, .43], [5, .18], [5, .59], [6, .11]],
+    'g10-exam': [[1, .12], [1, .31], [1, .49], [1, .70], [2, .12], [3, .11]],
+    'g9-exam': [[1, .16], [1, .44], [2, .08], [2, .47], [3, .15]],
+}
+
 def pages(d):
     m = man[d]
-    return {'d': d, 'n': m['pages'], 'r': round(m['h'] / m['w'], 4), 'pdf': HASH.get(d)}
+    p = {'d': d, 'n': m['pages'], 'r': round(m['h'] / m['w'], 4), 'pdf': HASH.get(d)}
+    if d in QPOS: p['qpos'] = QPOS[d]
+    return p
 
 def q(d, title):
     p = pages(d); p['t'] = title; return p
