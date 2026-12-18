@@ -3,8 +3,8 @@
 
 A page may only read PDFs from its own site, so the preview (on github.io) draws the exam papers from these
 copies. On ehabomar.co.il the viewer reads /uploads/uploads/ instead, so files/ need not be installed there.
-Run it after tools/build_data.py adds exams. The per-question solution PDFs are not copied: together they are
-about 1.9 GB, over GitHub Pages' 1 GB limit, so on the preview they open in the browser's PDF box.
+Run it after tools/build_data.py adds exams. The per-question solution PDFs (about 1.9 GB, over GitHub Pages'
+1 GB per site) live in two more repositories, ehab-omar-solutions-1 (file names 00–7c) and -2 (the rest).
 """
 import concurrent.futures, pathlib, re, urllib.request
 

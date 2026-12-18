@@ -9,7 +9,11 @@
   // reads the copies of the exam papers kept in files/; a PDF with no copy there opens in the browser's PDF box.
   const HERE = /(^|\.)ehabomar\.co\.il$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
   const COPIED = new Set(JSON.stringify(EO).match(/[0-9a-f]{32}/g));
-  const SRC = h => HERE ? `/uploads/uploads/${h}.pdf` : COPIED.has(h) ? `files/${h}.pdf` : null;
+  // the per-question solution PDFs (1.9 GB, over one GitHub Pages site's 1 GB) are kept in two more repositories
+  // on the same github.io address, split by the file name's first two letters: 00–7c in part 1, the rest in part 2
+  const GH = location.hostname === 'ahmad12345767.github.io';
+  const SOL = h => GH ? `/ehab-omar-solutions-${h.slice(0, 2) <= '7c' ? 1 : 2}/${h}.pdf` : null;
+  const SRC = h => HERE ? `/uploads/uploads/${h}.pdf` : COPIED.has(h) ? `files/${h}.pdf` : SOL(h);
   const DETAIL = id => `https://ehabomar.co.il/course/exam/id/${id}/question_id/first`;
   const FIVE = ['571', '572', '581', '582', '806', '807'];
   const FOUR = ['471', '472', '481', '482', '804', '805'];
